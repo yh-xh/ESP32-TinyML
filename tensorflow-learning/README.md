@@ -2,7 +2,7 @@
 
 > 目标：把模型训练出来，转成 int8 `.tflite`，部署到 XIAO ESP32S3 的 TFLite Micro + esp-nn 上。
 > 环境：`conda env tf-esp`，Python 3.11 / TensorFlow 2.15.1 / Keras 2.15。
-> 配套：`concepts.md` 是概念地图，遇到抽象概念先查这里；`python-notes.md` 是 Python 错题本；部署参考见本分支 [README.md](../README.md) 和 [TensorFlow.md](../TensorFlow.md)。
+> 配套：`concepts.md` 是概念地图，遇到抽象概念先查这里；`python-notes.md` 是 Python 错题本；[`tensorflow-basics/`](tensorflow-basics/README.md) 是官方基础知识章节的中文通俗笔记；部署参考见本分支 [README.md](../README.md) 和 [TensorFlow.md](../TensorFlow.md)。
 
 ---
 
