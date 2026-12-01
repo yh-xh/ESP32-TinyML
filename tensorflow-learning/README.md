@@ -2,7 +2,7 @@
 
 > 目标：把模型训练出来，转成 int8 `.tflite`，部署到 XIAO ESP32S3 的 TFLite Micro + esp-nn 上。
 > 环境：`conda env tf-esp`，Python 3.11 / TensorFlow 2.15.1 / Keras 2.15。
-> 配套：`concepts.md` 是概念地图，遇到抽象概念先查这里；`python-notes.md` 是 Python 错题本；[`tensorflow-basics/`](tensorflow-basics/README.md) 是官方基础知识章节的中文通俗笔记；部署参考见本分支 [README.md](../README.md) 和 [TensorFlow.md](../TensorFlow.md)。
+> 配套：`concepts.md` 是概念速查；[`tensorflow-basics/`](tensorflow-basics/README.md) 是官方基础章节的系统讲解；`python-notes.md` 是 Python 错题本；`practice/` 是动手练习；部署参考见本分支 [README.md](../README.md) 和 [TensorFlow.md](../TensorFlow.md)。
 
 ---
 
@@ -234,6 +234,8 @@ sine 只是练手。接下来选一个方向：
 Keras 模型 → 追踪成图 → 导出/转换
 ```
 
+追踪、签名和 Python 副作用的细节见 [图和函数简介](tensorflow-basics/intro_to_graphs.md)；完整导出/转换链路见根 [README.md](../README.md)。
+
 **跑通标志**：能保存 `.keras` 和 SavedModel；能解释为什么 TFLite 转换需要图；能用 `@tf.function` 包一个简单推理函数。
 
 ---
@@ -242,19 +244,9 @@ Keras 模型 → 追踪成图 → 导出/转换
 
 这是整条链路的分水岭。
 
-你要做：
+完整代码、`representative_dataset` 写法和转换后检查见 [practice/06-tflite](practice/06-tflite/README.md)；C5/S3 的具体参数见根 [README.md](../README.md) 第 5 章。
 
-```python
-converter = tf.lite.TFLiteConverter.from_keras_model(model)
-converter.optimizations = [tf.lite.Optimize.DEFAULT]
-converter.representative_dataset = representative_dataset
-converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
-converter.inference_input_type = tf.int8
-converter.inference_output_type = tf.int8
-tflite_model = converter.convert()
-```
-
-然后：
+这一步的产物是一个在 PC 上验证过的 int8 `.tflite`。转换后至少要：
 
 - 用 `tf.lite.Interpreter` 在 PC 上跑；
 - 看 `input_details` / `output_details`；
@@ -292,6 +284,8 @@ tflite_model = converter.convert()
 - 串口验证。
 
 这一阶段 Python 基本退场，换来的是 C++ 和 ESP-IDF。你不需要成为 C++ 专家，只要看懂模型数组、解释器初始化和串口输出。
+
+动手步骤见 [practice/07-xiao](practice/07-xiao/README.md)，运行时细节见根 [README.md](../README.md) 第 6–8 章。
 
 **跑通标志**：能把一个新模型替换进 `tflite_hello`，编译、烧录、串口输出和 PC 对得上。
 

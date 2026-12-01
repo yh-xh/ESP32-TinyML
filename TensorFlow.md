@@ -106,115 +106,25 @@ Keras 训练
 
 ### 2.2 静态计算图与动态计算图
 
-这是 TensorFlow 里最容易混淆的概念之一。先给一句话：
+一句话：
 
-- **静态图（define-and-run）**：先把整张计算图定义好，再喂数据执行；
-- **动态图（define-by-run）**：代码执行到哪，图就建到哪，运算立即发生。
+- **动态图（define-by-run）**：代码执行到哪，运算就立即发生；TF2 默认的 eager 属于这一类。
+- **静态图（define-and-run）**：先把整张计算图定义好，再喂数据执行；TFLite / TFLM 的推理图属于这一类。
 
-#### 静态图
-
-静态图的流程是：
-
-```text
-定义图 → 编译/优化 → 喂数据 → 执行
-```
-
-TensorFlow 1.x 的 `Graph` + `Session` 是典型代表：
-
-```python
-g = tf.Graph()
-with g.as_default():
-    x = tf.compat.v1.placeholder(tf.float32, [None, 1])
-    y = tf.matmul(x, W) + b
-
-with tf.compat.v1.Session(graph=g) as sess:
-    result = sess.run(y, feed_dict={x: data})
-```
-
-特点：
-
-- 图在运行前就固定；
-- 可以先做常量折叠、算子融合、内存规划；
-- 适合部署和跨语言执行；
-- 调试相对麻烦，控制流要用 `tf.cond` / `tf.while_loop` 表达；
-- 输入 shape 通常需要提前确定。
-
-TFLite / TFLM 的推理图本质上也是静态图：`.tflite` 里已经固化了算子、权重、形状和量化参数，运行时只负责执行。
-
-#### 动态图
-
-动态图的流程是：
-
-```text
-写一行 → 执行一行 → 图按需生成
-```
-
-TensorFlow 2.x 默认 Eager Execution，PyTorch 也是典型动态图：
-
-```python
-x = tf.constant([[1.0]])
-y = model(x)   # 立即执行，可以马上 print/断点
-```
-
-特点：
-
-- 调试直观，像普通 Python；
-- 可以用 Python 的 `if` / `for` 控制流；
-- 输入 shape 可以更灵活；
-- 每次执行有 Python 开销；
-- 部署前通常要“追踪/导出”成静态图。
-
-#### 对比表
-
-| 维度 | 静态图 | 动态图 |
+| 维度 | 动态图（eager） | 静态图（graph） |
 |---|---|---|
-| 建图时机 | 执行前 | 执行时 |
-| 执行方式 | 先建图，再 `Session.run` / 解释器执行 | 运算立即执行 |
-| 调试 | 较难，需看图/日志 | 直观，可断点/打印 |
-| 控制流 | `tf.cond` / `tf.while_loop` | Python `if` / `for` |
-| 输入形状 | 通常固定 | 更灵活 |
-| 优化空间 | 大，可全局优化 | 局部优化为主 |
-| 部署 | 方便，图可序列化 | 需先 trace/export |
-| 代表 | TF1 Graph、TFLite、TFLM | TF2 Eager、PyTorch |
-| 适合 | 推理、部署、性能优化 | 研究、调试、快速迭代 |
+| 建图时机 | 执行时 | 执行前 |
+| 调试 | 直观，可 print / 断点 | 较难，需要图 / 日志 |
+| 控制流 | Python `if` / `for` | `tf.cond` / `tf.while_loop` |
+| 优化空间 | 局部优化为主 | 全局优化空间大 |
+| 部署 | 需先 trace / export | 图可序列化，直接部署 |
+| 代表 | TF2 Eager、PyTorch | TF1 Graph、TFLite、TFLM |
 
 #### TensorFlow 2 的混合模式
 
-TF2 不是“只有动态图”。它默认 Eager，但可以通过 `tf.function` 把 Python 函数追踪成图：
+TF2 不是「只有动态图」：默认 eager，但 `tf.function` 会把 Python 函数追踪成图，第一次调用建图并缓存，之后复用；Keras 的 `fit` 内部也把训练步包进 `tf.function`。想强制纯 eager 调试，用 `model.fit(..., run_eagerly=True)`，会慢一些。当前是否 eager，用 `tf.executing_eagerly()` 查。
 
-```python
-@tf.function
-def step(x):
-    return model(x)
-```
-
-第一次调用时，TensorFlow 会追踪这个函数，生成一张图并缓存；后续调用复用这张图。遇到新的输入 shape 时可能重新追踪。
-
-Keras 的 `model.fit` 默认也是这种混合模式：
-
-- Python 层负责训练循环、回调、数据管道；
-- 内部把 `train_step` 包进 `tf.function`，实际计算走图。
-
-如果你想强制纯动态训练：
-
-```python
-model.fit(..., run_eagerly=True)
-```
-
-方便调试，但会慢一些。
-
-#### 怎么判断当前在哪种模式
-
-```python
-import tensorflow as tf
-
-print("eager:", tf.executing_eagerly())   # 顶层一般是 True
-print("run_eagerly:", model.run_eagerly)  # 默认 None/False，fit 内部走图
-```
-
-- `tf.executing_eagerly() == True`：当前是动态执行；
-- 在 `@tf.function` 内部，它会是 `False`；
-- `model.run_eagerly` 为 `True` 时，`fit` 不走编译图。
+追踪、签名、Python 副作用和重录的细节，见 [tensorflow-learning/tensorflow-basics/intro_to_graphs.md](tensorflow-learning/tensorflow-basics/intro_to_graphs.md)。
 
 #### 对应到我们的训练和部署
 
@@ -413,15 +323,7 @@ converter = tf.lite.TFLiteConverter.from_keras_model(model)
 tflite_model = converter.convert()
 ```
 
-量化时：
-
-```python
-converter.optimizations = [tf.lite.Optimize.DEFAULT]
-converter.representative_dataset = representative_dataset
-converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
-converter.inference_input_type = tf.int8
-converter.inference_output_type = tf.int8
-```
+int8 全量化的完整代码、`representative_dataset` 写法和转换后检查，见 [practice/06-tflite](tensorflow-learning/practice/06-tflite/README.md)；根 [README.md](README.md) 第 5 章有 C5/S3 的具体参数。
 
 ### 8.2 TFLite Interpreter
 
@@ -631,14 +533,11 @@ TFLite Micro（TFLM）是为微控制器设计的 **C++ 推理运行时**。它�
 
 ## 15. 学习路径
 
-1. **Keras 基础**：Sequential/Functional、Dense/Conv2D、compile/fit；
-2. **TensorFlow 工具**：SavedModel、`tf.data`、TensorBoard；
-3. **TFLite Converter**：float32 → int8、representative dataset；
-4. **TFLite Interpreter**：PC 验证、看输入输出/量化参数；
-5. **TFLM**：`GetModel`、OpResolver、arena、Invoke；
-6. **esp-tflite-micro + esp-nn**：固件集成、int8 性能；
-7. **Model Optimization**：精度不够时再做 QAT；
-8. **周边组件**：按项目需要再学，不要一开始全铺开。
+按项目产物组织的完整路线（阶段、时间、验收标准）见 [tensorflow-learning/README.md](tensorflow-learning/README.md)。一句话版本：
+
+Keras 基础 → TensorFlow 导出（SavedModel / `tf.function`）→ TFLite Converter（float32 → int8）→ TFLite Interpreter 验证 → TFLM 集成 → 按需 QAT。
+
+不要一开始铺开 tf.data、TensorBoard、TFX、TF Serving；先把训练 → 转换 → 上板这条主链路走通。
 
 ---
 

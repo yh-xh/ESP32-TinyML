@@ -285,6 +285,8 @@ S3 的案例直接用官方 `person_detection` 预训练 int8 模型：
 
 ## 5. 阶段三：转换与量化
 
+完整的分步转换教程见 [practice/06-tflite](tensorflow-learning/practice/06-tflite/README.md)；本节保留 C5/S3 的具体参数、产物数字和检查项。
+
 ### 5.1 float32 还是 int8
 
 | | float32 | int8 |

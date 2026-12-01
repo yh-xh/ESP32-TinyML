@@ -4,6 +4,8 @@
 
 它是给你查漏补缺用的：跑练习时遇到一个抽象概念，先来这里看一句话和它在哪一节出现过，再回去看代码。
 
+系统讲解见 [`tensorflow-basics/`](tensorflow-basics/README.md)；本文只保留一句话定义和练习索引，不重复展开。
+
 你不需要现在把下面所有东西都看懂。先按练习顺序走，遇到不懂的再查。
 
 如果你现在觉得乱，先只做三件事：
@@ -132,7 +134,7 @@ shape 不一样时，按规则虚拟扩展：
 *  逐元素乘：对应位置相乘
 ```
 
-参考：[01-first-run](practice/01-first-run/README.md)、[02-tensor-shapes](practice/02-tensor-shapes/README.md)
+参考：[01-first-run](practice/01-first-run/README.md)、[02-tensor-shapes](practice/02-tensor-shapes/README.md)。系统讲解见 [张量](tensorflow-basics/tensor.md)。
 
 ---
 
@@ -307,7 +309,7 @@ tf.keras.utils.set_random_seed(42)
 
 `tf.function` 会把 Python 函数追踪成图。Keras 的 `fit` 内部会用图执行训练步骤，所以你不用自己写 `Session`。TFLite 转换也需要一张图，而不是一个 Python 对象。
 
-参考：[03-first-keras-model](practice/03-first-keras-model/README.md)
+参考：[03-first-keras-model](practice/03-first-keras-model/README.md)。系统讲解见 [自动微分](tensorflow-basics/autodiff.md)、[训练循环](tensorflow-basics/basic_training_loops.md)、[图和函数](tensorflow-basics/intro_to_graphs.md)。
 
 ---
 
@@ -594,7 +596,7 @@ float = (int8 - zero_point) × scale
 
 TFLM 在单片机上加载模型、分配 tensor arena、执行算子；esp-nn 加速其中的 int8 算子。
 
-参考：[README.md](README.md)、[本分支的部署笔记](../README.md)
+参考：[README.md](README.md)、[TensorFlow.md](../TensorFlow.md)、[本分支的部署笔记](../README.md)
 
 ---
 
