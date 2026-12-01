@@ -6,12 +6,19 @@
 
 基础篇解决「标量 loss 对变量求梯度」；高级篇解决高阶导、向量对向量、前向模式、截断梯度和自定义梯度。
 
-## 四个方向
+## 反向模式和前向模式
 
-- 高阶导数：梯度的梯度（Hessian）、Jacobian；
-- 非标量目标：向量输出对向量输入，需要指定输出权重；
-- 前向模式：`ForwardAccumulator` 计算 JVP；
-- 自定义：`stop_gradient` 截断，`custom_gradient` 自己写反向。
+自动微分有两种基本方向：
+
+- **反向模式（reverse-mode）**：先做前向，再从输出往回推梯度。计算一次就能得到「一个标量输出对所有输入的梯度」。神经网络训练几乎都用它，因为 loss 是一个标量，参数很多。
+- **前向模式（forward-mode）**：从输入方向推，一次得到一个输入方向对输出的导数。适合「输入少、输出多」的场景，比如物理仿真、微分方程。
+
+数学上：
+
+- 反向模式算的是 VJP（vector-Jacobian product）：给定输出侧的权重，返回输入侧的梯度；
+- 前向模式算的是 JVP（Jacobian-vector product）：给定输入方向，返回输出方向。
+
+`tf.GradientTape` 是反向模式；`tf.autodiff.ForwardAccumulator` 是前向模式。
 
 ## 高阶导数
 
@@ -25,66 +32,147 @@ with tf.GradientTape() as outer:
 d2y = outer.gradient(dy, w)       # 6w
 ```
 
-代价是计算和内存都增加；Hessian 是 n×n，n 大时不可承受。只在研究、二阶优化、梯度惩罚、对抗样本分析等场景用。
+代价：
 
-## Jacobian 和 batch Jacobian
+- 计算量增加；
+- 内存增加，尤其是 Hessian；
+- 不是所有算子都支持二阶导。
 
-- `tape.jacobian(y, x)`：逐个输出求导，得到输出维度 × 输入维度的矩阵；
-- `tape.batch_jacobian(y, x)`：保留 batch 维，对每个样本分别求；
-- 底层是多次反向传播，输出维度大时很贵。
+只在研究、二阶优化、梯度惩罚、对抗样本分析、曲率分析等场景用。
+
+## Jacobian 和 Hessian
+
+- `tape.jacobian(y, x)`：输出维度 × 输入维度的矩阵，逐输出求导。
+- `tape.batch_jacobian(y, x)`：保留 batch 维，对每个样本分别求。
+- 底层是多次反向传播；输出维度越大越贵。
+- Hessian = 梯度的 Jacobian，n×n；n 大时不可承受。
 
 ## 非标量目标和 output_gradients
 
-`tape.gradient(y, x)` 在 y 非标量时默认对 y 求和，相当于给每个输出传 1 的权重。要自定义权重（VJP），传 `output_gradients`：
+`tape.gradient(y, x)` 在 y 非标量时默认对 y 求和：
+
+```text
+grad = d(sum(y)) / dx
+```
+
+这相当于给每个输出传权重 1。要指定输出权重，用 `output_gradients`：
 
 ```python
 grad = tape.gradient(y, x, output_gradients=weights)
 ```
 
-这是反向模式的核心形式：给定输出侧的权重，返回输入侧的梯度。
+这就是反向模式的核心形式：给定输出侧的权重，返回输入侧的梯度。做 VJP、对抗样本、梯度惩罚时经常需要。
 
-## 前向模式
+## ForwardAccumulator
 
-反向模式适合「多输入、少输出」；前向模式适合「少输入、多输出」。`tf.autodiff.ForwardAccumulator` 用 JVP（Jacobian-vector product）做前向累积，常用于微分方程、物理仿真、需要逐列 Jacobian 的场景。神经网络训练绝大多数用反向模式，前向模式了解概念即可。
+`tf.autodiff.ForwardAccumulator` 计算 JVP：
+
+- 在构造时指定「对哪个输入、沿哪个方向」；
+- 前向计算时顺带累积方向导数；
+- 可以一次算多个方向的 JVP；
+- 适合输入维度远小于输出维度的场景。
+
+神经网络训练一般不用前向模式；但做雅可比分析、微分方程、物理约束时有用。
 
 ## stop_gradient
 
-`tf.stop_gradient(x)` 在前向时等于 x，反向时不传梯度。用途：
+`tf.stop_gradient(x)`：
+
+- 前向时等于 x；
+- 反向时不传梯度；
+- 值仍然参与计算，只是梯度被截断。
+
+用途：
 
 - 目标网络、EMA 教师；
 - 对抗训练中不希望某一路更新；
-- 截断长序列的梯度；
-- 把某部分当常量。
+- 截断长序列的梯度（TBPTT）；
+- 强化学习里的价值目标；
+- 把某部分当常量，但保留前向数值。
 
-它和「把值转成常量」不同：值仍然参与前向计算，只是不参与反向。
+它和「把值转成常量」不同：值仍然动态，只是梯度不流。
 
 ## custom_gradient
 
-`tf.custom_gradient` 允许自己定义前向函数和反向函数。适用：
+`tf.custom_gradient` 允许自己定义前向函数和反向函数：
 
-- 数值稳定性需要特殊处理；
+```python
+@tf.custom_gradient
+def f(x):
+    y = ...                 # 前向
+    def grad(dy):
+        return ...          # 反向，返回与输入对应的梯度
+    return y, grad
+```
+
+适用：
+
+- 数值稳定性需要特殊处理（log-sum-exp、softmax、归一化）；
 - 使用 TFLite 友好但 TF 没有梯度的运算；
 - 量化感知训练里的 fake quant（直通估计器 STE）；
-- 自定义算子。
+- 自定义算子、近似梯度。
 
 反向函数必须返回与输入对应的梯度；写错不会报错，只会训练不收敛。先用小例子做数值梯度校验。
 
+## 直通估计器（STE）和 QAT
+
+fake quant 的前向把 float 值量化成离散格点，反向直接传 `dy`，假装量化是恒等映射：
+
+```text
+forward:  y = round(clamp(x / scale) + zero_point) * scale
+backward: dy / dx = 1
+```
+
+这样梯度可以穿过量化，训练出对量化更鲁棒的权重。QAT 的整套流程围绕这个思想展开。
+
 ## 梯度裁剪
 
-不是自动微分 API，但和训练稳定性直接相关：`tf.clip_by_global_norm`、`tf.clip_by_norm`、`tf.clip_by_value` 在 `apply_gradients` 前裁剪梯度，防止梯度爆炸。
+不是自动微分 API，但和训练稳定性直接相关：
+
+- `tf.clip_by_global_norm(grads, clip_norm)`：按全局范数缩放；
+- `tf.clip_by_norm`：单张量；
+- `tf.clip_by_value`：逐元素；
+- 在 `apply_gradients` 前做。
+
+梯度爆炸时，裁剪比降学习率更直接；但要先确认不是数据/损失函数的问题。
+
+## 数值校验
+
+自定义梯度或高阶导写完后，用有限差分对照：
+
+```text
+numerical ≈ (f(x + h) - f(x - h)) / (2h)
+```
+
+- 用 `float64`，h 取 1e-4 到 1e-6；
+- 比较相对误差；
+- 只在小规模输入上做；
+- 检查 NaN/Inf 和形状。
+
+## 常见坑
+
+- 对非标量 target 直接求导，误以为得到逐元素梯度；默认是求和。
+- 高阶导忘记 `persistent=True` 或嵌套 tape。
+- `output_gradients` 的 shape 与输出不匹配。
+- `stop_gradient` 截断后，梯度缺一段。
+- 自定义反向返回的梯度形状/顺序不对。
+- 前向模式和反向模式混用，方向搞反。
+- 高阶导内存爆炸；先估算规模。
 
 ## 和 ESP32 路线的关系
 
 普通训练用不到高阶导和 Jacobian。和部署相关的是：
 
 - QAT 的 fake quant 用 `custom_gradient` 实现直通梯度；
-- 某些量化 / 剪枝流程会用 `stop_gradient` 控制哪部分参与训练；
-- 板端推理没有梯度，这些机制只存在于训练。
+- 某些量化/剪枝流程会用 `stop_gradient` 控制哪部分参与训练；
+- 板端推理没有梯度，这些机制只存在于训练；
+- 训练图里的 fake quant 在导出时会被替换成真正的量化参数。
 
 ## 记住
 
 反向模式是默认；高阶导和 Jacobian 是多次反向的叠加，贵，按需用。
 `stop_gradient` 改的是梯度的流向，不是值。
 `custom_gradient` 是最后手段，先用数值校验。
+反向模式适合多输入少输出；前向模式适合少输入多输出。
 
 官方页面：<https://www.tensorflow.org/guide/advanced_autodiff?hl=zh-cn>

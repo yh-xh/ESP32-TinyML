@@ -4,86 +4,154 @@
 
 ## 一句话
 
-计算图是一份「怎么算」的静态说明书：节点是运算，边是张量。`tf.function` 把 Python 函数在首次调用时追踪（tracing）成这样的图，之后复用图执行，不再跑 Python。
+计算图是一份「怎么算」的静态说明书：节点是运算，边是张量。`tf.function` 把 Python 函数在第一次调用时追踪（tracing）成图，之后复用图执行，不再跑 Python。
+
+## 图到底是什么
+
+一张 `tf.Graph` 主要包含：
+
+- `tf.Operation` 节点：矩阵乘、加法、卷积、赋值……
+- `tf.Tensor` 边：节点之间流动的数据；
+- 函数库：`tf.cond` / `tf.while_loop` 的分支、嵌套函数等子图；
+- 捕获：变量句柄、外部资源。
+
+图是纯数据结构，可以序列化、保存、加载、在没有 Python 的环境里执行。SavedModel 和 `.tflite` 的核心都是图。
 
 ## 为什么需要图
 
-eager 所见即所得，但每个小算子都要经过 Python 调度。图有两个 eager 给不了的东西：
+eager 是「Python 逐行调用算子」，好处是直观，代价是：
 
-- **整图优化与并行**：常量折叠、公共子表达式消除、独立子图并行、算子融合、设备放置；
-- **脱离 Python 的部署**：SavedModel、TF Serving、TFLite 都是图，板子上没有 Python。
+- 每个小算子都要经过 Python 调度；
+- 没有全局视角，无法跨算子做常量折叠、算子融合、并行调度；
+- 不能脱离 Python 部署。
 
-图是数据流图，不是代码文本；它可以保存、加载、序列化，在不同环境下执行。
+图把「描述计算」和「执行计算」分开，于是可以：
+
+- **整图优化**：常量折叠、公共子表达式消除、死代码消除、算子融合、内存规划；
+- **并行与设备放置**：独立子图分到多线程/多设备；
+- **脱离 Python**：SavedModel、TF Serving、TFLite、TFLM 都消费图；
+- **跨语言/跨进程**：图是序列化格式，不依赖定义它的 Python 代码。
 
 ## eager 和 graph 的分工
 
-- 开发、调试、看中间值：eager；
-- 训练步、推理函数、导出：`@tf.function` 生成图；
+- 开发、调试、看中间值：eager。
+- 训练步、推理函数、导出：`@tf.function` 生成图。
 - 两者不是互斥模式，而是同一套 TensorFlow 的两层。
 
-## tf.function 做了什么
+Keras 的 `fit` 内部就是「Python 循环 + `tf.function(train_step)`」。`run_eagerly=True` 可以强制每步 eager，方便调试，但会慢。
 
-`@tf.function` 装饰一个 Python 函数，返回一个可调用的包装器。它不会立刻建图：
+## tf.function 的生命周期
 
-1. 首次用某种输入调用时，真正执行一遍 Python 函数（tracing）；
-2. 执行过程中，每个 `tf.*` 运算被记录成图节点，Tensor 参数变成占位符；
-3. 产出一份「图 + 输入输出规格」的 ConcreteFunction，缓存起来；
-4. 之后同签名的调用直接执行图，Python 函数体不再运行。
+`@tf.function` 装饰函数时，返回的是一个包装器（`PolymorphicFunction`），**不会立刻建图**。
 
-所以「第一次调用慢、后面快」是正常的：第一次付 tracing 成本，后面省 Python 调度。
+第一次用某种输入调用时：
+
+1. 计算输入的签名（dtype、shape、结构、Python 字面量）；
+2. 新建一张 `FuncGraph`；
+3. 真正执行一遍 Python 函数体（tracing）；
+4. 把执行中遇到的每个 `tf.*` 运算记录成图节点；
+5. 产出「图 + 输入输出规格 + 捕获」的 `ConcreteFunction`，存入缓存；
+6. 执行这张图，返回结果。
+
+之后同签名的调用直接执行图，Python 函数体不再运行。新签名才会 tracing 新图。
 
 ## 签名和多态
 
-签名描述输入规格，不是这一次的数值：
+签名描述的是**输入规格**，不是这一次的数值：
 
-- Tensor 的签名是 dtype + shape；值不进签名，因为值只在执行时流入；
-- Python 值（int、float、bool、str、None、由它们组成的容器）的**值本身**进签名，因为 tracing 时 Python 代码可能用它决定分支、循环次数、常量；
-- 新签名 → 重新 tracing → 新图；同签名 → 复用。
+- Tensor 参数：dtype + shape（以及 sparse/ragged 等结构）；
+- Python 值参数：值本身（如 `Literal[5]`）也进入签名；
+- 容器：结构递归描述。
 
-一个 `tf.function` 可以持有多张图（对应多种签名），这就是官方说的「多态」。它和面向对象的子类型多态不是同一种多态，更接近「函数重载」：同一个调用入口，按参数规格选择不同的实现（图）。
+一个 `tf.function` 可以持有多张图，对应多种签名。这就是官方说的「多态」：同一个调用入口，按参数规格选择不同的具体实现。它和面向对象的子类型多态不是同一种，更接近函数重载；实现不是手写的，而是 tracing 自动生成的。
 
-## tracing 时发生了什么
+## tracing 时到底发生了什么
 
-- Python 语句真的执行，所以 `print`、list 操作、Python 的 if/for 只在 tracing 时发生一次；
-- TF 运算不计算真实结果，只往图里加节点；
-- Tensor 参数是符号张量，没有值；`.numpy()`、`int(tensor)` 会失败；
-- 条件是 Tensor 的 if/for 会被 AutoGraph 改写成 `tf.cond` / `tf.while_loop`，这样分支和循环进入图；
-- 条件是 Python 值的 if/for 在 tracing 时定死，换值可能要重录。
+- Python 语句真的执行：`print`、list 操作、Python 的 `if` / `for`、文件读写都只在 tracing 时发生。
+- TF 运算不计算真实结果，只往图里加节点。
+- Tensor 参数变成符号占位符，没有值；`.numpy()`、`int(tensor)` 会失败。
+- Python 数值/字符串保持 Python 对象；参与 TF 运算时被固化成常量。
+- 条件是 Tensor 的 `if` / `for` 会被 AutoGraph 改写成 `tf.cond` / `tf.while_loop`，进入图。
+- 条件是 Python 值的 `if` / `for` 在 tracing 时定死，换值可能重录。
 
-这解释了最常见的一类「为什么和预期不一样」：print 只打一次、Python 计数器不增长、分支不随数据变化。
+这解释了最常见的一类「为什么和预期不一样」：print 只打一次、Python 计数器不增长、数据相关的分支不生效、随机数每次一样。
 
-## 变量和副作用
+## 变量、捕获和副作用
 
-- 变量在函数外创建，函数内只更新；图捕获的是变量句柄；
-- 普通 Python 全局变量被当作常量固化，改它不会影响已录好的图；
-- 文件写入、网络请求、Python 随机数都只在 tracing 时发生；要每次执行都发生的，用 `tf.print` / TF 运算 / `tf.random`；
-- 图是「非严格执行」：只算能产生可观察效果的运算，没被用到的节点可能被剪掉，里面的错误也不一定抛。
+- 变量在函数外创建，函数内只更新；图捕获的是变量句柄，值变化不重录。
+- 普通 Python 全局变量被当作常量固化，改外部变量不会影响已录好的图。
+- 文件写入、网络请求、Python 随机数都只在 tracing 时发生；要每次执行都发生的，用 `tf.print` / TF 运算 / `tf.random`。
+- 图是「非严格执行」：运行时只算能产生可观察效果的运算（返回值、`tf.print`、变量修改、断言）。没被用到的节点可能被剪掉，里面的错误也不一定抛。
+- 因此不能依赖「写出来的代码一定执行」来触发异常或副作用。
 
-## 好处和代价
+## 执行和优化
 
-好处：去 Python 开销、整图优化、多设备调度、可导出部署。
+图执行时，TF runtime 会按依赖顺序调度节点，可能：
 
-代价：首次 tracing 慢；调试要靠 `tf.print`、`run_functions_eagerly`、TensorBoard；签名不稳会反复重录；Python 副作用语义变了。
+- 把常量折叠成更少的节点；
+- 消除重复子表达式；
+- 把独立分支并行；
+- 把相邻算子融合（XLA / Grappler）；
+- 决定每个节点放在 CPU 还是 GPU。
 
-## 实践规则
+`tf.function(jit_compile=True)` 会走 XLA 编译，对控制流多、小张量多的代码收益更明显；普通训练不一定需要。
 
-- 装饰最外层的一块（训练步、整个推理函数），不要给每个小函数都加；
-- 每步变化的数据用 Tensor 传，配置类用 Python 值；
-- 变量在函数外创建；
-- 避免签名漂移（batch shape、Python 参数、dtype）；
-- 想看 tracing 次数，在函数里放 `print("Tracing!")`；
-- 调试图函数时临时 `tf.config.run_functions_eagerly(True)`。
+## 重新 tracing（retracing）
+
+以下情况会产生新图：
+
+- 新的 dtype / shape / 结构；
+- 新的 Python 参数值；
+- 在函数里把 Tensor 当 Python 值读（`.numpy()` 等）导致 trace 依赖具体值；
+- 分布式策略、设备上下文变化。
+
+代价：
+
+- 第一次 tracing 有开销，训练第一步慢是正常的；
+- 新签名反复出现会反复 tracing，训练会明显变慢；
+- 每张图都占内存。
+
+控制手段：
+
+- 用 Tensor 传每步变化的量，Python 值只传配置；
+- `input_signature` 把 shape 标成 `None`，避免 batch 大小变化重录；
+- `tf.function(reduce_retracing=True)` 让形状在多次 tracing 后泛化；
+- 监控 tracing 次数：函数里放 `print("Tracing!")`，或看 `pretty_printed_concrete_signatures()`。
+
+## 调试和观察
+
+- `tf.config.run_functions_eagerly(True)`：让 `tf.function` 退化为逐行执行，用来对比行为；用完关掉。
+- `tf.print`：在图内打印张量值，每次执行都会输出。
+- `get_concrete_function(...)`：取某个签名的具体函数，查看 `.graph`、`.function_type`、捕获。
+- TensorBoard 的 graph 面板：可视化图结构；不需要读懂 graph def 的每个节点。
+- `experimental_get_tracing_count()`：看已经 tracing 了多少次。
 
 ## 和 ESP32 路线的关系
 
-TFLite 转换器要的是图（SavedModel 里的 ConcreteFunction），不是 Python 代码。`tf.function` 是训练代码和部署产物之间的桥：训练步用它提速，导出时用它固定输入签名和动态维度。
+TFLite 转换器要的是图，不是 Python 代码：
 
-部署前要保证模型里的算子都能进图、能被 TFLite 支持；依赖 Python 控制流或 eager 行为的写法，到转换那一步会暴露。
+- Keras 模型 → 追踪成 ConcreteFunction / SavedModel → Converter → `.tflite`；
+- `.tflite` 是静态推理图，TFLM 只负责按图执行；
+- 任何 eager-only 的 Python 逻辑都不会进入 `.tflite`；
+- 导出前要保证输入签名固定、算子可转换、没有动态 Python 控制流。
+
+`tf.function` 是训练代码和部署产物之间的桥：训练步用它提速，导出时用它固定输入签名和动态维度。
+
+## 常见误解
+
+- **「装饰器一用就建图」**：不，首次调用才 tracing；不调用就没有图。
+- **「一个 tf.function 只有一张图」**：每个签名一张，多个签名多张。
+- **「Python 值也会变成占位符」**：不会，值被固化；要动态就传 Tensor。
+- **「Tensor 的值会影响签名」**：正常写法下不会，dtype/shape 才会；Python 值才按值区分。
+- **「图里 print 每次都会执行」**：普通 print 只在 tracing 时；用 `tf.print`。
+- **「图里创建变量没问题」**：变量必须在外创建。
+- **「重录是 bug」**：是机制；但频繁重录是性能问题。
 
 ## 记住
 
-eager 是「现在就算」，图是「先描述再算」。
-`tf.function` 不是把 Python 变快，而是把函数录成图，让后续调用不再经过 Python。
-tracing 是录制过程，图是录像带，执行是播放。
+图是「先描述再算」，eager 是「现在就算」。
+`tf.function` 不是把 Python 变快，而是把函数录成图，后续调用不再经过 Python。
+tracing 是录制，图是录像带，执行是播放。
+谁影响图的结构，谁就必须在 tracing 时确定；谁只是数据，谁就可以留到运行时。
 
 官方页面：<https://www.tensorflow.org/guide/intro_to_graphs?hl=zh-cn>

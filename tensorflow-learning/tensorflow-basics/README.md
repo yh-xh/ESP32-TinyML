@@ -2,7 +2,7 @@
 
 > 对应 TensorFlow 官方指南左侧「TensorFlow basics / TensorFlow 基础知识」中的 12 个主题。
 > 版本：TensorFlow 2.15.1 / Keras 2.15。
-> 定位：用通俗的中文把每个主题讲清楚，不逐字翻译，不堆源码示例；细节以每篇末尾的官方链接为准。
+> 定位：每篇按「机制 → 边界 → 常见坑 → 与训练/部署的关系」展开，用通俗的中文讲清楚，不逐字翻译，不堆源码示例；细节以每篇末尾的官方链接为准。
 > 英文站现在把 Tensor slicing、Advanced autodiff、Ragged/Sparse tensor、NumPy API 放在「TensorFlow in depth」分组，中文旧版侧栏把它们都归在基础知识下；这里按截图顺序收齐。
 
 ## 这组笔记解决什么
