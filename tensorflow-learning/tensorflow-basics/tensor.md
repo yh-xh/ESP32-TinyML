@@ -6,38 +6,75 @@
 
 张量是 TensorFlow 的基本数据单位：带 **shape、dtype、device** 的多维数组，值不可变；所有运算都产生新的张量。
 
+## 先建立心智模型
+
+把张量想成三样东西的组合：
+
+```text
+一块数据（可能为空，也可能是符号占位）
++ shape（每一维多长）
++ dtype（每个元素是什么类型）
+```
+
+再加一个运行环境：
+
+```text
+device：数据在 CPU 内存还是 GPU 显存
+```
+
+TensorFlow 的算子只认这四样信息。shape 和 dtype 决定能连哪些节点，device 决定在哪执行。值在 eager 下存在，在图里只是符号。
+
 ## 四个属性
 
 - **rank（秩）**：有几个维度。标量 rank 0，向量 rank 1，矩阵 rank 2。
 - **shape**：每一维的长度。`(2, 3)` 是 2 行 3 列；标量的 shape 是 `()`，不是 `(1,)`。
 - **dtype**：元素类型。模型常用 `float32`；索引常用 `int32` / `int64`；量化模型用 `int8` / `uint8`。
-- **device**：张量在 CPU 内存还是 GPU 显存上。设备不同，运算可能触发拷贝。
+- **device**：张量在哪个设备上。
 
-`tf.constant([[1, 2], [3, 4]])` 的 rank 是 2，shape 是 `(2, 2)`，dtype 是 `int32`。Python 浮点数默认 `float32`，整数默认 `int32`；NumPy 常见 `float64` / `int64`，跨库时很容易踩 dtype 坑。
+```python
+x = tf.constant([[1., 2.], [3., 4.]])
+x.shape    # (2, 2)
+x.dtype    # float32
+x.device   # /job:localhost/.../CPU:0 之类
+```
+
+TensorFlow 的 Python 浮点数默认 `float32`，整数默认 `int32`；NumPy 常见 `float64` / `int64`，跨库时很容易踩 dtype 坑。
+
+## tf.Tensor 和 np.ndarray 的差异
+
+| 维度 | tf.Tensor | np.ndarray |
+|---|---|---|
+| 可变性 | 不可变，运算产生新值 | 可原地修改 |
+| 视图 | 不保证视图语义 | 常见视图/共享内存 |
+| 默认 dtype | `float32` / `int32` | `float64` / `int64` |
+| 设备 | 可在 CPU/GPU | 主机内存 |
+| 计算图 | 图里可以是符号 | 总是具体值 |
+| 自动微分 | 支持 TF 算子求导 | 不参与 TF 图求导 |
+| 部署 | 可进 SavedModel/TFLite | 需要转换 |
+
+这张表解释了为什么「NumPy 代码直接搬进 TF」经常出问题：默认 dtype、原地修改、视图、设备拷贝都可能不同。
 
 ## 不可变意味着什么
 
 张量的值创建后固定。`x[0] = 5`、`x += 1` 这类原地修改不成立；`x + 1` 产生一个新张量，原来的 `x` 不变。
 
-这带来三个直接后果：
+三个直接后果：
 
-1. 张量可以安全地共享、缓存、并行读取，不需要担心某处偷偷改值；
+1. 张量可以安全地共享、缓存、并行读取；
 2. 更新状态必须用 `tf.Variable`，不能用张量；
 3. 图里每个运算都是纯函数式的节点，输入确定，输出确定，便于优化和求导。
-
-NumPy 的「视图」思维要放下：TF 切片、reshape 通常产生新的张量语义，不要假设它们和原数组共享内存。
 
 ## 创建和转换
 
 从 Python/NumPy 创建：`tf.constant`、`tf.convert_to_tensor`。按形状创建：`tf.zeros`、`tf.ones`、`tf.fill`、`tf.random.uniform` / `tf.random.normal`。
 
 ```python
-x = tf.constant([[1., 2.], [3., 4.]])   # shape (2,2), dtype float32
-y = tf.zeros((3, 4))                    # 全 0
-z = tf.random.normal((2, 3))            # 正态随机
+x = tf.constant([[1., 2.], [3., 4.]])   # (2,2) float32
+y = tf.zeros((3, 4))
+z = tf.random.normal((2, 3))
 ```
 
-`tf.TensorSpec(shape, dtype)` 是「张量的规格描述」，不是张量本身。`tf.function` 的输入签名、SavedModel 的输入签名、TFLite 的输入描述，都是这种规格。shape 里的 `None` 表示该维长度在运行时才确定。
+`tf.TensorSpec(shape, dtype)` 是「张量的规格描述」，不是张量本身。`tf.function` 的输入签名、SavedModel 的输入签名、TFLite 的输入描述，都是这种规格。`None` 表示该维长度运行时才确定。
 
 ## 运算的三个层次
 
@@ -52,7 +89,7 @@ z = tf.random.normal((2, 3))            # 正态随机
 (N, 5) reduce_sum(axis=0) -> (5,)
 ```
 
-einsum、tensordot、conv 等更复杂的运算，底层也是这些基本操作的组合。
+更复杂的 einsum、tensordot、conv，底层也是这些基本操作的组合。
 
 ## dtype 比 NumPy 严格
 
@@ -62,7 +99,11 @@ TF 不会默默把 `int32` 和 `float32` 混在一起算，通常会直接报错
 tf.cast(x, tf.float32)
 ```
 
-模型内部要统一 dtype。输入预处理把 `uint8` 转成 `float32`，归一化后再进模型；导出 TFLite 时，输入输出 dtype 又可能变成 `int8`，边界处必须转换。
+模型内部要统一 dtype：
+
+- 输入预处理把 `uint8` 转成 `float32`，归一化后再进模型；
+- 导出 TFLite 时，输入输出 dtype 又可能变成 `int8`；
+- 边界处必须按 scale/zero_point 转换。
 
 `tf.constant(1)` 是 `int32`，`tf.constant(1.)` 是 `float32`。写常量时的小数点会改变 dtype。
 
@@ -87,15 +128,18 @@ tf.cast(x, tf.float32)
 - 图像是 `(H, W, C)`，批量是 `(N, H, W, C)`；
 - 不要把 `(N, 1)` 和 `(N,)` 混着用，广播可能悄悄产生错误形状而不报错。
 
-## 形状变换
+## shape 相关的操作
 
-- `tf.reshape`：按行优先顺序重新解释形状，不改变元素顺序；元素总数必须一致。
-- `tf.expand_dims` / `x[None]` / `tf.newaxis`：加一维。
-- `tf.squeeze`：去掉长度为 1 的维。
-- `tf.transpose`：交换维度顺序；会搬数据。
-- `tf.concat` / `tf.stack`：沿已有维拼接 / 新建一维堆叠。
+| 操作 | 作用 | 是否改变数据顺序 |
+|---|---|---|
+| `tf.reshape` | 按行优先重新解释形状 | 否（只改解释） |
+| `tf.transpose` | 交换维度顺序 | 是（搬数据） |
+| `tf.expand_dims` / `x[None]` | 加一维 | 否 |
+| `tf.squeeze` | 去掉长度为 1 的维 | 否 |
+| `tf.concat` | 沿已有维拼接 | 是（组合数据） |
+| `tf.stack` | 新建一维堆叠 | 是（组合数据） |
 
-reshape 和 transpose 不是一回事。`reshape` 只改「怎么解释同一串元素」，`transpose` 改的是维度顺序和内存布局。做图像模型时，`(N, H, W, C)` 与 `(N, C, H, W)` 的混用是常见 bug。
+reshape 和 transpose 不是一回事。做图像模型时，`(N, H, W, C)` 与 `(N, C, H, W)` 的混用是常见 bug。
 
 ## eager 张量和图张量
 
@@ -107,14 +151,14 @@ eager 下的 `EagerTensor` 有具体值，可以 `.numpy()`、打印、参与 Py
 
 - `.numpy()`、`int(x)`、`bool(x)` 会失败；
 - 依赖张量值的 Python `if` / `for` 需要被 AutoGraph 转成 `tf.cond` / `tf.while_loop`；
-- shape 变化可能导致重新 tracing（详见图和函数）。
+- shape 变化可能导致重新 tracing。
 
 ## 内存和设备
 
 张量可能位于 CPU 或 GPU。GPU 张量转 NumPy 会同步设备并把数据拷回主机：
 
 ```python
-v = x.numpy()   # 可能触发一次 device -> host 拷贝
+v = x.numpy()   # 可能触发 device -> host 拷贝
 ```
 
 在训练循环里对大张量频繁 `.numpy()` 会严重拖慢速度。查看张量值用 `tf.print`（图内）或少量采样。
@@ -133,10 +177,36 @@ v = x.numpy()   # 可能触发一次 device -> host 拷贝
 - 把 `(N,)` 和 `(N, 1)` 当同一回事，导致 Dense 输出 shape 错。
 - 用 `*` 做矩阵乘；应该用 `@`。
 - 以为 `reshape` 会重排元素；它只改变形状解释。
-- 用 Python `for` 遍历张量元素做计算；这会产生大量小算子，应该向量化。
+- 用 Python `for` 遍历张量元素做计算；会产生大量小算子，应该向量化。
 - 忽略 dtype：NumPy 的 `float64` 直接进模型，导致类型错误或额外转换。
 - 以为张量能原地改；需要状态用 `tf.Variable`。
 - 在 `tf.function` 里对大张量 `.numpy()`，结果直接报错或破坏图。
+
+## 学完能做什么
+
+### 必须能不看资料解释 / 写出来
+
+1. shape、dtype、device、rank 各是什么；标量的 shape 为什么是 `()`。
+2. 为什么张量不可变；需要可变状态时用什么。
+3. 广播的右对齐规则，能判断 `(2,3)+(2,)`、`(3,1)+(3,)` 能不能算。
+4. `@` 和 `*` 的区别；reshape 和 transpose 的区别。
+5. 为什么 `(N,)` 和 `(N,1)` 不是一回事。
+6. 为什么在 `tf.function` 里 `.numpy()` 会失败。
+
+### 应该理解
+
+- TF 的 dtype 为什么比 NumPy 严格；`tf.cast` 用在哪。
+- TensorSpec 是什么，和 Tensor 有什么区别。
+- eager 张量和图张量的区别。
+- 为什么 GPU 张量转 NumPy 会慢。
+- TFLite 为什么偏好静态 shape。
+
+### 知道即可
+
+- string / variant / resource 张量的细节；
+- ragged / sparse 的内部存储；
+- 设备放置策略；
+- XLA 对 shape 的要求。
 
 ## 和 ESP32 路线的关系
 

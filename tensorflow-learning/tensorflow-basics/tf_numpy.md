@@ -6,9 +6,21 @@
 
 `tf.experimental.numpy` 让你在 TensorFlow 张量上使用 NumPy 风格的函数；它仍然是 TF 运算，能跑在设备上，也能参与自动微分。
 
-## 它是什么
+## 先建立心智模型
 
-TensorFlow 实现了一套 NumPy 兼容的 API，放在 `tf.experimental.numpy` 下：
+“在 TF 里用 NumPy”有三种完全不同的东西，先分清：
+
+| 方式 | 是什么 | 能进图/部署吗 | 有梯度吗 |
+|---|---|---|---|
+| 纯 NumPy（`import numpy as np`） | 主机上的 Python 数组计算 | 不能直接进 TFLite | 不参与 TF 求导 |
+| `tf.experimental.numpy` | NumPy 风格的 **TF 算子** | 能进图；支持的算子可转换 | 支持的算子可以 |
+| `tf.numpy_function` | 把 Python/NumPy 函数包成 TF op | 不能进 TFLite | 通常没有/需手动定义 |
+
+这篇讲的是第二种；第一种是数据预处理，第三种是“在 TF 图里调用一段 Python 代码”的逃生口，三者不要混。
+
+## tf.experimental.numpy 是什么
+
+TensorFlow 实现了一套 NumPy 兼容 API，放在 `tf.experimental.numpy` 下：
 
 - `sum`、`mean`、`std`、`min`、`max`；
 - `arange`、`linspace`、`zeros`、`ones`；
@@ -23,9 +35,7 @@ TensorFlow 实现了一套 NumPy 兼容的 API，放在 `tf.experimental.numpy` 
 - 支持梯度的算子可以参与自动微分；
 - 不是所有 NumPy API 都实现了，冷门函数可能缺失。
 
-## 和 NumPy 的关系
-
-`tf.experimental.numpy` 是「NumPy 风格」，不是「NumPy 本身」：
+## 和 NumPy 的互操作
 
 - NumPy 数组可以传给 TF 运算，TF 会自动转张量；
 - 张量转 NumPy 用 `tensor.numpy()` 或 `np.array(tensor)`；
@@ -79,8 +89,6 @@ TF 张量不可变：
 
 ## 和 tf.numpy_function 的区别
 
-这两个东西完全不同：
-
 - `tf.experimental.numpy`：NumPy 风格的 **TF 算子**；能进图、能上设备、支持的算子有梯度。
 - `tf.numpy_function`：把一个 **Python/NumPy 函数**包成一个 TF op；函数体在运行时以 Python 执行，不能进 TFLite，梯度通常需要手动定义（或者没有梯度），并且会阻断图优化。
 
@@ -103,14 +111,6 @@ TF 张量不可变：
 
 模型主体、导出和部署仍然用 TF/Keras 原生 API。TFLite 转换器只认识 TF 图里的算子，不会执行 Python 的 NumPy 代码。
 
-## 和 ESP32 路线的关系
-
-- 数据准备、特征工程：NumPy 或 `tf.experimental.numpy` 都可以；
-- 模型内部：用 TF/Keras 算子，保证能进图和转换；
-- 不要把关键预处理留在 Python/NumPy 里却期望它进入 `.tflite`；需要进模型的逻辑必须写成 TF 运算；
-- 训练和板端预处理要保持一致，否则精度会掉；
-- `tf.numpy_function` 不能转 TFLite，部署路径上不要用。
-
 ## 常见坑
 
 - 以为 `tf.experimental.numpy` 就是 NumPy；其实 API 覆盖和类型提升都有差异。
@@ -120,6 +120,39 @@ TF 张量不可变：
 - 在 `tf.function` 里直接调用 `np.*`，以为会被追踪。
 - 把 `tf.numpy_function` 放进要转 TFLite 的模型。
 - 全局打开 NumPy 行为后，旧代码的 dtype 行为变了。
+
+## 学完能做什么
+
+### 必须能不看资料解释 / 写出来
+
+1. 纯 NumPy、`tf.experimental.numpy`、`tf.numpy_function` 三者的区别。
+2. 为什么 TF 张量不可变、没有 NumPy 的视图语义。
+3. dtype 差异：`float32` vs `float64`，何时需要 `tf.cast`。
+4. GPU 张量转 NumPy 的代价。
+5. 为什么部署逻辑只能用图里的 TF 算子。
+
+### 应该理解
+
+- 类型提升规则为什么会影响模型输入。
+- `experimental_enable_numpy_behavior` 的全局影响。
+- API 覆盖为什么不可能 100% 和 NumPy 一致。
+- `tf.numpy_function` 为什么不能进 TFLite。
+- 哪些 NumPy 风格算子有梯度。
+
+### 知道即可
+
+- `tf.experimental.numpy` 的完整 API 列表；
+- `ndarray` 兼容层的实现；
+- NumPy 2.x 的兼容性变化；
+- 设备放置和拷贝的具体策略。
+
+## 和 ESP32 路线的关系
+
+- 数据准备、特征工程：NumPy 或 `tf.experimental.numpy` 都可以；
+- 模型内部：用 TF/Keras 算子，保证能进图和转换；
+- 不要把关键预处理留在 Python/NumPy 里却期望它进入 `.tflite`；需要进模型的逻辑必须写成 TF 运算；
+- `tf.numpy_function` 不能转 TFLite，部署路径上不要用；
+- 训练和板端预处理要保持一致，否则精度会掉。
 
 ## 记住
 

@@ -6,6 +6,19 @@
 
 计算图是一份「怎么算」的静态说明书：节点是运算，边是张量。`tf.function` 把 Python 函数在第一次调用时追踪（tracing）成图，之后复用图执行，不再跑 Python。
 
+## 先建立心智模型
+
+把执行过程想成两层：
+
+```text
+Python 层：定义计算、控制流程、处理数据
+图执行层：TF runtime 按图调度算子、读写变量、使用设备
+```
+
+eager 是「Python 每调用一个算子，执行层立刻算一个」；graph 是「先在 Python 层把整张图描述出来，再交给执行层整体跑」。
+
+`tf.function` 就是这两层之间的转换器。
+
 ## 图到底是什么
 
 一张 `tf.Graph` 主要包含：
@@ -32,13 +45,19 @@ eager 是「Python 逐行调用算子」，好处是直观，代价是：
 - **脱离 Python**：SavedModel、TF Serving、TFLite、TFLM 都消费图；
 - **跨语言/跨进程**：图是序列化格式，不依赖定义它的 Python 代码。
 
-## eager 和 graph 的分工
+## eager 和 graph 对比
 
-- 开发、调试、看中间值：eager。
-- 训练步、推理函数、导出：`@tf.function` 生成图。
-- 两者不是互斥模式，而是同一套 TensorFlow 的两层。
+| 维度 | eager | graph（`tf.function`） |
+|---|---|---|
+| 执行时机 | 调用时立即执行 | 先建图，之后整体执行 |
+| Python 参与 | 每个算子都要经过 Python | 图执行时不需要 Python |
+| 调试 | 直观，print/断点/异常栈 | 需要 `tf.print`、切 eager、看图 |
+| 控制流 | 原生 Python | AutoGraph 转 `tf.cond` / `tf.while_loop` |
+| 优化 | 局部优化为主 | 常量折叠、CSE、并行、融合、设备放置 |
+| 部署 | 需要先 trace/export | 图可序列化，SavedModel/TFLite 直接消费 |
+| 适合 | 开发、调试、研究 | 训练步、推理、性能敏感、部署 |
 
-Keras 的 `fit` 内部就是「Python 循环 + `tf.function(train_step)`」。`run_eagerly=True` 可以强制每步 eager，方便调试，但会慢。
+两者不是二选一。Keras 的 `fit` 内部就是「Python 循环 + `tf.function(train_step)`」。
 
 ## tf.function 的生命周期
 
@@ -59,9 +78,11 @@ Keras 的 `fit` 内部就是「Python 循环 + `tf.function(train_step)`」。`r
 
 签名描述的是**输入规格**，不是这一次的数值：
 
-- Tensor 参数：dtype + shape（以及 sparse/ragged 等结构）；
-- Python 值参数：值本身（如 `Literal[5]`）也进入签名；
-- 容器：结构递归描述。
+| 参数类型 | 签名记录什么 | 值变化会重录吗 |
+|---|---|---|
+| Tensor | dtype + shape（以及 sparse/ragged 结构） | 不会；dtype/shape 变才会 |
+| Python 值 | 值本身（如 `Literal[5]`） | 会 |
+| 容器 | 结构递归描述 | 元素值变可能重录 |
 
 一个 `tf.function` 可以持有多张图，对应多种签名。这就是官方说的「多态」：同一个调用入口，按参数规格选择不同的具体实现。它和面向对象的子类型多态不是同一种，更接近函数重载；实现不是手写的，而是 tracing 自动生成的。
 
@@ -126,6 +147,44 @@ Keras 的 `fit` 内部就是「Python 循环 + `tf.function(train_step)`」。`r
 - TensorBoard 的 graph 面板：可视化图结构；不需要读懂 graph def 的每个节点。
 - `experimental_get_tracing_count()`：看已经 tracing 了多少次。
 
+## 常见误解
+
+- **「装饰器一用就建图」**：不，首次调用才 tracing；不调用就没有图。
+- **「一个 tf.function 只有一张图」**：每个签名一张，多个签名多张。
+- **「Python 值也会变成占位符」**：不会，值被固化；要动态就传 Tensor。
+- **「Tensor 的值会影响签名」**：正常写法下不会，dtype/shape 才会；Python 值才按值区分。
+- **「图里 print 每次都会执行」**：普通 print 只在 tracing 时；用 `tf.print`。
+- **「图里创建变量没问题」**：变量必须在外创建。
+- **「重录是 bug」**：是机制；但频繁重录是性能问题。
+- **「图只会执行写出来的代码」**：非严格执行，没用到的节点可能被剪掉。
+
+## 学完能做什么
+
+### 必须能不看资料解释 / 写出来
+
+1. 图是什么：节点、边、函数库、捕获。
+2. eager 和 graph 的差异，以及为什么需要图。
+3. `tf.function` 的 tracing 生命周期；首次调用为什么慢。
+4. 签名是什么；Tensor 参数和 Python 值参数的区别；为什么会重录。
+5. tracing 时 Python 副作用只发生一次；`.numpy()` 为什么失败。
+6. 变量为什么必须在外创建、图为什么捕获句柄。
+7. 怎么调试图函数：`tf.print`、`run_functions_eagerly`、tracing 计数。
+
+### 应该理解
+
+- 非严格执行（只算可观察效果）意味着什么。
+- AutoGraph 如何把 Python 控制流转成图。
+- 常量折叠、CSE、算子融合、XLA 的收益和代价。
+- 为什么频繁重录会让训练变慢。
+- SavedModel / TFLite 为什么需要图。
+
+### 知道即可
+
+- `FuncGraph` / `ConcreteFunction` / `FunctionType` 的内部结构；
+- Grappler 的优化 pass 列表；
+- XLA 的编译细节；
+- graph def 的文本格式。
+
 ## 和 ESP32 路线的关系
 
 TFLite 转换器要的是图，不是 Python 代码：
@@ -136,16 +195,6 @@ TFLite 转换器要的是图，不是 Python 代码：
 - 导出前要保证输入签名固定、算子可转换、没有动态 Python 控制流。
 
 `tf.function` 是训练代码和部署产物之间的桥：训练步用它提速，导出时用它固定输入签名和动态维度。
-
-## 常见误解
-
-- **「装饰器一用就建图」**：不，首次调用才 tracing；不调用就没有图。
-- **「一个 tf.function 只有一张图」**：每个签名一张，多个签名多张。
-- **「Python 值也会变成占位符」**：不会，值被固化；要动态就传 Tensor。
-- **「Tensor 的值会影响签名」**：正常写法下不会，dtype/shape 才会；Python 值才按值区分。
-- **「图里 print 每次都会执行」**：普通 print 只在 tracing 时；用 `tf.print`。
-- **「图里创建变量没问题」**：变量必须在外创建。
-- **「重录是 bug」**：是机制；但频繁重录是性能问题。
 
 ## 记住
 
