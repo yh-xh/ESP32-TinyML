@@ -121,9 +121,7 @@ TF 张量不可变：
 - 把 `tf.numpy_function` 放进要转 TFLite 的模型。
 - 全局打开 NumPy 行为后，旧代码的 dtype 行为变了。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. 纯 NumPy、`tf.experimental.numpy`、`tf.numpy_function` 三者的区别。
 2. 为什么 TF 张量不可变、没有 NumPy 的视图语义。

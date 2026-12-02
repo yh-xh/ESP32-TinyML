@@ -149,9 +149,7 @@ TFLite 对稀疏张量的支持很有限，TFLM 基本没有。部署路径应�
 - 把 `tf.IndexedSlices` 和 `SparseTensor` 混用。
 - 训练能跑，导出 TFLite 失败。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. 稠密 vs 稀疏的存储/计算差异。
 2. COO 结构：indices / values / dense_shape。

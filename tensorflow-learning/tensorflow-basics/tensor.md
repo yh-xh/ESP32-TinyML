@@ -182,9 +182,7 @@ v = x.numpy()   # 可能触发 device -> host 拷贝
 - 以为张量能原地改；需要状态用 `tf.Variable`。
 - 在 `tf.function` 里对大张量 `.numpy()`，结果直接报错或破坏图。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. shape、dtype、device、rank 各是什么；标量的 shape 为什么是 `()`。
 2. 为什么张量不可变；需要可变状态时用什么。

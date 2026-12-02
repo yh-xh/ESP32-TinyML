@@ -288,17 +288,15 @@ reconstructed = tf.keras.models.load_model("model.keras")
 - **在 `@tf.function` 里懒建变量**：可能触发 singleton 变量错误；用 Keras `build`。
 - **依赖 `variables` 的顺序**：内部遍历顺序，不是创建顺序。
 
-## 七、学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 七、掌握标准
 
 1. 模型 = 前向函数 + 变量；三种保存方式各保存了什么。
-2. 写一个 `tf.Module`，用 `variables` / `trainable_variables` 找到变量。
-3. 把 Module 改成 Keras Layer：继承 Layer、写 `build` 和 `call`、用 `add_weight`。
+2. 看懂一个 `tf.Module` 的变量收集；能解释 `variables` / `trainable_variables` 的区别。
+3. 解释从 Module 改成 Keras Layer 需要改什么：继承 Layer、`build` / `call` 的分工、`add_weight`。
 4. 解释 `__call__` 和 `call` 的区别；为什么不直接调用 `call`。
 5. 解释 `build` 为什么只调用一次、为什么变量要在 build 里创建。
 6. 选 Sequential / Functional / Subclassing，并说明理由。
-7. 保存/加载 checkpoint、SavedModel、Keras 模型；说清各自依赖什么、丢失什么。
+7. 解释 checkpoint、SavedModel、Keras 模型各自保存什么、加载后得到什么、丢失什么。
 8. 解释 SavedModel 为什么能脱离 Python 类运行，而 checkpoint 不能。
 
 ### 应该理解

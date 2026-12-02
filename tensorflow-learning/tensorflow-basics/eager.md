@@ -121,9 +121,7 @@ TensorFlow 2 把这一层默认隐藏了：
 - **「Python `if` 会在端侧执行」**：导出后没有 Python；条件必须变成图里的控制流，或者在 tracing 时定死。
 - **「eager 和 tf.function 的行为一定一致」**：Python 副作用、控制流、异常处理在两种模式下可能不同。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. eager 和 graph 的执行区别；为什么 TF2 默认 eager。
 2. EagerTensor 和 Graph Tensor 的区别；`.numpy()` 为什么在 `tf.function` 里失败。

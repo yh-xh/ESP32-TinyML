@@ -43,7 +43,7 @@
 
 | 层级 | 内容 | 标准 |
 |---|---|---|
-| 必须会 | 张量 shape/dtype、变量、GradientTape、tracing/`tf.function`、Layer 的 build/call、训练循环、三种保存方式 | 不看资料能解释，能写最小例子 |
+| 核心 | 张量 shape/dtype、变量、GradientTape、tracing/`tf.function`、Layer 的 build/call、训练循环、三种保存方式 | 能用自己的话解释机制和取舍，能看懂最小例子 |
 | 应该理解 | eager/graph 的边界、广播、重录、优化器状态、Keras vs Module、ragged/sparse 的取舍 | 能说清「为什么」，不要求背 API |
 | 知道即可 | CheckpointManager、TensorBoard trace、`get_config`、分布式、Sonnet | 知道名字、用途和什么时候查 |
 
@@ -66,12 +66,12 @@
 
 ## 每篇读完后应能解释
 
-| 文件 | 至少能解释 / 做到 |
+| 文件 | 至少能解释 |
 |---|---|
 | `eager.md` | eager 和 graph 的区别；EagerTensor 和符号张量；`.numpy()` 的代价；什么时候需要 `tf.function` |
 | `tensor.md` | shape/dtype/device；广播规则；reshape 和 transpose 的区别；为什么张量不可变 |
 | `variable.md` | 变量和张量的区别；为什么变量要在 `tf.function` 外创建；`assign` 和 `=` 的区别；`trainable_variables` |
-| `autodiff.md` | tape 记录什么；watch 规则；为什么梯度会是 `None`；一次和多次求导；训练步怎么写 |
+| `autodiff.md` | tape 记录什么；watch 规则；为什么梯度会是 `None`；一次和多次求导；训练步由哪几步组成 |
 | `intro_to_graphs.md` | tracing 是什么；签名和多态；Python 值 vs Tensor 值；为什么会重录；变量怎么被捕获 |
 | `intro_to_modules.md` | Module/Layer/Model 的差异；`__call__` vs `call`；build 生命周期；三种保存方式 |
 | `basic_training_loops.md` | `fit` 内部做了什么；自定义循环每步做什么；优化器状态；验证集和早停 |

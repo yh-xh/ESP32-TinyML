@@ -172,12 +172,10 @@ numerical ≈ (f(x + h) - f(x - h)) / (2h)
 - 高阶导内存爆炸；先估算规模。
 - 自定义梯度写错，loss 不降但不报错。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. 反向模式 vs 前向模式；VJP 和 JVP 分别是什么。
-2. 嵌套 tape 求二阶导的写法。
+2. 嵌套 tape 求二阶导的思路。
 3. `output_gradients` 的用途和非标量 target 的默认行为。
 4. `stop_gradient` 的语义和典型用途。
 5. `custom_gradient` 的契约；STE 为什么能让梯度穿过量化。

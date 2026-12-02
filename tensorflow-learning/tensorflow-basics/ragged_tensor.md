@@ -141,9 +141,7 @@ TFLite 对 ragged 的支持非常有限，TFLM 基本没有。面向 MCU 部署�
 - 把 ragged 直接送去 TFLite 转换。
 - 长度分布极端时，ragged 的调度开销反而更大。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. ragged 和 padding 的取舍。
 2. `values` / `row_splits` / `row_lengths` 的关系。

@@ -167,9 +167,7 @@ AutoGraph 把 Python 控制流改写成图里的控制流，梯度才能穿过�
 - 数值校验：对一个小函数用有限差分对照，确认自定义梯度写对。
 - 怀疑 tape 行为时，切到 eager（`run_functions_eagerly(True)`）对照。
 
-## 学完能做什么
-
-### 必须能不看资料解释 / 写出来
+## 掌握标准
 
 1. 自动微分和符号求导、数值差分的区别。
 2. `GradientTape` 的记录范围和 `tape.gradient` 的调用方式。
