@@ -59,7 +59,21 @@ SequentialModule
     └── b
 ```
 
-`my_model.variables` 的输出顺序由内部遍历/命名决定，**不是创建顺序**。不要依赖顺序，按名字或路径取。
+`my_model.variables` 的输出顺序不是创建顺序：当前模块的变量按属性名排序，然后按子模块广度优先递归。不要依赖顺序，按名字或路径取。官方例子里每层的变量按名字排成 `b, w`，也不是代码里先建 `w` 再建 `b` 的顺序。
+
+### 变量名、属性路径和 name scope
+
+`tf.Module(name=...)` 主要提供一个 `name_scope`：在 `with self.name_scope:` 或 `@tf.Module.with_name_scope` 下创建的变量/运算会带上前缀（如 `simple/a_variable:0`），TensorBoard 里也按这个层级分组。checkpoint 的可恢复路径则按「对象属性名」组织，例如：
+
+```text
+model/dense_1/w/.ATTRIBUTES/VARIABLE_VALUE
+```
+
+- 这里的 `model`、`dense_1`、`w` 分别是 `tf.train.Checkpoint(model=...)` 的关键字、子模块属性名、变量属性名。它们不是模块的 `name`，也不是变量值。
+- 因此改属性名、改嵌套结构最容易让旧 checkpoint 对不上；只改 `tf.Module(name=...)` 通常不改变这条路径，但会改变变量名/name scope 和 TensorBoard 显示。
+- 变量重名时 TF 会自动加后缀（`Variable:0`、`Variable_1:0`），不要依赖自动后缀，显式 `name` 更稳。
+- Keras 的 H5 `load_weights(..., by_name=True)` 按层名匹配，改层名会对不上；默认 `by_name=False` 按拓扑/顺序匹配，改结构同样会错。TF checkpoint 看的是属性路径，两者不是一套规则。
+- `name` 不是模型身份，两个不同模型可以同名；它只影响作用域和显示。
 
 `tf.Module` 没有：
 
@@ -70,9 +84,40 @@ SequentialModule
 
 它是“变量容器 + 前向”，不是训练框架。
 
+### 手动 `is_built`：Module 版的「延迟建变量」
+
+官方在讲 Keras `build` 之前，先给了一个 Module 的做法：在 `__call__` 里用 Python 标志判断是否第一次调用。
+
+```python
+class FlexibleDenseModule(tf.Module):
+    def __init__(self, out_features, **kwargs):
+        super().__init__(**kwargs)
+        self.out_features = out_features
+        self.is_built = False
+
+    def __call__(self, x):
+        if not self.is_built:
+            self.w = tf.Variable(
+                tf.random.normal([x.shape[-1], self.out_features]), name="w"
+            )
+            self.b = tf.Variable(tf.zeros([self.out_features]), name="b")
+            self.is_built = True
+        return tf.matmul(x, self.w) + self.b
+```
+
+它在 eager 下能工作，但边界很窄：
+
+- `if not self.is_built` 是 **Python 分支**，在 `@tf.function` 第一次 tracing 时就被执行并定死。换一个最后一维不同的 shape 会重录，但 `is_built` 已经是 True，不会重建变量，直接矩阵维度不匹配；如果第一次 tracing 的最后一维是 `None`（Functional API 的符号张量），`x.shape[-1]` 是 `None`，变量根本建不出来。
+- 第一次 tracing 如果只见到小 shape，后续大 shape 会复用已建好的变量并报矩阵维度不匹配；这时的「自动推断」并不可靠。
+- `is_built` 是普通 Python 属性，不参与 checkpoint。恢复到新对象时对象先是未构建状态，必须先跑一次前向建变量，再 `restore`；顺序错了会报 shape 不匹配。
+- 它没有锁，多线程/多副本同时第一次调用可能建两套变量。
+- 训练循环里如果在 `tf.function` 内第一次建变量，还可能撞上「变量必须在函数外创建」的 singleton 错误。
+
+Keras 的 `build` 把这个模式标准化了：由框架在第一次 `__call__` 时用输入 shape 调一次，设置 `built` 标志，并和变量跟踪、序列化、保存对齐。所以自定义层不要再手写 `is_built`。
+
 ## 二、Keras Layer：在 Module 上加生命周期
 
-`tf.keras.layers.Layer` 继承 `tf.Module`，但把“建变量”和“前向”拆成了两个明确步骤：
+`tf.keras.layers.Layer` 继承 `tf.Module`，但把“建变量”和“前向”拆成了两个明确步骤。从上面的 Module 迁移过来只需要改三处：父类换成 Layer，`__call__` 改名 `call`，`__init__` 接受 `**kwargs` 并传给 `super().__init__`。
 
 ```python
 class FlexibleDense(tf.keras.layers.Layer):
@@ -89,6 +134,7 @@ class FlexibleDense(tf.keras.layers.Layer):
         self.b = self.add_weight(
             shape=(self.out_features,), initializer="zeros", name="b"
         )
+        super().build(input_shape)
 
     def call(self, inputs):
         return tf.matmul(inputs, self.w) + self.b
@@ -109,14 +155,14 @@ class FlexibleDense(tf.keras.layers.Layer):
 
 ### build 只在第一次调用时执行
 
-`build` 的参数是**不含 batch 的输入形状**，只调用一次：
+`build` 的参数是**整个输入的 shape**（Keras 2.15 里包含 batch 维，首维通常是 `None` 或实际 batch），只调用一次：
 
 ```text
 flexible_dense = FlexibleDense(out_features=3)
 flexible_dense.variables          # []，还没 build
 
 flexible_dense([[2., 2., 2.], [3., 3., 3.]])
-# 第一次调用 → build([3]) → 创建 w (3,3)、b (3,)
+# 第一次调用 → build([2, 3]) → 创建 w (3,3)、b (3,)
 
 flexible_dense.variables          # [w, b]
 ```
@@ -129,10 +175,22 @@ Matrix size-incompatible: In[0]: [1,4], In[1]: [3,3]
 
 这正是“等待创建变量”的正式版本。Keras 的 `Dense(units=...)` 只需要输出维度，输入维度由 `build` 从 `input_shape[-1]` 推出。
 
+注意一个容易混的点：**`Input(shape=[3])` 里的 shape 不含 batch；但 `build(input_shape)` 收到的是包含 batch 的完整 shape。** 前者是声明接口，后者是内部生命周期，两者不矛盾。
+
 两条硬规则：
 
 1. **不要在 `call` 里创建变量**。权重是层的状态，只建一次。
 2. **不要在 `call` 里写依赖 Python 值的控制流**，除非你清楚它在 tracing 时会被定死。需要运行时分支用 TF 控制流。
+
+### `build` 的补充规则
+
+官方示例里 `build` 直接 `self.w = tf.Variable(...)`，本地例子用 `add_weight`，两者都能被跟踪，但职责不同：
+
+- `tf.Variable` 只负责「变量」；`add_weight` 还统一处理名字、dtype、`trainable`、正则化器、约束和同步。自定义层优先 `add_weight`。
+- 重写 `build` 时建议最后调用 `super().build(input_shape)`。Keras 2.15 的 `_maybe_build` 会在用户 `build` 之后补调 `Layer.build`，所以不写通常也能工作（官方示例就没写）；但显式调用能保证 `built`、`_build_input_shape` 和跨版本行为一致，也避免以后换实现时踩坑。
+- `build` 的 `input_shape` 包含 batch 维（首维通常是 `None` 或实际 batch），取特征维用 `input_shape[-1]`，不要把首维算进权重；最后一维也可能是 `None`（Functional 的符号输入），这时不能建权重，要报一个清楚的错。
+- 如果输入形状已知，也可以在 `__init__` 里建变量（官方第一版 `MyDense` 就是），Keras 会跟踪；但这样失去「按输入 shape 延迟推断」的能力，且 `build` 仍应负责设置 `built`。
+- `build` 只应建状态，不应做依赖具体数值的计算；具体数值的计算放 `call`。
 
 ### Keras Layer 比 Module 多出的能力
 
@@ -141,6 +199,15 @@ Matrix size-incompatible: In[0]: [1,4], In[1]: [3,3]
 - 内置 `training` 参数，区分训练/推理；
 - `get_config` / `from_config`，支持序列化和克隆；
 - `add_weight` 统一处理跟踪、初始化、可训练性、保存。
+
+这些能力在写自定义层时会以参数/属性出现：
+
+- `call(self, inputs, training=None)`：Keras 的 `__call__` 会把 `training` 传进来；Dropout/BN 就靠它切换行为。
+- `self.add_weight(...)` / `self.built` / `self.dtype` / `self.compute_dtype`：变量、生命周期和混合精度策略。
+- `get_config()` 要返回 `__init__` 能重建层的配置（含 `super().get_config()`）；自定义层不实现它，`.keras`/H5 加载时会找不到类或参数。
+- 需要序列化的自定义类用 `@tf.keras.utils.register_keras_serializable()` 注册；加载时也可以用 `custom_objects={...}`。
+- 掩码：`supports_masking=True` + `compute_mask`；改变序列长度的层必须处理，否则下游 mask 会错。
+- 混合精度下不要在 `call` 里硬编码 `tf.float32`；用 `self.compute_dtype` 或让 Keras 的 autocast 处理。
 
 ### 混用警告
 
@@ -191,6 +258,14 @@ class MySequentialModel(tf.keras.Model):
 
 最 Python 化，适合需要自定义控制流的模型；输入 shape 在第一次调用时才确定。子类化模型不需要 `InputLayer`，即使写了也会被忽略。
 
+三种写法的补充边界：
+
+- Sequential 也可以显式 `Input` 或先跑一次前向；没有输入 shape 时 `summary()` 可能报未构建或看不到参数。
+- Functional 的 `Input(shape=[3])` 不含 batch 维；维度可以留 `None`（如 `shape=[None, 3]` 表示变长序列），但 TFLite/ESP32 端通常要求固定 shape。
+- 子类化模型在第一次 `call` 前没有 `build`，`summary()` 可能直接报「model has not been built」；先跑一次前向（不同版本对显式 `build` 的递归支持不同）。
+- 子类化模型里写 `InputLayer` 会被忽略；输入 shape 由第一次调用决定。这也是为什么子类化模型导出时更需要显式 `input_signature`。
+- 三种写法可以嵌套：Functional 里可以放子类化层，子类化模型里可以放 Sequential/Functional 子模型。
+
 ### 选择建议
 
 - 简单堆叠：Sequential；
@@ -237,6 +312,30 @@ model/dense_1/w/.ATTRIBUTES/VARIABLE_VALUE
 
 恢复时必须先构造结构相同的 Python 模型，再 `restore`。路径不匹配会漏变量。长时间训练用 `tf.train.CheckpointManager` 管理最近/最优的 checkpoint。
 
+### checkpoint 里到底有什么
+
+官方在 `write` 之后直接 `ls` 和 `tf.train.list_variables` 看了内部：
+
+```text
+my_checkpoint.index
+my_checkpoint.data-00000-of-00001
+```
+
+- `.index` 是元数据索引：记录有哪些对象/变量、各自的 shape，以及 checkpoint 编号；它本身不含权重。
+- `.data-00000-of-00001` 是变量值；`00000-of-00001` 表示分片编号，分布式训练可能有很多片。
+- `tf.train.list_variables("my_checkpoint")` 会列出 `_CHECKPOINTABLE_OBJECT_GRAPH` 和 `model/dense_1/w/.ATTRIBUTES/VARIABLE_VALUE` 这类路径，可以用来确认变量有没有被保存。
+- `tf.train.Checkpoint.save()` 是 `write()` 的便利封装：它会自动编号、递增 `save_counter`，并更新 `tf.train.latest_checkpoint` 用的元数据；`write()` 只写指定前缀，不编号、不更新这个指针。`CheckpointManager` 就是在 `write()` 之上做「最近 N 个 / 最优」的垃圾回收和编号管理。
+- 只写 `tf.train.Checkpoint(model=model)` 时，保存的是 model 可达的 trackable；如果 optimizer 只是外部变量、没挂在 model 上（原生 `tf.Module` 常见），它不会进 checkpoint。续训时显式写 `tf.train.Checkpoint(model=model, optimizer=optimizer)`，否则 Adam 的 m/v、`iterations` 和学习率状态都可能不恢复。Keras 模型 compile 后 optimizer 通常挂在 model 上，但显式列出更清楚。
+
+恢复时的静默坑：路径对不上时 `restore` 默认不报错，只是少恢复几个变量。构造好模型后调用：
+
+```python
+status = tf.train.Checkpoint(model=model).restore(path)
+status.assert_consumed()   # 有未匹配的变量就报错
+```
+
+如果确实只恢复一部分（比如只加载主干做推理），用 `status.expect_partial()` 明确表示「允许缺」。TF2 的恢复是延迟的，`assert_consumed()` 既检查匹配情况，也会促使延迟的恢复依赖被解析；不要只看 `restore` 没抛异常就以为成功。
+
 ### SavedModel
 
 ```python
@@ -259,6 +358,28 @@ isinstance(loaded, MySequentialModel)   # False
 
 它返回 TF 内部对象，不是原来的类。签名在保存时固定，加载后不能随意新增。适合没有 Python 原类的环境、TF Serving、TFLite 转换。
 
+### 签名：SavedModel 的调用约定
+
+SavedModel 的核心是「函数集合 + 变量集合」。`saved_model.pb` 是 protobuf，里面存的是 `tf.Graph`/函数和 `SignatureDef`；`variables/` 是变量 checkpoint；`assets/` 是词表、文件等资源。
+
+- 保存时 `tf.saved_model.save` 会 trace `@tf.function` 修饰的方法；每个唯一输入签名生成一个 `ConcreteFunction`。
+- 可以显式指定对外签名（`signatures` 的值必须是 ConcreteFunction，通常来自被 `@tf.function` 装饰的方法）：
+
+  ```python
+  tf.saved_model.save(
+      model, "the_saved_model",
+      signatures={"serving_default": model.__call__.get_concrete_function(
+          tf.TensorSpec([None, 3], tf.float32))},
+  )
+  ```
+
+- 加载后 `loaded.signatures` 是 dict；`loaded.signatures["serving_default"]` 可直接调用。签名在保存时固定，之后不能新增；要新签名只能重新保存。
+- 不写 `@tf.function` 的 Module 也能被 `tf.saved_model.save` trace，但签名集合取决于保存时看到的调用；显式装饰和 `input_signature` 更可控。
+- 保存的是图能表达的运算和变量，不保存 Python 类、普通 Python 属性、文件句柄、Python 侧随机数状态；`print` 等副作用也不会在加载后发生。`tf.Variable` 里的状态（包括 `tf.random.Generator` 的状态）会作为变量保存。
+- 因此 `tf.saved_model.load` 返回的是 TF 内部对象，`isinstance(loaded, MyModel)` 为 False；但它的 `variables`、`signatures` 和调用入口仍然可用。
+
+SavedModel 是 TF Serving、TF Hub 的标准格式，也是 TFLite Converter 接受的输入之一；它的目标是「没有原始 Python 代码也能跑」。
+
 ### Keras save
 
 ```python
@@ -268,6 +389,44 @@ reconstructed = tf.keras.models.load_model("model.keras")
 
 `.keras` 保存结构、权重和编译配置；加载后还是 Keras 模型。如果保存时没有 `compile`，会提示 “No training configuration found”，推理仍可用，但重新训练前要重新 `compile`。
 
+### 格式和版本的坑
+
+官方页面写于 Keras 2.11 左右，用的是：
+
+```python
+my_sequential_model.save("exname_of_file")
+```
+
+在 TF 2.15 里，没有扩展名的路径会保存成 **SavedModel 目录**；Keras 2.13+ 推荐的新格式是 `.keras` 文件。两者不是同一个东西：
+
+| 写法 | 实际格式 | 加载后 |
+|---|---|---|
+| `save("model.keras")` | Keras zip（config + 权重 + 编译信息） | Keras 模型 |
+| `save("dir")` / `save("dir/", save_format="tf")` | SavedModel | Keras 模型（识别到 Keras 元数据时）或通用对象 |
+| `save("model.h5")` | 旧 HDF5 | Keras 模型，逐步淘汰 |
+
+- `.keras` 保存结构、权重和 `compile` 配置；自定义层还需要 `get_config`/注册，否则加载时报「unknown layer」。
+- 没有 `compile` 就保存，加载时会提示 “No training configuration found”；推理能用，续训前要重新 `compile`。
+- 官方示例的 warning 就是这个原因，不是文件损坏。
+- `load_model(..., compile=False)` 可以跳过优化器/损失加载，适合只做推理或环境里没有自定义 loss。
+- `save_weights("x")` 只保存权重，不含结构/compile 配置，加载时模型结构要自己先建好。
+- 编译并训练过的模型，完整保存通常会带上优化器状态（不同格式/版本有差异）；`save_weights` 不会，checkpoint 则要显式把 optimizer 放进 `tf.train.Checkpoint`。
+- `compile` 里的 loss、metrics 配置以及它们的运行状态，完整保存也会一并带走（具体取决于格式）；这也是恢复后能继续 `fit` 的原因。
+- Keras 模型本身也是 `tf.Module`，所以 `tf.saved_model.save(model, path)` 也能用；但需要保留 Keras 配置时，优先 Keras 的保存 API。
+
+### 自定义层怎么保存
+
+```python
+@tf.keras.utils.register_keras_serializable()
+class FlexibleDense(tf.keras.layers.Layer):
+    def get_config(self):
+        config = super().get_config()
+        config.update({"out_features": self.out_features})
+        return config
+```
+
+没有注册时，加载要传 `custom_objects={"FlexibleDense": FlexibleDense}`。SavedModel 走图，不依赖这个类也能前向，但用 `load_model` 恢复成 Keras 模型时仍需要。
+
 ### 和 @tf.function 的关系
 
 - `@tf.function` 把 `call` / `__call__` 追踪成图；
@@ -275,6 +434,23 @@ reconstructed = tf.keras.models.load_model("model.keras")
 - SavedModel 里的函数就是这些 ConcreteFunction / 签名；
 - TFLite Converter 需要图（Keras 模型、SavedModel 或 ConcreteFunction），不是 Python 对象；
 - 部署后没有 Python、没有变量、没有 checkpoint，只有 `.tflite` 里的算子、权重和量化参数。
+
+### 把 tf.function 的图抓出来
+
+官方用 TensorBoard 观察 `@tf.function` 生成的图，步骤是：
+
+```python
+tf.summary.trace_on(graph=True)
+model(tf.constant([[2.0, 2.0, 2.0]]))   # 只调用一次，触发 tracing
+with writer.as_default():
+    tf.summary.trace_export(name="my_func_trace", step=0)
+```
+
+- `trace_on(graph=True)` 只记录 `tf.function` 的图；eager 调用不会产生图。
+- 要用新模型或新函数触发一次 tracing；已经 trace 过的调用可能不会重新记录。
+- 官方还配了 `tf.profiler.experimental.start(logdir)` 和 `trace_export(..., profiler_outdir=logdir)`，用来在 TensorBoard 里看 step 级性能；只关心图时可以省略。
+- 然后 `tensorboard --logdir logs/func` 打开 Profile/Graphs 面板。
+- 这些是调试/观察手段，不改变模型；正式训练不需要每次开 tracing。
 
 ## 六、常见误区
 
@@ -287,6 +463,16 @@ reconstructed = tf.keras.models.load_model("model.keras")
 - **忘记 `training=True/False`**：Dropout、BatchNorm 行为会错。
 - **在 `@tf.function` 里懒建变量**：可能触发 singleton 变量错误；用 Keras `build`。
 - **依赖 `variables` 的顺序**：内部遍历顺序，不是创建顺序。
+- **自定义 `build` 没调用 `super().build()`**：Keras 2.15 会兜底，但跨版本或自定义 `_maybe_build` 时可能丢 `built`/`_build_input_shape`；显式调用更稳。
+- **在 `build` 里用 `input_shape[-1]` 但它是 `None`**（Functional 的符号输入），变量建不出来。
+- **自定义层没实现 `get_config`/没注册**：`.keras` 保存成功，加载时报 unknown layer。
+- **`layer.trainable=False` 设在 `compile` 之后且训练函数已经 trace**：图里仍是旧的变量集合，改完重新 `compile`（或改 `run_eagerly`）。
+- **checkpoint 路径对不上但没 `assert_consumed()`**：变量静默漏恢复。
+- **只 checkpoint 模型、不 checkpoint 优化器**：续训时动量/二阶矩和 `iterations` 归零，训练曲线会跳。
+- **用 `save_weights` 当完整模型交付**：没有结构、没有 compile 配置，无法直接加载成模型。
+- **把 `tf.saved_model.load` 的对象当原类用**：`isinstance` 为 False，自定义方法也不存在。
+- **指望给加载后的 SavedModel 新增签名/改输入 shape**：签名在保存时固定。
+- **在 `call` 里用 Python `if self.training` 分支**：导出后只剩一个分支；用 `training` 参数并保证推理路径可 trace。
 
 ## 七、掌握标准
 
@@ -298,6 +484,9 @@ reconstructed = tf.keras.models.load_model("model.keras")
 6. 选 Sequential / Functional / Subclassing，并说明理由。
 7. 解释 checkpoint、SavedModel、Keras 模型各自保存什么、加载后得到什么、丢失什么。
 8. 解释 SavedModel 为什么能脱离 Python 类运行，而 checkpoint 不能。
+9. 解释变量名/name scope 和 checkpoint 属性路径的区别；`.index` / `.data` 的分工和 `assert_consumed()` 的作用。
+10. 解释 `build` 里调用 `super().build(input_shape)` 的作用（以及 Keras 2.15 的兜底行为）、`add_weight` 和裸 `tf.Variable` 的差别、`get_config` 的职责。
+11. 区分 `.keras`、SavedModel 目录和 `save_weights`：各自保存什么、加载后得到什么。
 
 ### 应该理解
 
@@ -305,25 +494,32 @@ reconstructed = tf.keras.models.load_model("model.keras")
 - 为什么原始 `tf.Module` 嵌在 Keras 里可能不被收集。
 - 为什么 SavedModel 的签名加载后不能新增。
 - 为什么变量顺序不能依赖。
-- 为什么 `is_built` 手动标志在 `tf.function` 下不稳健。
+- 为什么 `is_built` 手动标志在 `tf.function` 和符号 shape 下不稳健。
+- 为什么 checkpoint 的恢复是延迟的，`assert_consumed` / `expect_partial` 各解决什么问题。
+- 为什么 Keras 2.x 在训练函数 trace 之后改 `trainable` 要重新 `compile`。
 - 为什么 TensorRT / libcupti 警告不是模型错误。
 
 ### 知道即可
 
-- `CheckpointManager` 的具体 API；
-- TensorBoard 的 `trace_on` / `trace_export`；
-- `get_config` / `from_config` 的完整写法；
+- `CheckpointManager` 的具体 API（`max_to_keep`、`latest_checkpoint`）；
+- TensorBoard 的 `trace_on` / `trace_export` / profiler；
+- `get_config` / `from_config` 的完整写法、`register_keras_serializable` / `custom_objects`；
 - `.index` / `.data` 文件格式和分片；
+- SavedModel 的 `SignatureDef`、`saved_model_cli`；
+- HDF5 旧格式；
 - Sonnet、`fingerprint.pb`、assets；
 - 文中随机初始化的具体数值。
 
 ## 八、和 ESP32 路线的关系
 
-- **续训**：checkpoint（权重 + 优化器状态）。
+- **续训**：checkpoint（模型变量；续训时把 optimizer 一起放进 checkpoint）。
 - **交付/转换**：Keras `.keras` 或 SavedModel；SavedModel 是转 TFLite 的标准中间格式。
 - **部署**：`.tflite`，没有 Python、没有变量、没有 optimizer；权重被量化成 int8 + scale/zero_point。
 - **自定义层**：用 Keras 的 `build` / `call` / `add_weight`，并确认 TFLite 支持它用到的算子。
 - **不要**在 `call` 里建变量，也不要在 `@tf.function` 里懒建变量。
+- TFLite Converter 接受 Keras 模型、SavedModel 或 ConcreteFunction；checkpoint 和 `save_weights` 都不够。
+- 导出时通常固定 batch=1、固定输入 shape；Functional/Sequential 比子类化更容易给出稳定签名。自定义层的 `call` 必须能被 trace，且只依赖 TFLite 支持的算子。
+- `training=True/False` 的分支在导出时只会保留推理路径；不要把训练专用逻辑写成 Python 副作用。BatchNorm 的统计量会折叠/冻结进推理图，Dropout 会被移除。
 
 ## 记住
 
@@ -333,3 +529,5 @@ checkpoint 保存状态，SavedModel 保存图 + 状态 + 签名，Keras save �
 Keras 和 tf.Module 不要混着用。
 
 官方页面：<https://www.tensorflow.org/guide/intro_to_modules?hl=zh-cn>
+
+延伸阅读：<https://www.tensorflow.org/guide/keras/?hl=zh-cn>（Keras 指南集合）、<https://github.com/deepmind/sonnet>（Sonnet，另一个基于 `tf.Module` 的高级 API）。
