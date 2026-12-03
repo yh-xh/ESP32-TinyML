@@ -95,6 +95,127 @@
 
 进阶主题（高级自动微分、不规则/稀疏张量、NumPy API、切片）都是这条主线的旁支：需要时再展开，不影响先把模型训练出来。
 
+## 原生 TF 与 Keras：隔阂与交界
+
+这一节把散在各篇里的边界集中起来。结论先放：**Keras 不是另一套框架，而是原生 TF 之上的一层约定；隔阂来自约定没被满足，不是底层不兼容。** 详细机制分别见 [模块、层和模型](intro_to_modules.md)、[变量](variable.md)、[自动微分](autodiff.md)、[训练循环](basic_training_loops.md)、[即刻执行](eager.md) 和 [图和函数](intro_to_graphs.md)。
+
+### 一张总表
+
+| 维度 | 原生 TF | Keras | 混用时要注意 |
+|---|---|---|---|
+| 变量收集 | `tf.Module` 属性赋值自动收集 | Layer 自己的跟踪 + `add_weight` | 不要把原始 `tf.Module` 塞进 Keras 指望它收变量 |
+| 前向入口 | 自己写 `__call__` | 写 `call`，Keras 的 `__call__` 做簿记 | 不要直接调 `layer.call(x)` |
+| 建变量 | 手动，随时可建 | `build(input_shape)` / `add_weight` | 不要在 `call` 里建变量 |
+| 训练 | 自己写 `GradientTape` 循环 | `compile` / `fit` | 自定义循环要自己处理 loss/metrics/training |
+| 执行模式 | 你决定 eager 还是 `tf.function` | `fit` 的 step 默认编译成图 | 顶层 `model(x)` 是 eager |
+| 保存 | checkpoint / SavedModel | `.keras` / SavedModel / checkpoint | 三种保存的内容不同 |
+| 指标/回调 | 自己做 | 内置 | 自定义循环要手动接 |
+
+### 1. 变量归属：最容易被坑的隔阂
+
+原生 TF 的 `tf.Module` 靠“把变量挂在属性上”收集变量；Keras Layer 有自己的跟踪机制，推荐用 `add_weight`。官方提醒过：**Keras 层/模型里嵌套原始 `tf.Module`，它的变量可能不会被 Keras 收集用于训练或保存。**
+
+实际后果：
+
+- `model.trainable_variables` 里没有那些变量，优化器不更新；
+- `model.save()` / checkpoint 漏变量；
+- 训练时 loss 看着在动，某些参数其实一直没变。
+
+规则：用 Keras 就全用 Keras 层/模型；用 `tf.Module` 就全用 `tf.Module`；自定义层继承 `tf.keras.layers.Layer`，用 `build` + `add_weight`。详见 [模块、层和模型](intro_to_modules.md) 和 [变量](variable.md)。
+
+### 2. 前向入口：`call`、`__call__`、`build`
+
+Keras 的 `layer(x)` 会走 Keras 的 `__call__`：首次调用触发 `build(input_shape)`，处理 `training=True/False`、mask、dtype，收集层内 loss/metric，然后才调用你写的 `call`。
+
+- Keras 里实现 `call`，不要实现 `__call__`；
+- 不要直接调用 `layer.call(x)`，会绕过 build 和训练逻辑；
+- 原生 `tf.Module` 没有这些，`__call__` 就是普通前向。
+
+Keras 的 `build` 会在训练前把变量建好；在原生 `tf.Module` 的 `__call__` 里懒建变量再包进 `tf.function`，可能撞上 singleton 变量报错。详见 [模块、层和模型](intro_to_modules.md)。
+
+### 3. 训练循环：`fit` 替你做了很多事
+
+`fit` 不只循环调用 `train_step`，还处理：
+
+- `training=True` 的传递（Dropout、BatchNorm）；
+- 层和正则化产生的 `model.losses`，加到总 loss；
+- 指标累计、重置、打印；
+- 验证集、EarlyStopping、ModelCheckpoint 等回调；
+- 分布式、混合精度等外围逻辑。
+
+自定义 `GradientTape` 循环里要自己补：
+
+```python
+with tf.GradientTape() as tape:
+    logits = model(x, training=True)
+    loss = loss_fn(y, logits)
+    loss += sum(model.losses)   # 别忘了正则化损失
+
+grads = tape.gradient(loss, model.trainable_variables)
+optimizer.apply_gradients(zip(grads, model.trainable_variables))
+```
+
+常见缺口：忘记 `model.losses`（L2 静默失效）、忘记 `training=True`（Dropout/BN 行为错）、忘记 reset 指标、忘记保存优化器状态。详见 [训练循环](basic_training_loops.md) 和 [自动微分](autodiff.md)。
+
+### 4. 执行模式：同一模型，两种上下文
+
+- 顶层 `model(x)`：eager；
+- 在 `@tf.function` 里调用：graph；
+- `fit` / `evaluate` / `predict` 的 step：默认编译成图；
+- 自定义循环：默认 eager，除非包 `tf.function`。
+
+所以 `call` 里的 `print` 在 `fit` 下通常只在 tracing 时打印一次；回调里的 `print` 每轮都执行。调试用 `run_eagerly=True` 或 `tf.config.run_functions_eagerly(True)`，确认后关掉。详见 [即刻执行](eager.md) 和 [图和函数](intro_to_graphs.md)。
+
+### 5. `training` 标志：Keras 的隐性约定
+
+Dropout 只在 `training=True` 时丢；BatchNorm 训练时更新 moving mean/var，推理时用固定统计量。`fit` 自动传，自定义循环必须自己传：
+
+```python
+model(x, training=True)    # 训练
+model(x, training=False)   # 验证/推理
+```
+
+顶层直接 `model(x)` 时 `training` 往往是默认值，行为可能按推理模式走。这是“训练脚本能跑，但效果不对”的常见原因。
+
+### 6. 保存和导出：三种格式不是一回事
+
+| 格式 | 保存什么 | 谁需要 |
+|---|---|---|
+| checkpoint | 变量值 + 对象路径 | 同结构 Python 模型，用于续训 |
+| SavedModel | 图 + 变量 + 签名 | 部署/转换，不需要原类 |
+| `.keras` | 结构 + 权重 + 编译配置 | Keras 工作流 |
+
+隔阂点：
+
+- 原生 `tf.Module` 没有 `get_config`，Keras 的 `.keras` 序列化不适用于它；
+- Keras 模型可以用 `tf.saved_model.save`，但 `tf.saved_model.load` 回来的是通用对象，不是原来的 Keras Model；
+- 自定义 Module/层进 TFLite，必须能 tracing 成图，并确认算子支持；
+- 混用 Module 和 Keras 保存时，漏变量的风险更高。
+
+详见 [模块、层和模型](intro_to_modules.md)。
+
+### 7. 没有隔阂的地方
+
+- Keras Layer 是 `tf.Module` 的子类；
+- `GradientTape` 可以对 Keras 模型求导；
+- `tf.keras.optimizers` 可以在自定义循环里 `apply_gradients`；
+- `tf.function` 可以包住 Keras 的 `call`；
+- `fit` 可以接受 `tf.data.Dataset`、NumPy 数组、生成器；
+- Keras 模型可以转 SavedModel / TFLite，原生 `tf.Module` 也可以通过 `tf.function` + SavedModel 走同一条路。
+
+隔阂不是“不能一起用”，而是两层的约定不同。
+
+### 实用规则
+
+1. 变量层只选一种：Keras 或 `tf.Module`，不要混着收变量。
+2. 自定义层用 Keras Layer：`build` + `call` + `add_weight`。
+3. 自定义训练循环可以用 Keras 模型，但要自己补 `model.losses`、metrics、`training=True`、回调。
+4. 调试切 eager：`run_eagerly=True`；确认后关掉。
+5. 导出走 Keras 模型 / SavedModel：TFLite 转换器需要图，不是 Python 对象。
+6. 不要用 `layer.call()` 绕过 `__call__`；不要用 `v = v + 1` 更新变量。
+
+一句话：**Keras 是原生 TF 之上的高层约定，不是另一个框架。隔阂来自“高层约定没被满足”，不是来自“底层不兼容”。**
+
 ## 和 ESP32 部署的关系
 
 - 训练和调试在 eager 下完成；
