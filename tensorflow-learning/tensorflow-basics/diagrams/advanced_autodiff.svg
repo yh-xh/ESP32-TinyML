@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="高级自动微分：高阶导、Jacobian、前向模式与自定义梯度">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="高级自动微分">
 <title>高级自动微分示意图</title>
 <defs>
 <style>
@@ -16,34 +16,73 @@
 .canvas { fill: var(--canvas); }
 .grid-dot { fill: var(--grid); }
 .eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
-.title { font-size: 36px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
 .subtitle { font-size: 13px; fill: var(--muted); }
 .meta { font-size: 9.5px; fill: var(--faint); }
 .footer { font-size: 9px; fill: var(--faint); }
 .panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
-.panel-blue { fill: var(--blue-soft); fill-opacity: 0.5; stroke: var(--blue); }
-.panel-orange { fill: var(--orange-soft); fill-opacity: 0.5; stroke: var(--orange); }
-.panel-green { fill: var(--green-soft); fill-opacity: 0.5; stroke: var(--green); }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
 .panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
 .panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
 .label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
 .label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
 .card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
 .icon-badge { fill-opacity: 0.9; }
 .badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
 .badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
 .icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
 .icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
-.card-title { font-size: 14px; font-weight: 600; fill: var(--ink); }
-.card-sub { font-size: 10px; fill: var(--muted); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
 .connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.arrowhead { fill: var(--faint); }
-.edge-label { font-size: 9px; fill: var(--muted); }
-.compare-title { font-size: 13px; font-weight: 600; }
-.compare-item { font-size: 9.8px; fill: var(--muted); }
-.accent-blue { fill: var(--blue); } .accent-green { fill: var(--green); }
-.accent-orange { fill: var(--orange); }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -70,92 +109,121 @@
 
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
 </defs>
-<rect class="canvas" x="0" y="0" width="1440" height="900" rx="20"/>
-<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="36" y="40">TENSORFLOW BASICS · 08 / 12</text>
-<text class="title" x="36" y="80">高级自动微分</text>
-<text class="subtitle" x="36" y="106">高阶导、Jacobian、前向模式与自定义梯度</text>
-<text class="meta" x="1404" y="42" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="60" text-anchor="end">蓝：概念 · 橙：机制 · 绿：结果</text>
-<rect class="panel panel-blue" x="32" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-blue" x="52" y="168">01 · 反向模式</text>
-<g class="card">
-<rect class="card-bg" x="52" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-convert" x="71" y="225" width="20" height="20"/>
-<text class="card-title" x="106" y="240">GradientTape</text>
-<text class="card-sub" x="66" y="264">VJP：输出侧权重 → 输入梯度</text>
-<text class="card-sub" x="66" y="280">适合多输入少输出</text>
-<text class="card-sub" x="66" y="296">嵌套 tape 求高阶</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="52" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-target" x="71" y="405" width="20" height="20"/>
-<text class="card-title" x="106" y="420">Jacobian</text>
-<text class="card-sub" x="66" y="444">逐输出求导</text>
-<text class="card-sub" x="66" y="460">batch_jacobian</text>
-<text class="card-sub" x="66" y="476">Hessian = 梯度 Jacobian</text>
-</g>
-<rect class="panel panel-orange" x="494" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-orange" x="514" y="168">02 · 前向模式</text>
-<g class="card">
-<rect class="card-bg" x="514" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-train" x="533" y="225" width="20" height="20"/>
-<text class="card-title" x="568" y="240">ForwardAccumulator</text>
-<text class="card-sub" x="528" y="264">JVP：输入方向 → 输出方向</text>
-<text class="card-sub" x="528" y="280">适合少输入多输出</text>
-<text class="card-sub" x="528" y="296">可与 tape 组合</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="514" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-sliders" x="533" y="405" width="20" height="20"/>
-<text class="card-title" x="568" y="420">output_gradients</text>
-<text class="card-sub" x="528" y="444">非标量 target</text>
-<text class="card-sub" x="528" y="460">指定输出权重</text>
-<text class="card-sub" x="528" y="476">反向模式的核心形式</text>
-</g>
-<rect class="panel panel-green" x="956" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-green" x="976" y="168">03 · 自定义</text>
-<g class="card">
-<rect class="card-bg" x="976" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-chip" x="995" y="225" width="20" height="20"/>
-<text class="card-title" x="1030" y="240">custom_gradient</text>
-<text class="card-sub" x="990" y="264">前向 + 反向</text>
-<text class="card-sub" x="990" y="280">STE / fake quant</text>
-<text class="card-sub" x="990" y="296">QAT 使用</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="976" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-check" x="995" y="405" width="20" height="20"/>
-<text class="card-title" x="1030" y="420">stop_gradient</text>
-<text class="card-sub" x="990" y="444">截断梯度</text>
-<text class="card-sub" x="990" y="460">值仍参与前向</text>
-<text class="card-sub" x="990" y="476">目标网络 / RL</text>
-</g>
-<path class="connector" d="M452 360 H494" marker-end="url(#arrow)"/>
-<text class="edge-label" x="473" y="349" text-anchor="middle">方向</text>
-<path class="connector" d="M914 360 H956" marker-end="url(#arrow)"/>
-<text class="edge-label" x="935" y="349" text-anchor="middle">自定义</text>
-<rect class="panel panel-purple" x="32" y="650" width="1376" height="190" rx="18"/>
-<text class="panel-label label-purple" x="52" y="678">04 · 关键区别 · 反向 vs 前向</text>
-<rect class="card-bg" x="56" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-blue" x="56" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="74" y="733" fill="var(--blue)">反向</text>
-<text class="compare-item" x="74" y="756">•  输出 → 输入</text>
-<text class="compare-item" x="74" y="775">•  适合标量 loss + 多参数</text>
-<text class="compare-item" x="74" y="794">•  GradientTape</text>
-<rect class="card-bg" x="728" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-green" x="728" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="746" y="733" fill="var(--green)">前向</text>
-<text class="compare-item" x="746" y="756">•  输入 → 输出</text>
-<text class="compare-item" x="746" y="775">•  适合少输入多输出</text>
-<text class="compare-item" x="746" y="794">•  JVP / 微分方程</text>
-<text class="footer" x="36" y="872">tensorflow-basics · 高级自动微分 · 详细内容见 advanced_autodiff.md</text>
-<text class="footer" x="1404" y="872" text-anchor="end">官方指南通俗笔记 · SVG</text>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">TENSORFLOW BASICS · 08 / 12</text>
+<text class="title" x="36" y="78">高级自动微分</text>
+<text class="subtitle" x="36" y="102">高阶导、Jacobian、前向模式与自定义梯度</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="660" height="400" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">反向模式 · VJP</text>
+<rect class="node-bg node-blue" x="60" y="200" width="90" height="50" rx="10"/>
+<text class="node-title" x="105.0" y="229.0" text-anchor="middle">x</text>
+<rect class="node-bg node-blue" x="220" y="200" width="100" height="50" rx="10"/>
+<text class="node-title" x="270.0" y="229.0" text-anchor="middle">f</text>
+<rect class="node-bg node-blue" x="390" y="200" width="90" height="50" rx="10"/>
+<text class="node-title" x="435.0" y="224.0" text-anchor="middle">y</text>
+<text class="node-sub" x="435.0" y="239.0" text-anchor="middle">scalar loss</text>
+<path class="connector" d="M150 225 H218" marker-end="url(#arrowBlue)"/>
+<text class="edge-label" x="184" y="215" text-anchor="middle">前向</text>
+<path class="connector" d="M320 225 H388" marker-end="url(#arrowBlue)"/>
+<path class="feedback" d="M435 252 V330 H105 V254" marker-end="url(#arrowRed)"/>
+<text class="edge-label-red" x="220" y="320">反向：输出权重 → 输入梯度</text>
+<text class="compare-title" x="60" y="370" fill="var(--blue)">Jᵀ v</text>
+<text class="panel-note" x="60" y="390">一次反向得到 1 个输出对所有输入的梯度</text>
+<circle cx="63" cy="417" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="73" y="420"><tspan font-weight="600" fill="var(--ink)">适合</tspan> · 多输入、少输出（神经网络 loss）</text>
+<circle cx="63" cy="441" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="73" y="444"><tspan font-weight="600" fill="var(--ink)">高阶导</tspan> · 嵌套 tape；Hessian 成本 O(n²)</text>
+<circle cx="63" cy="465" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="73" y="468"><tspan font-weight="600" fill="var(--ink)">Jacobian</tspan> · 逐输出求导；batch_jacobian 保留 batch</text>
+<circle cx="63" cy="489" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="73" y="492"><tspan font-weight="600" fill="var(--ink)">Hessian</tspan> · 梯度的 Jacobian；牛顿法解线性方程</text>
+<circle cx="63" cy="513" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="73" y="516"><tspan font-weight="600" fill="var(--ink)">多个 tape</tspan> · 嵌套 / 并行规则；避免互相干扰</text>
+<rect class="panel panel-orange" x="748" y="130" width="660" height="400" rx="18"/>
+<text class="panel-label label-orange" x="768" y="158">前向模式 · JVP</text>
+<rect class="node-bg node-orange" x="776" y="200" width="90" height="50" rx="10"/>
+<text class="node-title" x="821.0" y="224.0" text-anchor="middle">x</text>
+<text class="node-sub" x="821.0" y="239.0" text-anchor="middle">primal</text>
+<rect class="node-bg node-orange" x="776" y="275" width="90" height="50" rx="10"/>
+<text class="node-title" x="821.0" y="299.0" text-anchor="middle">v</text>
+<text class="node-sub" x="821.0" y="314.0" text-anchor="middle">tangent</text>
+<rect class="node-bg node-orange" x="950" y="200" width="100" height="50" rx="10"/>
+<text class="node-title" x="1000.0" y="229.0" text-anchor="middle">f</text>
+<rect class="node-bg node-orange" x="1120" y="200" width="90" height="50" rx="10"/>
+<text class="node-title" x="1165.0" y="224.0" text-anchor="middle">y</text>
+<text class="node-sub" x="1165.0" y="239.0" text-anchor="middle">primal</text>
+<rect class="node-bg node-orange" x="1120" y="275" width="90" height="50" rx="10"/>
+<text class="node-title" x="1165.0" y="299.0" text-anchor="middle">Jv</text>
+<text class="node-sub" x="1165.0" y="314.0" text-anchor="middle">tangent</text>
+<path class="connector" d="M866 225 H948" marker-end="url(#arrowOrange)"/>
+<text class="edge-label" x="907" y="215" text-anchor="middle">前向</text>
+<path class="connector" d="M1050 225 H1118" marker-end="url(#arrowOrange)"/>
+<text class="compare-title" x="776" y="370" fill="var(--orange)">J v</text>
+<text class="panel-note" x="776" y="390">一次前向得到一个输入方向对输出的导数</text>
+<circle cx="779" cy="417" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="789" y="420"><tspan font-weight="600" fill="var(--ink)">适合</tspan> · 少输入、多输出；微分方程 / 物理</text>
+<circle cx="779" cy="441" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="789" y="444"><tspan font-weight="600" fill="var(--ink)">API</tspan> · tf.autodiff.ForwardAccumulator</text>
+<circle cx="779" cy="465" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="789" y="468"><tspan font-weight="600" fill="var(--ink)">组合</tspan> · 可与 GradientTape 做 forward-over-backward</text>
+<circle cx="779" cy="489" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="789" y="492"><tspan font-weight="600" fill="var(--ink)">注意</tspan> · jvp 必须在 with acc 内计算</text>
+<rect class="panel panel-green" x="32" y="560" width="440" height="180" rx="18"/>
+<text class="panel-label label-green" x="52" y="588">高阶导 / Jacobian</text>
+<circle cx="59" cy="607" r="2.2" fill="var(--green)"/>
+<text class="detail" x="69" y="610"><tspan font-weight="600" fill="var(--ink)">嵌套 tape</tspan> · 外层记录内层求导过程</text>
+<circle cx="59" cy="632" r="2.2" fill="var(--green)"/>
+<text class="detail" x="69" y="635"><tspan font-weight="600" fill="var(--ink)">tape.jacobian</tspan> · 输出维度 × 输入维度</text>
+<circle cx="59" cy="657" r="2.2" fill="var(--green)"/>
+<text class="detail" x="69" y="660"><tspan font-weight="600" fill="var(--ink)">batch_jacobian</tspan> · 保留 batch 维分别求</text>
+<circle cx="59" cy="682" r="2.2" fill="var(--green)"/>
+<text class="detail" x="69" y="685"><tspan font-weight="600" fill="var(--ink)">成本</tspan> · 输出维度大时很贵</text>
+<rect class="panel panel-purple" x="496" y="560" width="440" height="180" rx="18"/>
+<text class="panel-label label-purple" x="516" y="588">custom_gradient / STE</text>
+<circle cx="523" cy="607" r="2.2" fill="var(--purple)"/>
+<text class="detail" x="533" y="610"><tspan font-weight="600" fill="var(--ink)">契约</tspan> · 前向返回输出 + 梯度函数</text>
+<circle cx="523" cy="632" r="2.2" fill="var(--purple)"/>
+<text class="detail" x="533" y="635"><tspan font-weight="600" fill="var(--ink)">STE</tspan> · 前向量化，反向直传 dy</text>
+<circle cx="523" cy="657" r="2.2" fill="var(--purple)"/>
+<text class="detail" x="533" y="660"><tspan font-weight="600" fill="var(--ink)">QAT</tspan> · fake quant 用 STE 穿过量化</text>
+<circle cx="523" cy="682" r="2.2" fill="var(--purple)"/>
+<text class="detail" x="533" y="685"><tspan font-weight="600" fill="var(--ink)">校验</tspan> · 小规模有限差分对照</text>
+<circle cx="523" cy="707" r="2.2" fill="var(--purple)"/>
+<text class="detail" x="533" y="710"><tspan font-weight="600" fill="var(--ink)">SavedModel</tspan> · experimental_custom_gradients=True</text>
+<rect class="panel panel-red" x="960" y="560" width="448" height="180" rx="18"/>
+<text class="panel-label label-red" x="980" y="588">stop_gradient / 裁剪</text>
+<circle cx="987" cy="607" r="2.2" fill="var(--red)"/>
+<text class="detail" x="997" y="610"><tspan font-weight="600" fill="var(--ink)">stop_gradient</tspan> · 截断梯度；值仍参与前向</text>
+<circle cx="987" cy="632" r="2.2" fill="var(--red)"/>
+<text class="detail" x="997" y="635"><tspan font-weight="600" fill="var(--ink)">用途</tspan> · 目标网络 / EMA / RL / TBPTT</text>
+<circle cx="987" cy="657" r="2.2" fill="var(--red)"/>
+<text class="detail" x="997" y="660"><tspan font-weight="600" fill="var(--ink)">裁剪</tspan> · clip_by_global_norm / value</text>
+<circle cx="987" cy="682" r="2.2" fill="var(--red)"/>
+<text class="detail" x="997" y="685"><tspan font-weight="600" fill="var(--ink)">顺序</tspan> · 在 apply_gradients 前裁剪</text>
+<circle cx="987" cy="707" r="2.2" fill="var(--red)"/>
+<text class="detail" x="997" y="710"><tspan font-weight="600" fill="var(--ink)">stop_recording</tspan> · 暂停记录一段代码；指标 / 日志</text>
+<rect class="panel panel-purple" x="32" y="760" width="1376" height="150" rx="18"/>
+<text class="panel-label label-purple" x="52" y="786">关键区别 · 反向 vs 前向</text>
+<rect class="card-bg" x="52" y="802" width="658" height="90" rx="10"/>
+<rect class="line-blue" x="52" y="802" width="4" height="90" rx="2"/>
+<text class="compare-title" x="68" y="827" fill="var(--blue)">反向模式</text>
+<text class="compare-item" x="68" y="848">•  输出 → 输入</text>
+<text class="compare-item" x="68" y="866">•  多输入少输出</text>
+<text class="compare-item" x="68" y="884">•  GradientTape / VJP</text>
+<rect class="card-bg" x="730" y="802" width="658" height="90" rx="10"/>
+<rect class="line-orange" x="730" y="802" width="4" height="90" rx="2"/>
+<text class="compare-title" x="746" y="827" fill="var(--orange)">前向模式</text>
+<text class="compare-item" x="746" y="848">•  输入 → 输出</text>
+<text class="compare-item" x="746" y="866">•  少输入多输出</text>
+<text class="compare-item" x="746" y="884">•  ForwardAccumulator / JVP</text>
+<text class="footer" x="36" y="976">tensorflow-basics · 高级自动微分 · 详细内容见 advanced_autodiff.md</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>

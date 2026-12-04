@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="图与 tf.function：Python 函数在首次调用时被 tracing 成图">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="图与 tf.function">
 <title>图与 tf.function示意图</title>
 <defs>
 <style>
@@ -16,34 +16,73 @@
 .canvas { fill: var(--canvas); }
 .grid-dot { fill: var(--grid); }
 .eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
-.title { font-size: 36px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
 .subtitle { font-size: 13px; fill: var(--muted); }
 .meta { font-size: 9.5px; fill: var(--faint); }
 .footer { font-size: 9px; fill: var(--faint); }
 .panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
-.panel-blue { fill: var(--blue-soft); fill-opacity: 0.5; stroke: var(--blue); }
-.panel-orange { fill: var(--orange-soft); fill-opacity: 0.5; stroke: var(--orange); }
-.panel-green { fill: var(--green-soft); fill-opacity: 0.5; stroke: var(--green); }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
 .panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
 .panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
 .label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
 .label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
 .card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
 .icon-badge { fill-opacity: 0.9; }
 .badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
 .badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
 .icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
 .icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
-.card-title { font-size: 14px; font-weight: 600; fill: var(--ink); }
-.card-sub { font-size: 10px; fill: var(--muted); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
 .connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.arrowhead { fill: var(--faint); }
-.edge-label { font-size: 9px; fill: var(--muted); }
-.compare-title { font-size: 13px; font-weight: 600; }
-.compare-item { font-size: 9.8px; fill: var(--muted); }
-.accent-blue { fill: var(--blue); } .accent-green { fill: var(--green); }
-.accent-orange { fill: var(--orange); }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -70,92 +109,115 @@
 
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
 </defs>
-<rect class="canvas" x="0" y="0" width="1440" height="900" rx="20"/>
-<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="36" y="40">TENSORFLOW BASICS · 05 / 12</text>
-<text class="title" x="36" y="80">图与 tf.function</text>
-<text class="subtitle" x="36" y="106">Python 函数在首次调用时被 tracing 成图</text>
-<text class="meta" x="1404" y="42" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="60" text-anchor="end">蓝：概念 · 橙：机制 · 绿：结果</text>
-<rect class="panel panel-blue" x="32" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-blue" x="52" y="168">01 · Python 函数</text>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">TENSORFLOW BASICS · 05 / 12</text>
+<text class="title" x="36" y="78">图与 tf.function</text>
+<text class="subtitle" x="36" y="102">Python 函数在首次调用时被 tracing 成图</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="1376" height="220" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">tracing 路径</text>
+<rect class="node-bg node-blue" x="56" y="190" width="230" height="80" rx="10"/>
+<text class="node-title" x="171.0" y="229.0" text-anchor="middle">Python 函数</text>
+<text class="node-sub" x="171.0" y="244.0" text-anchor="middle">真实执行一遍</text>
+<path class="connector" d="M286 230 H306" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="320" y="190" width="230" height="80" rx="10"/>
+<text class="node-title" x="435.0" y="229.0" text-anchor="middle">签名</text>
+<text class="node-sub" x="435.0" y="244.0" text-anchor="middle">dtype / shape / 值</text>
+<path class="connector" d="M550 230 H570" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="584" y="190" width="230" height="80" rx="10"/>
+<text class="node-title" x="699.0" y="229.0" text-anchor="middle">FuncGraph</text>
+<text class="node-sub" x="699.0" y="244.0" text-anchor="middle">节点 + 边</text>
+<path class="connector" d="M814 230 H834" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="848" y="190" width="230" height="80" rx="10"/>
+<text class="node-title" x="963.0" y="229.0" text-anchor="middle">ConcreteFunction</text>
+<text class="node-sub" x="963.0" y="244.0" text-anchor="middle">图 + 规格 + 捕获</text>
+<path class="connector" d="M1078 230 H1098" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="1130" y="190" width="250" height="80" rx="10"/>
+<text class="node-title" x="1255.0" y="229.0" text-anchor="middle">执行</text>
+<text class="node-sub" x="1255.0" y="244.0" text-anchor="middle">返回结果</text>
+<text class="panel-note" x="56" y="290">装饰器不建图；第一次调用才 tracing；同签名之后直接复用</text>
+<text class="panel-note" x="56" y="308">普通 Python 辅助函数会被内联进同一张图</text>
+<rect class="panel panel-orange" x="32" y="380" width="680" height="300" rx="18"/>
+<text class="panel-label label-orange" x="52" y="408">tracing 时发生什么</text>
+<circle cx="59" cy="427" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="430"><tspan font-weight="600" fill="var(--ink)">Python 执行</tspan> · print / list / 文件写入只在 tracing 时发生</text>
+<circle cx="59" cy="457" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="460"><tspan font-weight="600" fill="var(--ink)">符号张量</tspan> · Tensor 参数没有值，.numpy() 失败</text>
+<circle cx="59" cy="487" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="490"><tspan font-weight="600" fill="var(--ink)">常量固化</tspan> · Python 值参与运算时写成 Const</text>
+<circle cx="59" cy="517" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="520"><tspan font-weight="600" fill="var(--ink)">AutoGraph</tspan> · Tensor 条件的 if / for → tf.cond / while_loop</text>
+<circle cx="59" cy="547" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="550"><tspan font-weight="600" fill="var(--ink)">变量捕获</tspan> · 图里存变量句柄，值变化不重录</text>
+<circle cx="59" cy="577" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="580"><tspan font-weight="600" fill="var(--ink)">副作用一次</tspan> · 要每次执行用 tf.print / tf.random</text>
+<rect class="panel panel-green" x="720" y="380" width="688" height="300" rx="18"/>
+<text class="panel-label label-green" x="740" y="408">签名、缓存与重录</text>
+<circle cx="751" cy="427" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="430"><tspan font-weight="600" fill="var(--ink)">签名</tspan> · TensorSpec(dtype, shape)；Python 值进签名</text>
+<circle cx="751" cy="457" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="460"><tspan font-weight="600" fill="var(--ink)">多态</tspan> · 一个 tf.function 持有多张 ConcreteFunction</text>
+<circle cx="751" cy="487" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="490"><tspan font-weight="600" fill="var(--ink)">新签名</tspan> · 新 dtype / shape / 结构 → 重新 tracing</text>
+<circle cx="751" cy="517" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="520"><tspan font-weight="600" fill="var(--ink)">Python 值</tspan> · 参数值变化 → 重录；尽量传 Tensor</text>
+<circle cx="751" cy="547" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="550"><tspan font-weight="600" fill="var(--ink)">控制手段</tspan> · input_signature / reduce_retracing</text>
+<circle cx="751" cy="577" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="580"><tspan font-weight="600" fill="var(--ink)">观察</tspan> · pretty_printed_concrete_signatures / tracing 计数</text>
+<text class="panel-note" x="748" y="640">第一次慢是 tracing 成本；频繁重录才是性能问题</text>
+<rect class="panel panel-purple" x="32" y="710" width="1376" height="240" rx="18"/>
+<text class="panel-label label-purple" x="52" y="738">执行、部署与误区</text>
 <g class="card">
-<rect class="card-bg" x="52" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-terminal" x="71" y="225" width="20" height="20"/>
-<text class="card-title" x="106" y="240">函数体</text>
-<text class="card-sub" x="66" y="264">Python 语句真的执行</text>
-<text class="card-sub" x="66" y="280">print / if / for</text>
-<text class="card-sub" x="66" y="296">只在 tracing 时</text>
+<rect class="card-bg" x="56" y="760" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-shield" x="72" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="792">非严格执行</text>
+<text class="card-sub-sm" x="68" y="813">只算可观察效果；无用节点可能被剪掉</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="52" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-layers" x="71" y="405" width="20" height="20"/>
-<text class="card-title" x="106" y="420">辅助函数</text>
-<text class="card-sub" x="66" y="444">调用会被内联</text>
-<text class="card-sub" x="66" y="460">tf.* 进同一张图</text>
-<text class="card-sub" x="66" y="476">Python 副作用只一次</text>
-</g>
-<rect class="panel panel-orange" x="494" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-orange" x="514" y="168">02 · tracing</text>
-<g class="card">
-<rect class="card-bg" x="514" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-convert" x="533" y="225" width="20" height="20"/>
-<text class="card-title" x="568" y="240">签名</text>
-<text class="card-sub" x="528" y="264">dtype + shape</text>
-<text class="card-sub" x="528" y="280">Python 值也进签名</text>
-<text class="card-sub" x="528" y="296">新签名 → 新图</text>
+<rect class="card-bg" x="496" y="760" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="508" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chart" x="512" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="792">优化</text>
+<text class="card-sub-sm" x="508" y="813">常量折叠 / CSE / 并行 / 融合</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="514" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-net" x="533" y="405" width="20" height="20"/>
-<text class="card-title" x="568" y="420">FuncGraph</text>
-<text class="card-sub" x="528" y="444">Tensor → 占位符</text>
-<text class="card-sub" x="528" y="460">Python 值 → 常量</text>
-<text class="card-sub" x="528" y="476">输出 → ConcreteFunction</text>
-</g>
-<rect class="panel panel-green" x="956" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-green" x="976" y="168">03 · 执行</text>
-<g class="card">
-<rect class="card-bg" x="976" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-chip" x="995" y="225" width="20" height="20"/>
-<text class="card-title" x="1030" y="240">ConcreteFunction</text>
-<text class="card-sub" x="990" y="264">图 + 输入输出规格</text>
-<text class="card-sub" x="990" y="280">缓存复用</text>
-<text class="card-sub" x="990" y="296">同签名不再跑 Python</text>
+<rect class="card-bg" x="936" y="760" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="948" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-bolt" x="952" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="792">XLA</text>
+<text class="card-sub-sm" x="948" y="813">jit_compile=True；控制流多时收益更明显</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="976" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-box" x="995" y="405" width="20" height="20"/>
-<text class="card-title" x="1030" y="420">重录</text>
-<text class="card-sub" x="990" y="444">新 shape / dtype</text>
-<text class="card-sub" x="990" y="460">新 Python 参数</text>
-<text class="card-sub" x="990" y="476">第一次慢是正常</text>
+<rect class="card-bg" x="56" y="850" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="862" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-save" x="72" y="866" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="882">部署</text>
+<text class="card-sub-sm" x="68" y="903">SavedModel 图 + 权重 + 签名；TFLite 只消费图</text>
 </g>
-<path class="connector" d="M452 360 H494" marker-end="url(#arrow)"/>
-<text class="edge-label" x="473" y="349" text-anchor="middle">tracing</text>
-<path class="connector" d="M914 360 H956" marker-end="url(#arrow)"/>
-<text class="edge-label" x="935" y="349" text-anchor="middle">执行</text>
-<rect class="panel panel-purple" x="32" y="650" width="1376" height="190" rx="18"/>
-<text class="panel-label label-purple" x="52" y="678">04 · 关键区别 · 什么会触发重录</text>
-<rect class="card-bg" x="56" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-blue" x="56" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="74" y="733" fill="var(--blue)">Python 值</text>
-<text class="compare-item" x="74" y="756">•  值本身进签名</text>
-<text class="compare-item" x="74" y="775">•  被固化成常量</text>
-<text class="compare-item" x="74" y="794">•  换值可能重录</text>
-<rect class="card-bg" x="728" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-green" x="728" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="746" y="733" fill="var(--green)">Tensor</text>
-<text class="compare-item" x="746" y="756">•  dtype/shape 进签名</text>
-<text class="compare-item" x="746" y="775">•  运行时才填值</text>
-<text class="compare-item" x="746" y="794">•  值变不重录</text>
-<text class="footer" x="36" y="872">tensorflow-basics · 图与 tf.function · 详细内容见 intro_to_graphs.md</text>
-<text class="footer" x="1404" y="872" text-anchor="end">官方指南通俗笔记 · SVG</text>
+<g class="card">
+<rect class="card-bg" x="496" y="850" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="508" y="862" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-terminal" x="512" y="866" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="882">调试</text>
+<text class="card-sub-sm" x="508" y="903">run_functions_eagerly / tf.print / graph</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="936" y="850" width="420" height="75" rx="12"/>
+<rect class="icon-badge badge-purple" x="948" y="862" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-check" x="952" y="866" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="882">误区</text>
+<text class="card-sub-sm" x="948" y="903">Python 值不是占位符；图里不能 .numpy()</text>
+</g>
+<text class="panel-note" x="56" y="940">变量在外创建；最好把整个训练步 / 推理函数放进一个 tf.function</text>
+<text class="footer" x="36" y="976">tensorflow-basics · 图与 tf.function · 详细内容见 intro_to_graphs.md</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>

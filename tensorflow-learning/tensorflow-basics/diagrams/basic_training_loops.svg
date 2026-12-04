@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="训练循环：前向 → loss → 梯度 → 更新，重复到收敛">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="训练循环">
 <title>训练循环示意图</title>
 <defs>
 <style>
@@ -16,34 +16,73 @@
 .canvas { fill: var(--canvas); }
 .grid-dot { fill: var(--grid); }
 .eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
-.title { font-size: 36px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
 .subtitle { font-size: 13px; fill: var(--muted); }
 .meta { font-size: 9.5px; fill: var(--faint); }
 .footer { font-size: 9px; fill: var(--faint); }
 .panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
-.panel-blue { fill: var(--blue-soft); fill-opacity: 0.5; stroke: var(--blue); }
-.panel-orange { fill: var(--orange-soft); fill-opacity: 0.5; stroke: var(--orange); }
-.panel-green { fill: var(--green-soft); fill-opacity: 0.5; stroke: var(--green); }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
 .panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
 .panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
 .label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
 .label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
 .card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
 .icon-badge { fill-opacity: 0.9; }
 .badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
 .badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
 .icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
 .icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
-.card-title { font-size: 14px; font-weight: 600; fill: var(--ink); }
-.card-sub { font-size: 10px; fill: var(--muted); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
 .connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.arrowhead { fill: var(--faint); }
-.edge-label { font-size: 9px; fill: var(--muted); }
-.compare-title { font-size: 13px; font-weight: 600; }
-.compare-item { font-size: 9.8px; fill: var(--muted); }
-.accent-blue { fill: var(--blue); } .accent-green { fill: var(--green); }
-.accent-orange { fill: var(--orange); }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -70,92 +109,130 @@
 
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
 </defs>
-<rect class="canvas" x="0" y="0" width="1440" height="900" rx="20"/>
-<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="36" y="40">TENSORFLOW BASICS · 06 / 12</text>
-<text class="title" x="36" y="80">训练循环</text>
-<text class="subtitle" x="36" y="106">前向 → loss → 梯度 → 更新，重复到收敛</text>
-<text class="meta" x="1404" y="42" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="60" text-anchor="end">蓝：概念 · 橙：机制 · 绿：结果</text>
-<rect class="panel panel-blue" x="32" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-blue" x="52" y="168">01 · 数据</text>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">TENSORFLOW BASICS · 06 / 12</text>
+<text class="title" x="36" y="78">训练循环</text>
+<text class="subtitle" x="36" y="102">前向 → loss → 梯度 → 更新，重复到收敛</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="820" height="520" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">训练循环</text>
+<rect class="node-bg node-blue" x="80" y="210" width="190" height="70" rx="10"/>
+<text class="node-title" x="175.0" y="244.0" text-anchor="middle">取 batch</text>
+<text class="node-sub" x="175.0" y="259.0" text-anchor="middle">tf.data</text>
+<rect class="node-bg node-blue" x="330" y="210" width="190" height="70" rx="10"/>
+<text class="node-title" x="425.0" y="244.0" text-anchor="middle">前向 + loss</text>
+<text class="node-sub" x="425.0" y="259.0" text-anchor="middle">training=True</text>
+<rect class="node-bg node-blue" x="580" y="210" width="170" height="70" rx="10"/>
+<text class="node-title" x="665.0" y="244.0" text-anchor="middle">反向</text>
+<text class="node-sub" x="665.0" y="259.0" text-anchor="middle">tape.gradient</text>
+<rect class="node-bg node-blue" x="580" y="400" width="170" height="70" rx="10"/>
+<text class="node-title" x="665.0" y="434.0" text-anchor="middle">更新</text>
+<text class="node-sub" x="665.0" y="449.0" text-anchor="middle">apply_gradients</text>
+<rect class="node-bg node-blue" x="330" y="400" width="190" height="70" rx="10"/>
+<text class="node-title" x="425.0" y="434.0" text-anchor="middle">指标 / 日志</text>
+<text class="node-sub" x="425.0" y="449.0" text-anchor="middle">reset per epoch</text>
+<rect class="node-bg node-blue" x="80" y="400" width="190" height="70" rx="10"/>
+<text class="node-title" x="175.0" y="434.0" text-anchor="middle">下一 epoch</text>
+<text class="node-sub" x="175.0" y="449.0" text-anchor="middle">repeat</text>
+<rect class="node-bg node-purple" x="280" y="305" width="300" height="60" rx="10"/>
+<text class="node-title" x="430.0" y="334.0" text-anchor="middle">model + optimizer</text>
+<text class="node-sub" x="430.0" y="349.0" text-anchor="middle">同一组变量持续更新</text>
+<path class="connector" d="M270 245 H328" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M520 245 H578" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M665 280 V398" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M580 435 H522" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M330 435 H272" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M175 400 V282" marker-end="url(#arrowBlue)"/>
+<text class="panel-note" x="70" y="520">tf.data: batch → shuffle → map → prefetch；数据准备与计算重叠</text>
 <g class="card">
-<rect class="card-bg" x="52" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-db" x="71" y="225" width="20" height="20"/>
-<text class="card-title" x="106" y="240">Dataset</text>
-<text class="card-sub" x="66" y="264">batch / shuffle / prefetch</text>
-<text class="card-sub" x="66" y="280">训练 / 验证 / 测试</text>
-<text class="card-sub" x="66" y="296">校准集</text>
+<rect class="card-bg" x="56" y="540" width="760" height="70" rx="12"/>
+<rect class="icon-badge badge-blue" x="68" y="552" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-db" x="72" y="556" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="572">数据管道</text>
+<text class="card-sub-sm" x="68" y="593">训练 / 验证 / 测试；校准集</text>
+<text class="card-sub-sm" x="68" y="607">drop_remainder 控制固定 batch</text>
+</g>
+<rect class="panel panel-orange" x="880" y="130" width="528" height="520" rx="18"/>
+<text class="panel-label label-orange" x="900" y="158">fit vs 自定义</text>
+<g class="card">
+<rect class="card-bg" x="908" y="190" width="472" height="150" rx="12"/>
+<rect class="icon-badge badge-orange" x="920" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-train" x="924" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="954" y="222">fit</text>
+<text class="card-sub-sm" x="920" y="243">循环 / batch / 指标内置</text>
+<text class="card-sub-sm" x="920" y="257">验证集 / 回调 / EarlyStopping</text>
+<text class="card-sub-sm" x="920" y="271">run_eagerly=True 可调试</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="52" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-sliders" x="71" y="405" width="20" height="20"/>
-<text class="card-title" x="106" y="420">预处理</text>
-<text class="card-sub" x="66" y="444">归一化 / reshape</text>
-<text class="card-sub" x="66" y="460">与端侧同构</text>
-<text class="card-sub" x="66" y="476">标签顺序固定</text>
-</g>
-<rect class="panel panel-orange" x="494" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-orange" x="514" y="168">02 · 训练步</text>
-<g class="card">
-<rect class="card-bg" x="514" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-train" x="533" y="225" width="20" height="20"/>
-<text class="card-title" x="568" y="240">前向 + loss</text>
-<text class="card-sub" x="528" y="264">model(x, training=True)</text>
-<text class="card-sub" x="528" y="280">loss_fn(y, logits)</text>
-<text class="card-sub" x="528" y="296">model.losses 正则项</text>
+<rect class="card-bg" x="908" y="360" width="472" height="150" rx="12"/>
+<rect class="icon-badge badge-orange" x="920" y="372" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-terminal" x="924" y="376" width="18" height="18"/>
+<text class="card-title-sm" x="954" y="392">自定义循环</text>
+<text class="card-sub-sm" x="920" y="413">自己控制每步</text>
+<text class="card-sub-sm" x="920" y="427">多优化器 / GAN / 研究</text>
+<text class="card-sub-sm" x="920" y="441">手动补 model.losses / metrics</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="514" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-convert" x="533" y="405" width="20" height="20"/>
-<text class="card-title" x="568" y="420">反向 + 更新</text>
-<text class="card-sub" x="528" y="444">tape.gradient</text>
-<text class="card-sub" x="528" y="460">apply_gradients</text>
-<text class="card-sub" x="528" y="476">clip / lr schedule</text>
+<rect class="card-bg" x="908" y="530" width="472" height="80" rx="12"/>
+<rect class="icon-badge badge-orange" x="920" y="542" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-sliders" x="924" y="546" width="18" height="18"/>
+<text class="card-title-sm" x="954" y="562">优化器状态</text>
+<text class="card-sub-sm" x="920" y="583">SGD / Momentum / Adam</text>
+<text class="card-sub-sm" x="920" y="597">m / v / iterations 随 checkpoint</text>
 </g>
-<rect class="panel panel-green" x="956" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-green" x="976" y="168">03 · 评估与保存</text>
+<text class="panel-note" x="908" y="632">fit = Python 循环 + tf.function(train_step)；自定义循环适合逐 batch 调试</text>
+<rect class="panel panel-green" x="32" y="680" width="1376" height="280" rx="18"/>
+<text class="panel-label label-green" x="52" y="708">数据、验证、复现、部署</text>
 <g class="card">
-<rect class="card-bg" x="976" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-chart" x="995" y="225" width="20" height="20"/>
-<text class="card-title" x="1030" y="240">指标</text>
-<text class="card-sub" x="990" y="264">跨 step 累计</text>
-<text class="card-sub" x="990" y="280">每个 epoch reset</text>
-<text class="card-sub" x="990" y="296">混淆矩阵</text>
+<rect class="card-bg" x="56" y="730" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="68" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-check" x="72" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="762">验证</text>
+<text class="card-sub-sm" x="68" y="783">training=False；每 epoch 算 val_loss</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="976" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-save" x="995" y="405" width="20" height="20"/>
-<text class="card-title" x="1030" y="420">checkpoint</text>
-<text class="card-sub" x="990" y="444">模型 + 优化器</text>
-<text class="card-sub" x="990" y="460">EarlyStopping</text>
-<text class="card-sub" x="990" y="476">保存验证集最优</text>
+<rect class="card-bg" x="496" y="730" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="508" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-chart" x="512" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="762">过拟合</text>
+<text class="card-sub-sm" x="508" y="783">训练降、验证升；EarlyStopping</text>
 </g>
-<path class="connector" d="M452 360 H494" marker-end="url(#arrow)"/>
-<text class="edge-label" x="473" y="349" text-anchor="middle">取 batch</text>
-<path class="connector" d="M914 360 H956" marker-end="url(#arrow)"/>
-<text class="edge-label" x="935" y="349" text-anchor="middle">验证</text>
-<rect class="panel panel-purple" x="32" y="650" width="1376" height="190" rx="18"/>
-<text class="panel-label label-purple" x="52" y="678">04 · 关键区别 · fit vs 自定义循环</text>
-<rect class="card-bg" x="56" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-blue" x="56" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="74" y="733" fill="var(--blue)">fit</text>
-<text class="compare-item" x="74" y="756">•  循环 / 指标 / 回调内置</text>
-<text class="compare-item" x="74" y="775">•  适合大多数训练</text>
-<text class="compare-item" x="74" y="794">•  run_eagerly 可调试</text>
-<rect class="card-bg" x="728" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-green" x="728" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="746" y="733" fill="var(--green)">自定义</text>
-<text class="compare-item" x="746" y="756">•  控制每一步</text>
-<text class="compare-item" x="746" y="775">•  多优化器 / GAN / 研究</text>
-<text class="compare-item" x="746" y="794">•  自己补 losses / metrics</text>
-<text class="footer" x="36" y="872">tensorflow-basics · 训练循环 · 详细内容见 basic_training_loops.md</text>
-<text class="footer" x="1404" y="872" text-anchor="end">官方指南通俗笔记 · SVG</text>
+<g class="card">
+<rect class="card-bg" x="936" y="730" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="948" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-sliders" x="952" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="762">指标</text>
+<text class="card-sub-sm" x="948" y="783">跨 step 累计，epoch 结束 reset_state</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="56" y="835" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="68" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-save" x="72" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="867">优化器状态</text>
+<text class="card-sub-sm" x="68" y="888">Adam m/v + iterations 一起 checkpoint</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="496" y="835" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="508" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-target" x="512" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="867">复现</text>
+<text class="card-sub-sm" x="508" y="888">set_random_seed；GPU 注意确定性</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="936" y="835" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="948" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-box" x="952" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="867">部署</text>
+<text class="card-sub-sm" x="948" y="888">训练循环不进入 TFLite；QAT 另走一套</text>
+</g>
+<text class="panel-note" x="56" y="945">先在一个小 batch 上过拟合；训练和端侧预处理必须同构</text>
+<text class="footer" x="36" y="976">tensorflow-basics · 训练循环 · 详细内容见 basic_training_loops.md</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>

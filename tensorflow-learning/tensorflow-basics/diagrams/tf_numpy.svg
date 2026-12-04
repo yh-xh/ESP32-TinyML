@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="NumPy API：在 TF 张量上用 NumPy 风格函数，但仍是 TF 算子">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="NumPy API">
 <title>NumPy API示意图</title>
 <defs>
 <style>
@@ -16,34 +16,73 @@
 .canvas { fill: var(--canvas); }
 .grid-dot { fill: var(--grid); }
 .eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
-.title { font-size: 36px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
 .subtitle { font-size: 13px; fill: var(--muted); }
 .meta { font-size: 9.5px; fill: var(--faint); }
 .footer { font-size: 9px; fill: var(--faint); }
 .panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
-.panel-blue { fill: var(--blue-soft); fill-opacity: 0.5; stroke: var(--blue); }
-.panel-orange { fill: var(--orange-soft); fill-opacity: 0.5; stroke: var(--orange); }
-.panel-green { fill: var(--green-soft); fill-opacity: 0.5; stroke: var(--green); }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
 .panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
 .panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
 .label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
 .label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
 .card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
 .icon-badge { fill-opacity: 0.9; }
 .badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
 .badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
 .icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
 .icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
-.card-title { font-size: 14px; font-weight: 600; fill: var(--ink); }
-.card-sub { font-size: 10px; fill: var(--muted); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
 .connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.arrowhead { fill: var(--faint); }
-.edge-label { font-size: 9px; fill: var(--muted); }
-.compare-title { font-size: 13px; font-weight: 600; }
-.compare-item { font-size: 9.8px; fill: var(--muted); }
-.accent-blue { fill: var(--blue); } .accent-green { fill: var(--green); }
-.accent-orange { fill: var(--orange); }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -70,92 +109,145 @@
 
 <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
 </defs>
-<rect class="canvas" x="0" y="0" width="1440" height="900" rx="20"/>
-<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="36" y="40">TENSORFLOW BASICS · 11 / 12</text>
-<text class="title" x="36" y="80">NumPy API</text>
-<text class="subtitle" x="36" y="106">在 TF 张量上用 NumPy 风格函数，但仍是 TF 算子</text>
-<text class="meta" x="1404" y="42" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="60" text-anchor="end">蓝：概念 · 橙：机制 · 绿：结果</text>
-<rect class="panel panel-blue" x="32" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-blue" x="52" y="168">01 · 三种写法</text>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">TENSORFLOW BASICS · 11 / 12</text>
+<text class="title" x="36" y="78">NumPy API</text>
+<text class="subtitle" x="36" y="102">在 TF 张量上用 NumPy 风格函数，但仍是 TF 算子</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="lane-bg" x="32" y="150" width="1376" height="140" rx="14"/>
+<rect class="panel panel-blue" x="32" y="150" width="180" height="140" rx="14"/>
+<text class="lane-label" x="52" y="212" fill="var(--blue)">纯 NumPy</text>
+<text class="panel-note" x="52" y="232">主机数组</text>
 <g class="card">
-<rect class="card-bg" x="52" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-cube" x="71" y="225" width="20" height="20"/>
-<text class="card-title" x="106" y="240">纯 NumPy</text>
-<text class="card-sub" x="66" y="264">主机内存</text>
-<text class="card-sub" x="66" y="280">不参与 TF 求导</text>
-<text class="card-sub" x="66" y="296">不能直接进 TFLite</text>
+<rect class="card-bg" x="240" y="175" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-blue" x="252" y="187" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-cube" x="256" y="191" width="18" height="18"/>
+<text class="card-title-sm" x="286" y="207">Python / NumPy</text>
+<text class="card-sub-sm" x="252" y="228">np.ndarray 在主机内存</text>
+</g>
+<path class="connector" d="M540 220 H578" marker-end="url(#arrowBlue)"/>
+<g class="card">
+<rect class="card-bg" x="580" y="175" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-blue" x="592" y="187" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-chip" x="596" y="191" width="18" height="18"/>
+<text class="card-title-sm" x="626" y="207">Python 执行</text>
+<text class="card-sub-sm" x="592" y="228">不进入 TF 图</text>
+</g>
+<path class="connector" d="M880 220 H918" marker-end="url(#arrowBlue)"/>
+<g class="card">
+<rect class="card-bg" x="920" y="175" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-blue" x="932" y="187" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-save" x="936" y="191" width="18" height="18"/>
+<text class="card-title-sm" x="966" y="207">不可部署</text>
+<text class="card-sub-sm" x="932" y="228">不能直接进 TFLite</text>
+</g>
+<rect class="lane-bg" x="32" y="310" width="1376" height="140" rx="14"/>
+<rect class="panel panel-orange" x="32" y="310" width="180" height="140" rx="14"/>
+<text class="lane-label" x="52" y="372" fill="var(--orange)">tf.experimental.numpy</text>
+<text class="panel-note" x="52" y="392">TF 算子</text>
+<g class="card">
+<rect class="card-bg" x="240" y="335" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-orange" x="252" y="347" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-cube" x="256" y="351" width="18" height="18"/>
+<text class="card-title-sm" x="286" y="367">NumPy 风格调用</text>
+<text class="card-sub-sm" x="252" y="388">tnp.sum / tnp.reshape</text>
+</g>
+<path class="connector" d="M540 380 H578" marker-end="url(#arrowOrange)"/>
+<g class="card">
+<rect class="card-bg" x="580" y="335" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-orange" x="592" y="347" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-chip" x="596" y="351" width="18" height="18"/>
+<text class="card-title-sm" x="626" y="367">TF 算子执行</text>
+<text class="card-sub-sm" x="592" y="388">可上 GPU；可进 tf.function</text>
+</g>
+<path class="connector" d="M880 380 H918" marker-end="url(#arrowOrange)"/>
+<g class="card">
+<rect class="card-bg" x="920" y="335" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-orange" x="932" y="347" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-save" x="936" y="351" width="18" height="18"/>
+<text class="card-title-sm" x="966" y="367">可转换</text>
+<text class="card-sub-sm" x="932" y="388">支持的算子能进图 / 求导</text>
+</g>
+<rect class="lane-bg" x="32" y="470" width="1376" height="140" rx="14"/>
+<rect class="panel panel-red" x="32" y="470" width="180" height="140" rx="14"/>
+<text class="lane-label" x="52" y="532" fill="var(--red)">tf.numpy_function</text>
+<text class="panel-note" x="52" y="552">Python op</text>
+<g class="card">
+<rect class="card-bg" x="240" y="495" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-red" x="252" y="507" width="26" height="26" rx="8"/>
+<use class="icon icon-red" href="#i-cube" x="256" y="511" width="18" height="18"/>
+<text class="card-title-sm" x="286" y="527">Python 函数</text>
+<text class="card-sub-sm" x="252" y="548">包成 TF op</text>
+</g>
+<path class="connector" d="M540 540 H578" marker-end="url(#arrowRed)"/>
+<g class="card">
+<rect class="card-bg" x="580" y="495" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-red" x="592" y="507" width="26" height="26" rx="8"/>
+<use class="icon icon-red" href="#i-chip" x="596" y="511" width="18" height="18"/>
+<text class="card-title-sm" x="626" y="527">运行时执行</text>
+<text class="card-sub-sm" x="592" y="548">阻断图优化</text>
+</g>
+<path class="connector" d="M880 540 H918" marker-end="url(#arrowRed)"/>
+<g class="card">
+<rect class="card-bg" x="920" y="495" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-red" x="932" y="507" width="26" height="26" rx="8"/>
+<use class="icon icon-red" href="#i-save" x="936" y="511" width="18" height="18"/>
+<text class="card-title-sm" x="966" y="527">不可部署</text>
+<text class="card-sub-sm" x="932" y="548">不能进 TFLite；通常无梯度</text>
+</g>
+<rect class="panel panel-purple" x="32" y="650" width="1376" height="310" rx="18"/>
+<text class="panel-label label-purple" x="52" y="678">类型提升、不可变、部署</text>
+<g class="card">
+<rect class="card-bg" x="56" y="700" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="712" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-sliders" x="72" y="716" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="732">dtype 提升</text>
+<text class="card-sub-sm" x="68" y="753">tnp: int32 + float32 → float64；TF 普通算子常报错</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="52" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-blue" x="66" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-blue" href="#i-layers" x="71" y="405" width="20" height="20"/>
-<text class="card-title" x="106" y="420">tf.experimental.numpy</text>
-<text class="card-sub" x="66" y="444">NumPy 风格 TF 算子</text>
-<text class="card-sub" x="66" y="460">可进图 / 可上 GPU</text>
-<text class="card-sub" x="66" y="476">部分算子支持梯度</text>
-</g>
-<rect class="panel panel-orange" x="494" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-orange" x="514" y="168">02 · 类型与行为</text>
-<g class="card">
-<rect class="card-bg" x="514" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-sliders" x="533" y="225" width="20" height="20"/>
-<text class="card-title" x="568" y="240">dtype 提升</text>
-<text class="card-sub" x="528" y="264">int32 + float32 → float64</text>
-<text class="card-sub" x="528" y="280">prefer_float32</text>
-<text class="card-sub" x="528" y="296">显式 tf.cast</text>
+<rect class="card-bg" x="496" y="700" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="508" y="712" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-target" x="512" y="716" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="732">prefer_float32</text>
+<text class="card-sub-sm" x="508" y="753">只影响浮点字面量；整数仍按 NumPy 宽类型</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="514" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-orange" x="528" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-orange" href="#i-convert" x="533" y="405" width="20" height="20"/>
-<text class="card-title" x="568" y="420">不可变</text>
-<text class="card-sub" x="528" y="444">没有视图 / 原地修改</text>
-<text class="card-sub" x="528" y="460">切片产生新张量</text>
-<text class="card-sub" x="528" y="476">.numpy() 拷贝</text>
-</g>
-<rect class="panel panel-green" x="956" y="140" width="420" height="470" rx="18"/>
-<text class="panel-label label-green" x="976" y="168">03 · 边界</text>
-<g class="card">
-<rect class="card-bg" x="976" y="206" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="220" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-terminal" x="995" y="225" width="20" height="20"/>
-<text class="card-title" x="1030" y="240">tf.numpy_function</text>
-<text class="card-sub" x="990" y="264">Python 函数包成 op</text>
-<text class="card-sub" x="990" y="280">不能进 TFLite</text>
-<text class="card-sub" x="990" y="296">通常没有梯度</text>
+<rect class="card-bg" x="936" y="700" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="948" y="712" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-check" x="952" y="716" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="732">不可变</text>
+<text class="card-sub-sm" x="948" y="753">没有视图 / 原地修改；切片产生新张量</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="976" y="386" width="380" height="150" rx="12"/>
-<rect class="icon-badge badge-green" x="990" y="400" width="30" height="30" rx="8"/>
-<use class="icon icon-green" href="#i-box" x="995" y="405" width="20" height="20"/>
-<text class="card-title" x="1030" y="420">部署</text>
-<text class="card-sub" x="990" y="444">只认 TF 算子</text>
-<text class="card-sub" x="990" y="460">预处理放 PC</text>
-<text class="card-sub" x="990" y="476">训练 / 端侧一致</text>
+<rect class="card-bg" x="56" y="805" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="817" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chip" x="72" y="821" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="837">设备</text>
+<text class="card-sub-sm" x="68" y="858">GPU 张量 .numpy() 会同步并拷回主机</text>
 </g>
-<path class="connector" d="M452 360 H494" marker-end="url(#arrow)"/>
-<text class="edge-label" x="473" y="349" text-anchor="middle">混用</text>
-<path class="connector" d="M914 360 H956" marker-end="url(#arrow)"/>
-<text class="edge-label" x="935" y="349" text-anchor="middle">陷阱</text>
-<rect class="panel panel-purple" x="32" y="650" width="1376" height="190" rx="18"/>
-<text class="panel-label label-purple" x="52" y="678">04 · 关键区别 · tf.experimental.numpy vs tf.numpy_function</text>
-<rect class="card-bg" x="56" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-blue" x="56" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="74" y="733" fill="var(--blue)">experimental.numpy</text>
-<text class="compare-item" x="74" y="756">•  调用 TF 算子</text>
-<text class="compare-item" x="74" y="775">•  可进图 / GPU / 求导</text>
-<text class="compare-item" x="74" y="794">•  有算子支持时可转换</text>
-<rect class="card-bg" x="728" y="705" width="656" height="112" rx="10"/>
-<rect class="accent-green" x="728" y="705" width="4" height="112" rx="2"/>
-<text class="compare-title" x="746" y="733" fill="var(--green)">numpy_function</text>
-<text class="compare-item" x="746" y="756">•  运行时执行 Python</text>
-<text class="compare-item" x="746" y="775">•  阻断图优化和部署</text>
-<text class="compare-item" x="746" y="794">•  梯度通常没有</text>
-<text class="footer" x="36" y="872">tensorflow-basics · NumPy API · 详细内容见 tf_numpy.md</text>
-<text class="footer" x="1404" y="872" text-anchor="end">官方指南通俗笔记 · SVG</text>
+<g class="card">
+<rect class="card-bg" x="496" y="805" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="508" y="817" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-book" x="512" y="821" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="837">覆盖范围</text>
+<text class="card-sub-sm" x="508" y="858">不是所有 NumPy API 都有对应 TF 实现</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="936" y="805" width="420" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="948" y="817" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-box" x="952" y="821" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="837">部署</text>
+<text class="card-sub-sm" x="948" y="858">只有图里的 TF 算子能转换；numpy_function 不行</text>
+</g>
+<text class="panel-note" x="56" y="940">边界处显式 tf.cast；训练和端侧预处理保持一致</text>
+<text class="panel-note" x="56" y="952">2.15 用 tf.experimental.numpy；tf.numpy 别名先确认版本</text>
+<text class="footer" x="36" y="976">tensorflow-basics · NumPy API · 详细内容见 tf_numpy.md</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>
