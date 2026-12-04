@@ -73,7 +73,7 @@
 | `variable.md` | 变量和张量的区别；为什么变量要在 `tf.function` 外创建；`assign` 和 `=` 的区别；`trainable_variables` |
 | `autodiff.md` | tape 记录什么；watch 规则；为什么梯度会是 `None`；一次和多次求导；训练步由哪几步组成 |
 | `intro_to_graphs.md` | tracing 是什么；签名和多态；Python 值 vs Tensor 值；为什么会重录；变量怎么被捕获 |
-| `intro_to_modules.md` | Module/Layer/Model 的差异；Sequential / Functional / Subclassing 的取舍；`__call__` vs `call`；build 生命周期；三种保存方式 |
+| `intro_to_modules.md` | Module/Layer/Model 的差异；Sequential / Functional / Subclassing 的取舍；声明式 vs 命令式；Functional 的 DAG、分支/合并/残差；`__call__` vs `call`；build 生命周期；三种保存方式 |
 | `basic_training_loops.md` | `fit` 内部做了什么；自定义循环每步做什么；优化器状态；验证集和早停 |
 | `advanced_autodiff.md` | 反向模式 vs 前向模式；JVP/VJP；Jacobian/Hessian；STE 和 `custom_gradient` |
 | `ragged_tensor.md` | `row_splits` 表示法；padding vs ragged；为什么 TFLite 部署前要转稠密 |

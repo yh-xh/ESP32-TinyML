@@ -275,6 +275,108 @@ class MySequentialModel(tf.keras.Model):
 
 一句话：**Sequential 是 Functional 的特例；Functional 用声明式图换来 shape、summary、序列化和部署的可预测性；Subclassing 用灵活性换掉这些可预测性。** 结构越声明式，越容易转换成 TFLite。
 
+### 声明式 API 和命令式 API
+
+三种写法可以按“你怎么描述模型”分成两类：
+
+- **声明式**：你描述「模型由哪些层、怎么连接」；Keras 负责建图、推断 shape、触发 build。Sequential 和 Functional 都属于这一类。
+- **命令式**：你写 `call` 里的前向代码；模型结构藏在 Python 控制流里，第一次调用时才确定。Subclassing 属于这一类。
+
+| 维度 | 声明式（Sequential / Functional） | 命令式（Subclassing） |
+|---|---|---|
+| 你写什么 | 层 + 连接关系 | `call` 里的计算步骤 |
+| 结构可见性 | 高：`summary()`、plot_model、TFLite 转换都容易 | 低：要跑一次/追踪后才知道 |
+| 输入 shape | `Input` 声明，或 Sequential 首次前向推断 | 第一次 `call` 时推断 |
+| 动态控制流 | 受限，图必须是静态可描述的 | 自由，可用 Python 分支/循环 |
+| 序列化 | 容易 | 依赖 `call` 可追踪和自定义层配置 |
+| 调试 | shape 清楚，结构问题早暴露 | Python 调试灵活，结构问题晚暴露 |
+| 适合 | 结构固定、要部署 | 研究、动态结构、自定义逻辑 |
+
+注意：**声明式/命令式说的是“怎么写模型”，不是 eager/graph 执行模式。** 三种写法最终都可以在 eager 下调用，也都可以被 `tf.function` / SavedModel 追踪。
+
+### Functional API：把模型写成有向无环图
+
+Functional API 的核心不是“函数”，而是**符号张量上的连接**：
+
+1. `Input(shape=...)` 返回一个符号张量，只描述 shape/dtype，没有数据；
+2. 在它上面调用层，Keras 记录「哪个层接哪个张量」；
+3. 最后 `Model(inputs, outputs)` 把这张图包成模型。
+
+这张图必须是**有向无环图（DAG）**：数据单向流动，不能绕回自己。分支、合并、残差都是在这张图上做连接。
+
+#### 分支：一个张量喂给多条路径
+
+```python
+inputs = tf.keras.Input(shape=(32,))
+shared = tf.keras.layers.Dense(64, activation="relu")(inputs)
+
+cls = tf.keras.layers.Dense(10, activation="softmax", name="cls")(shared)
+reg = tf.keras.layers.Dense(1, name="reg")(shared)
+
+model = tf.keras.Model(inputs, [cls, reg])   # 两个输出头
+```
+
+`shared` 同时喂给 `cls` 和 `reg`，这就是分支（fan-out）。多任务、多尺度特征、共享编码器都是这个模式。同一个层对象被多次调用会共享权重；不同层对象各自独立。
+
+#### 合并：多条路径汇成一个张量
+
+```python
+a = tf.keras.Input(shape=(16,), name="a")
+b = tf.keras.Input(shape=(16,), name="b")
+
+merged = tf.keras.layers.Concatenate()([a, b])
+out = tf.keras.layers.Dense(1)(merged)
+model = tf.keras.Model([a, b], out)
+```
+
+常见合并层：
+
+| 层 | 规则 | 典型用途 |
+|---|---|---|
+| `Add` | 逐元素相加，shape 必须相同或可广播 | 残差、特征融合 |
+| `Concatenate` | 沿指定 `axis` 拼接，其他维必须一致 | 多模态、通道拼接 |
+| `Multiply` / `Average` / `Maximum` | 逐元素运算，shape 需匹配 | 注意力门控、集成 |
+| `Subtract` | 逐元素相减 | 对比、差分特征 |
+
+合并的 shape 规则要先算清楚：`Concatenate(axis=-1)` 只允许最后一维不同；`Add` 要求两边能逐元素对齐。
+
+#### 残差：分支 + 恒等短接的合并
+
+残差不是单独的层，而是一种连接方式：
+
+```text
+x ──┬── Dense/Conv 变换 F(x) ──┐
+    │                          Add ── ReLU
+    └──────── x（恒等）────────┘
+```
+
+```python
+inputs = tf.keras.Input(shape=(32,))
+x = tf.keras.layers.Dense(32, activation="relu")(inputs)
+shortcut = x
+
+x = tf.keras.layers.Dense(32, activation="relu")(x)
+x = tf.keras.layers.Dense(32)(x)
+outputs = tf.keras.layers.ReLU()(tf.keras.layers.Add()([shortcut, x]))
+
+model = tf.keras.Model(inputs, outputs)
+```
+
+- **分支**是「一分多」；**合并**是「多合一」；**残差**是「分支 + 恒等短接 + 加法合并」的组合。
+- 不是所有合并都是残差：`Concatenate` 两条不同特征不是残差；`Add` 两个不同来源也不一定是残差。
+- 残差需要 shape 对齐。通道数变化时，shortcut 要做投影：`Dense` / `Conv2D(1×1)`，否则 `Add` 会报 shape 不匹配。
+- 残差的作用是给梯度一条更短的路径，同时让层学「残差」而不是完整映射；不是所有任务都必须加。
+
+#### 分支、合并、残差的区别
+
+| 概念 | 拓扑 | 做什么 | 例子 |
+|---|---|---|---|
+| 分支 | 一分多 | 同一特征喂给不同路径 | 多任务头、多尺度 |
+| 合并 | 多合一 | 把多个张量组合起来 | `Concatenate`、`Add` |
+| 残差 | 分支 + 合并 | 一条恒等路径与变换路径相加 | `y = F(x) + x` |
+
+记忆方式：**分支是“分开”，合并是“合起来”，残差是“分开后保留一条原路，再合起来”。**
+
 三种写法的补充边界：
 
 - Sequential 也可以显式 `Input` 或先跑一次前向；没有输入 shape 时 `summary()` 可能报未构建或看不到参数。
@@ -283,11 +385,15 @@ class MySequentialModel(tf.keras.Model):
 - 子类化模型里写 `InputLayer` 会被忽略；输入 shape 由第一次调用决定。这也是为什么子类化模型导出时更需要显式 `input_signature`。
 - 三种写法可以嵌套：Functional 里可以放子类化层，子类化模型里可以放 Sequential/Functional 子模型。
 
-### 选择建议
+### 应用场景
 
-- 简单堆叠：Sequential；
-- 多输入/多输出/分支/跳连：Functional；
-- 自定义训练逻辑、动态结构：Subclassing。
+| 方式 | 典型场景 | 优点 | 代价 |
+|---|---|---|---|
+| Sequential | 线性堆叠、MLP、简单 CNN、快速 baseline、TFLite 小模型 | 最短、shape 容易看、转换稳 | 不能分支/多输入输出 |
+| Functional | 多输入/多输出、多模态、多任务、分支/合并、残差/跳连、共享层 | 结构显式、summary/plot 清楚、序列化和部署可预测 | 图必须静态可描述，动态 Python 控制流受限 |
+| Subclassing | 自定义前向、动态控制流、研究、复杂训练逻辑 | 最灵活，Python 原生 | 结构不早暴露，序列化/追踪/TFLite 需要额外工作 |
+
+对 ESP32/TFLite 路线，优先顺序通常是：**Sequential / Functional > Subclassing**。分支、合并、残差在 Functional 里只是图上的连接，转成 TFLite 后是 `ADD` / `CONCATENATION` 等算子；前提是 shape 固定、算子支持。Subclassing 也能转，但要用 `input_signature`，并保证 `call` 可追踪、没有依赖数据的 Python 分支。
 
 结构越声明式，shape 越早暴露，序列化和 TFLite 转换越省心。
 
@@ -504,6 +610,8 @@ with writer.as_default():
 9. 解释变量名/name scope 和 checkpoint 属性路径的区别；`.index` / `.data` 的分工和 `assert_consumed()` 的作用。
 10. 解释 `build` 里调用 `super().build(input_shape)` 的作用（以及 Keras 2.15 的兜底行为）、`add_weight` 和裸 `tf.Variable` 的差别、`get_config` 的职责。
 11. 区分 `.keras`、SavedModel 目录和 `save_weights`：各自保存什么、加载后得到什么。
+12. 解释声明式 API 和命令式 API 的差异；为什么 Sequential/Functional 属于声明式，Subclassing 属于命令式。
+13. 解释 Functional 为什么是一张有向无环图；能区分分支、合并、残差，并在 Functional 里拼出一个残差块。
 
 ### 应该理解
 
@@ -515,6 +623,9 @@ with writer.as_default():
 - 为什么 checkpoint 的恢复是延迟的，`assert_consumed` / `expect_partial` 各解决什么问题。
 - 为什么 Keras 2.x 在训练函数 trace 之后改 `trainable` 要重新 `compile`。
 - 为什么 TensorRT / libcupti 警告不是模型错误。
+- 为什么声明式/命令式说的是建模方式，不是 eager/graph 执行模式。
+- 为什么分支/合并/残差在 Functional 里只是连接，在 Subclassing 里是 Python 代码。
+- 为什么残差需要 shape 对齐，通道变化时 shortcut 要做投影。
 
 ### 知道即可
 
