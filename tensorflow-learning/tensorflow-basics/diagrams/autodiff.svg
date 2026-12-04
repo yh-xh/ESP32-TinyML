@@ -146,10 +146,10 @@
 <text class="edge-label" x="70" y="397">GradientTape 记录范围</text>
 <path class="feedback" d="M615 300 V430 H350" marker-end="url(#arrowRed)"/>
 <path class="feedback" d="M350 430 H125 V337" marker-end="url(#arrowRed)"/>
-<path class="feedback" d="M350 430 H105 V262" marker-end="url(#arrowRed)"/>
+<path class="feedback" d="M350 430 H40 V235 H68" marker-end="url(#arrowRed)"/>
 <text class="edge-label-red" x="500" y="420">∂L/∂w</text>
 <text class="edge-label-red" x="300" y="420">链式法则</text>
-<text class="edge-label-red" x="95" y="330">∂L/∂x</text>
+<text class="edge-label-red" x="48" y="365">∂L/∂x</text>
 <text class="panel-note" x="70" y="490">一次前向 + 一次反向；反向从标量 loss 往回推</text>
 <text class="panel-note" x="70" y="508">每个可微算子注册了梯度函数；控制流沿实际分支传播</text>
 <g class="card">

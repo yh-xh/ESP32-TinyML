@@ -185,9 +185,9 @@
 <text class="panel-note" x="740" y="586">自定义 layer 用 add_weight；保存前确认 get_config / 注册</text>
 <rect class="panel panel-purple" x="32" y="620" width="1376" height="380" rx="18"/>
 <text class="panel-label label-purple" x="52" y="648">三种建模方式</text>
-<text class="compare-title" x="56" y="660" fill="var(--ink)">Sequential</text>
-<text class="compare-title" x="496" y="660" fill="var(--ink)">Functional</text>
-<text class="compare-title" x="936" y="660" fill="var(--ink)">Subclassing</text>
+<text class="compare-title" x="56" y="676" fill="var(--ink)">Sequential</text>
+<text class="compare-title" x="496" y="676" fill="var(--ink)">Functional</text>
+<text class="compare-title" x="936" y="676" fill="var(--ink)">Subclassing</text>
 <path class="connector" d="M480 650 V985" opacity="0.35"/>
 <path class="connector" d="M920 650 V985" opacity="0.35"/>
 <rect class="cell-on-blue" x="76" y="700" width="360" height="40" rx="7"/>
@@ -197,21 +197,21 @@
 <rect class="cell-on-blue" x="76" y="804" width="360" height="40" rx="7"/>
 <text class="card-sub" x="96" y="829">Dense 10</text>
 <text class="panel-note" x="76" y="870">线性堆叠；shape 最容易看；不能分支</text>
-<rect class="node-bg node-green" x="76" y="700" width="100" height="38" rx="10"/>
-<text class="node-title" x="126.0" y="723.0" text-anchor="middle">Input</text>
-<rect class="node-bg node-green" x="206" y="700" width="100" height="38" rx="10"/>
-<text class="node-title" x="256.0" y="723.0" text-anchor="middle">Dense</text>
-<rect class="node-bg node-green" x="336" y="700" width="100" height="38" rx="10"/>
-<text class="node-title" x="386.0" y="718.0" text-anchor="middle">Add</text>
-<text class="node-sub" x="386.0" y="733.0" text-anchor="middle">残差</text>
-<rect class="node-bg node-green" x="336" y="780" width="100" height="38" rx="10"/>
-<text class="node-title" x="386.0" y="803.0" text-anchor="middle">Output</text>
-<path class="connector" d="M176 719 H204" marker-end="url(#arrowGreen)"/>
-<path class="connector" d="M306 719 H334" marker-end="url(#arrowGreen)"/>
-<path class="connector" d="M386 738 V778" marker-end="url(#arrowGreen)"/>
-<path class="feedback" d="M126 738 V755 H386 V740" marker-end="url(#arrowRed)" opacity="0.7"/>
-<text class="panel-note" x="76" y="840">Input → 层调用 → Model；分支 / 合并 / 残差都是 DAG 连接</text>
-<text class="panel-note" x="76" y="860">shape 构造函数里就确定；summary / 序列化 / 转换最稳</text>
+<rect class="node-bg node-green" x="516" y="700" width="100" height="38" rx="10"/>
+<text class="node-title" x="566.0" y="723.0" text-anchor="middle">Input</text>
+<rect class="node-bg node-green" x="646" y="700" width="100" height="38" rx="10"/>
+<text class="node-title" x="696.0" y="723.0" text-anchor="middle">Dense</text>
+<rect class="node-bg node-green" x="776" y="700" width="100" height="38" rx="10"/>
+<text class="node-title" x="826.0" y="718.0" text-anchor="middle">Add</text>
+<text class="node-sub" x="826.0" y="733.0" text-anchor="middle">残差</text>
+<rect class="node-bg node-green" x="776" y="780" width="100" height="38" rx="10"/>
+<text class="node-title" x="826.0" y="803.0" text-anchor="middle">Output</text>
+<path class="connector" d="M616 719 H644" marker-end="url(#arrowGreen)"/>
+<path class="connector" d="M746 719 H774" marker-end="url(#arrowGreen)"/>
+<path class="connector" d="M826 738 V778" marker-end="url(#arrowGreen)"/>
+<path class="feedback" d="M566 738 V755 H826 V740" marker-end="url(#arrowRed)" opacity="0.7"/>
+<text class="panel-note" x="516" y="840">Input → 层调用 → Model；分支 / 合并 / 残差都是 DAG 连接</text>
+<text class="panel-note" x="516" y="860">shape 构造函数里就确定；summary / 序列化 / 转换最稳</text>
 <rect class="card-bg" x="956" y="700" width="360" height="130" rx="10"/>
 <text class="card-sub" x="974" y="722">class MyModel(tf.keras.Model):</text>
 <text class="card-sub" x="986" y="740">    def call(self, x):</text>

@@ -155,14 +155,13 @@
 <path class="connector" d="M362 520 V550" marker-end="url(#arrowBlue)"/>
 <text class="edge-label" x="375" y="540" text-anchor="middle">返回</text>
 <g class="card">
-<rect class="card-bg" x="100" y="560" width="524" height="70" rx="12"/>
+<rect class="card-bg" x="100" y="560" width="524" height="80" rx="12"/>
 <rect class="icon-badge badge-blue" x="114" y="574" width="30" height="30" rx="8"/>
 <use class="icon icon-blue" href="#i-cube" x="118" y="578" width="20" height="20"/>
 <text class="card-title" x="152" y="592">EagerTensor</text>
 <text class="card-sub" x="114" y="613">值 + shape + dtype + device</text>
 <text class="card-sub" x="114" y="628">可 .numpy()，但不可原地修改</text>
 </g>
-<text class="panel-note" x="60" y="636">没有 Session；图只在 tf.function 里出现</text>
 <rect class="panel panel-orange" x="720" y="130" width="688" height="520" rx="18"/>
 <text class="panel-label label-orange" x="740" y="158">GRAPH · 先录后跑</text>
 <g class="card">

@@ -129,30 +129,24 @@
 <text class="axis-label" x="80" y="385">shape (N, H, W, C)</text>
 <text class="axis-label" x="80" y="401">值不可变 · 一张有类型的多维数组</text>
 <g class="card">
-<rect class="card-bg" x="60" y="425" width="400" height="70" rx="12"/>
-<rect class="icon-badge badge-blue" x="72" y="437" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-cube" x="76" y="441" width="18" height="18"/>
-<text class="card-title-sm" x="106" y="457">shape 怎么读</text>
-<text class="card-sub-sm" x="72" y="478">标量 ()，向量 (N,)</text>
-<text class="card-sub-sm" x="72" y="492">(N,1) 与 (N,) 不同</text>
-<text class="card-sub-sm" x="72" y="506">None = 运行时确定</text>
+<rect class="card-bg" x="60" y="420" width="400" height="95" rx="12"/>
+<rect class="icon-badge badge-blue" x="72" y="432" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-cube" x="76" y="436" width="18" height="18"/>
+<text class="card-title-sm" x="106" y="452">shape 怎么读</text>
+<text class="card-sub-sm" x="72" y="473">标量 ()，向量 (N,)</text>
+<text class="card-sub-sm" x="72" y="487">(N,1) 与 (N,) 不同</text>
+<text class="card-sub-sm" x="72" y="501">None = 运行时确定</text>
 </g>
 <g class="card">
-<rect class="card-bg" x="60" y="505" width="400" height="70" rx="12"/>
-<rect class="icon-badge badge-blue" x="72" y="517" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-sliders" x="76" y="521" width="18" height="18"/>
-<text class="card-title-sm" x="106" y="537">dtype / device</text>
-<text class="card-sub-sm" x="72" y="558">float32 / int32 / int8</text>
-<text class="card-sub-sm" x="72" y="572">CPU 或 GPU</text>
-<text class="card-sub-sm" x="72" y="586">.numpy() 触发拷贝</text>
+<rect class="card-bg" x="60" y="525" width="400" height="95" rx="12"/>
+<rect class="icon-badge badge-blue" x="72" y="537" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-sliders" x="76" y="541" width="18" height="18"/>
+<text class="card-title-sm" x="106" y="557">dtype / device</text>
+<text class="card-sub-sm" x="72" y="578">float32 / int32 / int8</text>
+<text class="card-sub-sm" x="72" y="592">CPU 或 GPU</text>
+<text class="card-sub-sm" x="72" y="606">.numpy() 触发拷贝</text>
 </g>
-<g class="card">
-<rect class="card-bg" x="60" y="585" width="400" height="60" rx="12"/>
-<rect class="icon-badge badge-blue" x="72" y="597" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-check" x="76" y="601" width="18" height="18"/>
-<text class="card-title-sm" x="106" y="617">不可变</text>
-<text class="card-sub-sm" x="72" y="638">运算产生新张量，不能原地改</text>
-</g>
+<text class="panel-note" x="60" y="640">不可变：运算产生新张量，不能原地改</text>
 <rect class="panel panel-orange" x="516" y="130" width="460" height="520" rx="18"/>
 <text class="panel-label label-orange" x="536" y="158">运算三种形态</text>
 <rect class="cell-on-orange" x="545" y="195" width="24" height="24" rx="3"/>
@@ -281,7 +275,7 @@
 <rect class="cell-on-green" x="1224" y="413" width="20" height="20" rx="3"/>
 <text class="axis-label" x="1030" y="450">transpose：交换轴，会搬数据</text>
 <g class="card">
-<rect class="card-bg" x="1030" y="485" width="350" height="75" rx="12"/>
+<rect class="card-bg" x="1030" y="485" width="350" height="95" rx="12"/>
 <rect class="icon-badge badge-green" x="1042" y="497" width="26" height="26" rx="8"/>
 <use class="icon icon-green" href="#i-net" x="1046" y="501" width="18" height="18"/>
 <text class="card-title-sm" x="1076" y="517">eager vs graph</text>
@@ -289,7 +283,7 @@
 <text class="card-sub-sm" x="1042" y="552">Graph Tensor 是符号</text>
 <text class="card-sub-sm" x="1042" y="566">图里 .numpy() 失败</text>
 </g>
-<text class="panel-note" x="1030" y="585">reshape ≠ transpose；图像轴顺序最容易混</text>
+<text class="panel-note" x="1030" y="605">reshape ≠ transpose；图像轴顺序最容易混</text>
 <rect class="panel panel-purple" x="32" y="680" width="1376" height="280" rx="18"/>
 <text class="panel-label label-purple" x="52" y="708">更多细节</text>
 <g class="card">
