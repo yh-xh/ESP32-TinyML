@@ -146,7 +146,7 @@
 <path class="connector" d="M680 230 H718" marker-end="url(#arrowBlue)"/>
 <path class="connector" d="M200 335 H620 V257" marker-end="url(#arrowBlue)"/>
 <text class="edge-label" x="250" y="350">多输入直接接到合并节点</text>
-<text class="edge-label" x="400" y="135" text-anchor="middle">分支</text>
+<text class="edge-label" x="400" y="145" text-anchor="middle">分支</text>
 <text class="edge-label" x="560" y="195" text-anchor="middle">合并</text>
 <g class="card">
 <rect class="card-bg" x="900" y="190" width="440" height="100" rx="12"/>
