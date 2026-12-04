@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![张量示意图](diagrams/tensor.svg)](diagrams/tensor.svg)
+
 ## 一句话
 
 张量是 TensorFlow 的基本数据单位：带 **shape、dtype、device** 的多维数组，值不可变；所有运算都产生新的张量。

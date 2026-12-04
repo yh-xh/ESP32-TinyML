@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![图与 tf.function示意图](diagrams/intro_to_graphs.svg)](diagrams/intro_to_graphs.svg)
+
 ## 一句话
 
 计算图是一份「怎么算」的静态说明书：节点是运算，边是张量。`tf.function` 把 Python 函数在第一次调用时追踪（tracing）成图，之后复用图执行，不再跑 Python。

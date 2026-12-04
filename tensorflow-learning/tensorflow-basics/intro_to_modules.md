@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![模块、层和模型示意图](diagrams/intro_to_modules.svg)](diagrams/intro_to_modules.svg)
+
 ## 一句话
 
 模型 = 一个前向函数 + 一组可更新变量。`tf.Module` 是最小的变量容器，Keras Layer 在它之上加了 `build`/`call` 生命周期，Keras Model 再加训练和保存 API。

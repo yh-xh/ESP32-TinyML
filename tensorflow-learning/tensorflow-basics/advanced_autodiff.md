@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![高级自动微分示意图](diagrams/advanced_autodiff.svg)](diagrams/advanced_autodiff.svg)
+
 ## 一句话
 
 基础篇解决「标量 loss 对变量求梯度」；高级篇解决高阶导、向量对向量、前向模式、截断梯度和自定义梯度。

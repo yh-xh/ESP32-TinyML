@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![训练循环示意图](diagrams/basic_training_loops.svg)](diagrams/basic_training_loops.svg)
+
 ## 一句话
 
 训练循环就是把「前向 → 损失 → 梯度 → 更新」重复很多次；`fit` 是封装好的循环，自定义循环是把封装拆开自己写。

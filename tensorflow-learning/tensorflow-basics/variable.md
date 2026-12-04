@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![变量示意图](diagrams/variable.svg)](diagrams/variable.svg)
+
 ## 一句话
 
 变量是 TensorFlow 里**可变的、跨调用持久存在的状态**。模型权重、偏置、优化器动量、计数器，都放在变量里；图捕获的是变量的句柄，不是它的当前值。

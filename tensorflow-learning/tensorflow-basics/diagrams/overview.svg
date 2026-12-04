@@ -1,0 +1,505 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-label="TensorFlow 到 ESP32 的端侧机器学习架构：数据、训练、TFLite 转换、TFLM 部署与实测，以及失败问题回流。">
+          <defs><style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.5; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.5; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.5; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.5; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.5; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.55; stroke: var(--slate); }
+.panel-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-meta, .panel-note { font-size: 9.5px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 10px; fill: var(--muted); } .card-sub-sm { font-size: 9.5px; fill: var(--muted); }
+.card-meta { font-size: 8.8px; fill: var(--faint); }
+.chip { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.chip-text { font-size: 8.5px; fill: var(--muted); }
+.chip-text-blue { fill: var(--blue); } .chip-text-green { fill: var(--green); } .chip-text-red { fill: var(--red); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-muted { fill: var(--muted); } .arrowhead-red { fill: var(--red); }
+.edge-label { font-size: 8.8px; fill: var(--muted); }
+.edge-label-red { font-size: 8.8px; fill: var(--red); font-weight: 600; }
+.inv-row-bg { fill: var(--card); stroke: var(--line); stroke-width: 0.9; }
+.inv-number { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.8; }
+.inv-number-text { font-size: 10px; font-weight: 700; fill: var(--red); }
+.inv-title { font-size: 10.5px; font-weight: 600; fill: var(--ink); }
+.inv-sub { font-size: 8.6px; fill: var(--muted); }
+</style>
+            <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" class="grid-dot" />
+            </pattern>
+
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
+            </marker>
+            <marker id="arrowStrong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="arrowhead-muted" />
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="arrowhead-red" />
+            </marker>
+
+            <symbol id="i-sensor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+            </symbol>
+            <symbol id="i-camera" viewBox="0 0 24 24">
+              <rect x="3" y="7" width="18" height="12" rx="2" />
+              <circle cx="12" cy="13" r="3.2" />
+              <path d="M8 7l1.4-2h5.2L16 7" />
+            </symbol>
+            <symbol id="i-db" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="7" ry="3" />
+              <path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5" />
+              <path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+            </symbol>
+            <symbol id="i-sliders" viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+              <circle cx="9" cy="7" r="2" />
+              <circle cx="15" cy="12" r="2" />
+              <circle cx="11" cy="17" r="2" />
+            </symbol>
+            <symbol id="i-layers" viewBox="0 0 24 24">
+              <path d="M12 3l9 5-9 5-9-5 9-5z" />
+              <path d="M3 12l9 5 9-5" />
+              <path d="M3 16l9 5 9-5" />
+            </symbol>
+            <symbol id="i-train" viewBox="0 0 24 24">
+              <path d="M4 17l5-5 4 4 7-8" />
+              <path d="M16 8h4v4" />
+            </symbol>
+            <symbol id="i-check" viewBox="0 0 24 24">
+              <path d="M4 12l5 5L20 6" />
+            </symbol>
+            <symbol id="i-save" viewBox="0 0 24 24">
+              <path d="M5 3h11l3 3v15H5z" />
+              <path d="M8 3v6h8V3" />
+              <path d="M8 15h8v6H8z" />
+            </symbol>
+            <symbol id="i-convert" viewBox="0 0 24 24">
+              <path d="M4 8h12l-3-3" />
+              <path d="M20 16H8l3 3" />
+            </symbol>
+            <symbol id="i-cube" viewBox="0 0 24 24">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              <path d="M4 7.5l8 4.5 8-4.5" />
+              <path d="M12 12v9" />
+            </symbol>
+            <symbol id="i-box" viewBox="0 0 24 24">
+              <path d="M4 8l8-4 8 4v8l-8 4-8-4V8z" />
+              <path d="M4 8l8 4 8-4" />
+              <path d="M12 12v8" />
+            </symbol>
+            <symbol id="i-chip" viewBox="0 0 24 24">
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+              <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
+            </symbol>
+            <symbol id="i-bolt" viewBox="0 0 24 24">
+              <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+            </symbol>
+            <symbol id="i-board" viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <path d="M8 8h8v8H8z" />
+              <path d="M2 8h2M2 16h2M20 8h2M20 16h2" />
+            </symbol>
+            <symbol id="i-gauge" viewBox="0 0 24 24">
+              <path d="M4 18a8 8 0 1116 0" />
+              <path d="M12 14l4-4" />
+              <circle cx="12" cy="14" r="1.4" />
+            </symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24">
+              <path d="M4 19V5M4 19h16" />
+              <path d="M8 16v-5M12 16V8M16 16v-3" />
+            </symbol>
+            <symbol id="i-net" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="2" />
+              <circle cx="5" cy="18" r="2" />
+              <circle cx="19" cy="18" r="2" />
+              <path d="M12 7v4M12 11l-6 5M12 11l6 5" />
+            </symbol>
+            <symbol id="i-terminal" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M7 9l3 3-3 3M13 15h4" />
+            </symbol>
+            <symbol id="i-book" viewBox="0 0 24 24">
+              <path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z" />
+              <path d="M8 7h6M8 11h6" />
+            </symbol>
+            <symbol id="i-target" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="1" />
+            </symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24">
+              <path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z" />
+              <path d="M8 12l3 3 5-6" />
+            </symbol>
+          </defs>
+
+          <rect class="canvas" x="0" y="0" width="1600" height="1040" rx="20" />
+          <rect x="0" y="0" width="1600" height="1040" rx="20" fill="url(#dotGrid)" opacity="0.55" />
+
+          <!-- 01 PC training -->
+          <rect class="panel panel-blue" x="24" y="24" width="1552" height="252" rx="18" />
+          <text class="panel-label label-blue" x="44" y="50">01 · PC 训练与导出</text>
+          <text class="panel-meta" x="1556" y="50" text-anchor="end">TensorFlow 2.15.1 · Keras 2.15</text>
+
+          <g class="card">
+            <rect class="card-bg" x="44" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="58" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-sensor" x="64" y="98" width="20" height="20" />
+            <text class="card-title" x="99" y="112">数据源</text>
+            <text class="card-sub" x="99" y="133">IMU · BMI270</text>
+            <text class="card-sub" x="99" y="148">Camera · OV2640</text>
+            <text class="card-sub" x="99" y="163">CSV / 公开数据集</text>
+            <text class="card-meta" x="99" y="192">200 Hz · 96×96</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="302" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="316" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-db" x="322" y="98" width="20" height="20" />
+            <text class="card-title" x="357" y="112">数据准备</text>
+            <text class="card-sub" x="357" y="133">清洗 · 划分 · 打标</text>
+            <text class="card-sub" x="357" y="148">校准集（int8）</text>
+            <text class="card-sub" x="357" y="163">tf.data 管道</text>
+            <text class="card-meta" x="357" y="192">训练 / 验证 / 测试</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="560" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="574" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-layers" x="580" y="98" width="20" height="20" />
+            <text class="card-title" x="615" y="112">模型定义</text>
+            <text class="card-sub" x="615" y="133">Keras Layer / Model</text>
+            <text class="card-sub" x="615" y="148">Sequential / Functional</text>
+            <text class="card-sub" x="615" y="163">Subclassing / tf.Module</text>
+            <text class="card-meta" x="615" y="192">build → call</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="818" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="832" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-train" x="838" y="98" width="20" height="20" />
+            <text class="card-title" x="873" y="112">训练</text>
+            <text class="card-sub" x="873" y="133">GradientTape</text>
+            <text class="card-sub" x="873" y="148">loss · optimizer · metrics</text>
+            <text class="card-sub" x="873" y="163">fit 或自定义循环</text>
+            <text class="card-meta" x="873" y="192">eager / tf.function</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="1076" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="1090" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-check" x="1096" y="98" width="20" height="20" />
+            <text class="card-title" x="1131" y="112">评估</text>
+            <text class="card-sub" x="1131" y="133">验证集 / 测试集</text>
+            <text class="card-sub" x="1131" y="148">混淆矩阵</text>
+            <text class="card-sub" x="1131" y="163">早停 / 模型选择</text>
+            <text class="card-meta" x="1131" y="192">training=False</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="1334" y="78" width="218" height="144" rx="12" />
+            <rect class="icon-badge badge-blue" x="1348" y="92" width="32" height="32" rx="9" />
+            <use class="icon icon-blue" href="#i-save" x="1354" y="98" width="20" height="20" />
+            <text class="card-title" x="1389" y="112">保存 / 导出</text>
+            <text class="card-sub" x="1389" y="133">checkpoint（续训）</text>
+            <text class="card-sub" x="1389" y="148">.keras / SavedModel</text>
+            <text class="card-sub" x="1389" y="163">tf.function · 签名</text>
+            <text class="card-meta" x="1389" y="192">图 + 权重</text>
+          </g>
+
+          <path class="connector" d="M264 150 H300" marker-end="url(#arrow)" />
+          <path class="connector" d="M522 150 H558" marker-end="url(#arrow)" />
+          <path class="connector" d="M780 150 H816" marker-end="url(#arrow)" />
+          <path class="connector" d="M1038 150 H1074" marker-end="url(#arrow)" />
+          <path class="connector" d="M1296 150 H1332" marker-end="url(#arrow)" />
+          <text class="edge-label" x="282" y="139" text-anchor="middle">样本</text>
+          <text class="edge-label" x="540" y="139" text-anchor="middle">张量</text>
+          <text class="edge-label" x="798" y="139" text-anchor="middle">前向</text>
+          <text class="edge-label" x="1056" y="139" text-anchor="middle">指标</text>
+          <text class="edge-label" x="1314" y="139" text-anchor="middle">验收</text>
+
+          <text class="panel-note" x="44" y="256">eager 开发 · 训练步可包 tf.function · 导出物是图 + 权重</text>
+
+          <!-- 02 conversion -->
+          <rect class="panel panel-orange" x="964" y="306" width="612" height="252" rx="18" />
+          <text class="panel-label label-orange" x="984" y="332">02 · 转换与产物</text>
+          <text class="panel-meta" x="1556" y="332" text-anchor="end">PTQ / QAT</text>
+
+          <g class="card">
+            <rect class="card-bg" x="1376" y="360" width="174" height="144" rx="12" />
+            <rect class="icon-badge badge-orange" x="1388" y="372" width="30" height="30" rx="8" />
+            <use class="icon icon-orange" href="#i-convert" x="1393" y="377" width="20" height="20" />
+            <text class="card-title-sm" x="1426" y="391">TFLite Converter</text>
+            <text class="card-sub-sm" x="1388" y="423">float32 / int8</text>
+            <text class="card-sub-sm" x="1388" y="437">representative dataset</text>
+            <text class="card-sub-sm" x="1388" y="451">PTQ / QAT</text>
+            <text class="card-meta" x="1388" y="486">需要图</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="1180" y="360" width="174" height="144" rx="12" />
+            <rect class="icon-badge badge-orange" x="1192" y="372" width="30" height="30" rx="8" />
+            <use class="icon icon-orange" href="#i-cube" x="1197" y="377" width="20" height="20" />
+            <text class="card-title-sm" x="1230" y="391">.tflite</text>
+            <text class="card-sub-sm" x="1192" y="423">推理图</text>
+            <text class="card-sub-sm" x="1192" y="437">权重 + 量化参数</text>
+            <text class="card-sub-sm" x="1192" y="451">scale / zero_point</text>
+            <text class="card-meta" x="1192" y="486">TFLM 消费</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="984" y="360" width="174" height="144" rx="12" />
+            <rect class="icon-badge badge-orange" x="996" y="372" width="30" height="30" rx="8" />
+            <use class="icon icon-orange" href="#i-box" x="1001" y="377" width="20" height="20" />
+            <text class="card-title-sm" x="1034" y="391">模型进固件</text>
+            <text class="card-sub-sm" x="996" y="423">xxd → model.cc</text>
+            <text class="card-sub-sm" x="996" y="437">EMBED_FILES</text>
+            <text class="card-sub-sm" x="996" y="451">分区 / 文件系统</text>
+            <text class="card-meta" x="996" y="486">同一份字节</text>
+          </g>
+
+          <path class="connector-strong connector" d="M1441 222 V290 H1463 V358" marker-end="url(#arrowStrong)" />
+          <text class="edge-label" x="1452" y="250">SavedModel</text>
+          <text class="edge-label" x="1452" y="262">.keras / tf.function</text>
+
+          <path class="connector" d="M1374 432 H1356" marker-end="url(#arrow)" />
+          <path class="connector" d="M1178 432 H1160" marker-end="url(#arrow)" />
+          <path class="connector" d="M982 432 H922" marker-end="url(#arrow)" />
+          <text class="edge-label" x="1365" y="421" text-anchor="middle">图</text>
+          <text class="edge-label" x="1169" y="421" text-anchor="middle">int8</text>
+          <text class="edge-label" x="952" y="421" text-anchor="middle">model.cc</text>
+          <text class="panel-note" x="984" y="536">checkpoint 不能直接部署 · Converter 需要图</text>
+
+          <!-- 03 MCU -->
+          <rect class="panel panel-green" x="24" y="306" width="916" height="252" rx="18" />
+          <text class="panel-label label-green" x="44" y="332">03 · MCU 部署与实测</text>
+          <text class="panel-meta" x="920" y="332" text-anchor="end">没有 Python / 变量 / optimizer</text>
+
+          <g class="card">
+            <rect class="card-bg" x="760" y="360" width="160" height="144" rx="12" />
+            <rect class="icon-badge badge-green" x="772" y="372" width="28" height="28" rx="8" />
+            <use class="icon icon-green" href="#i-chip" x="777" y="377" width="18" height="18" />
+            <text class="card-title-sm" x="808" y="391">固件 / TFLM</text>
+            <text class="card-sub-sm" x="772" y="423">MicroInterpreter</text>
+            <text class="card-sub-sm" x="772" y="437">OpResolver</text>
+            <text class="card-sub-sm" x="772" y="451">tensor arena</text>
+            <text class="card-meta" x="772" y="486">C++ 运行时</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="581" y="360" width="160" height="144" rx="12" />
+            <rect class="icon-badge badge-green" x="593" y="372" width="28" height="28" rx="8" />
+            <use class="icon icon-green" href="#i-bolt" x="598" y="377" width="18" height="18" />
+            <text class="card-title-sm" x="629" y="391">esp-nn</text>
+            <text class="card-sub-sm" x="593" y="423">int8 kernels</text>
+            <text class="card-sub-sm" x="593" y="437">CONV · FC · SOFTMAX</text>
+            <text class="card-sub-sm" x="593" y="451">S3 / P4 优化</text>
+            <text class="card-meta" x="593" y="486">float32 不走</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="402" y="360" width="160" height="144" rx="12" />
+            <rect class="icon-badge badge-green" x="414" y="372" width="28" height="28" rx="8" />
+            <use class="icon icon-green" href="#i-board" x="419" y="377" width="18" height="18" />
+            <text class="card-title-sm" x="450" y="391">设备</text>
+            <text class="card-sub-sm" x="414" y="423">ESP32-C5</text>
+            <text class="card-sub-sm" x="414" y="437">XIAO ESP32-S3</text>
+            <text class="card-sub-sm" x="414" y="451">传感器 / 摄像头</text>
+            <text class="card-meta" x="414" y="486">batch = 1</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="223" y="360" width="160" height="144" rx="12" />
+            <rect class="icon-badge badge-green" x="235" y="372" width="28" height="28" rx="8" />
+            <use class="icon icon-green" href="#i-sliders" x="240" y="377" width="18" height="18" />
+            <text class="card-title-sm" x="271" y="391">端侧前后处理</text>
+            <text class="card-sub-sm" x="235" y="423">量化 / 反量化</text>
+            <text class="card-sub-sm" x="235" y="437">阈值 · 去抖</text>
+            <text class="card-sub-sm" x="235" y="451">shape / 标签对齐</text>
+            <text class="card-meta" x="235" y="486">与训练同构</text>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="44" y="360" width="160" height="144" rx="12" />
+            <rect class="icon-badge badge-green" x="56" y="372" width="28" height="28" rx="8" />
+            <use class="icon icon-green" href="#i-gauge" x="61" y="377" width="18" height="18" />
+            <text class="card-title-sm" x="92" y="391">实测</text>
+            <text class="card-sub-sm" x="56" y="423">延迟 / fps</text>
+            <text class="card-sub-sm" x="56" y="437">arena 占用</text>
+            <text class="card-sub-sm" x="56" y="451">准确率 / 混淆矩阵</text>
+            <text class="card-meta" x="56" y="486">真实数据</text>
+          </g>
+
+          <path class="connector" d="M758 432 H743" marker-end="url(#arrow)" />
+          <path class="connector" d="M579 432 H564" marker-end="url(#arrow)" />
+          <path class="connector" d="M400 432 H385" marker-end="url(#arrow)" />
+          <path class="connector" d="M221 432 H206" marker-end="url(#arrow)" />
+          <text class="edge-label" x="750" y="421" text-anchor="middle">int8</text>
+          <text class="edge-label" x="571" y="421" text-anchor="middle">调用</text>
+          <text class="edge-label" x="392" y="421" text-anchor="middle">输出</text>
+          <text class="edge-label" x="213" y="421" text-anchor="middle">实测</text>
+          <text class="panel-note" x="44" y="536">板端只有固定权重、前向计算和 arena；训练逻辑全部剥离</text>
+
+          <!-- feedback rail -->
+          <path class="feedback" d="M44 470 H10 V290 H927 V224" marker-end="url(#arrowRed)" />
+          <text class="edge-label-red" x="300" y="284">反馈：精度 / 算子 / 内存问题 → 重训练 / 改量化</text>
+
+          <!-- 04 cases -->
+          <rect class="panel panel-purple" x="24" y="590" width="500" height="280" rx="18" />
+          <text class="panel-label label-purple" x="44" y="620">04 · 两个部署案例</text>
+
+          <g class="card">
+            <rect class="card-bg" x="44" y="650" width="460" height="90" rx="12" />
+            <rect class="icon-badge badge-purple" x="58" y="664" width="32" height="32" rx="9" />
+            <use class="icon icon-purple" href="#i-sensor" x="64" y="670" width="20" height="20" />
+            <text class="card-title" x="102" y="680">ESP32-C5 · 手势</text>
+            <text class="card-sub" x="102" y="701">BMI270 200 Hz ×3 → 1D CNN</text>
+            <g>
+              <rect class="chip" x="102" y="712" width="52" height="16" rx="8" />
+              <text class="chip-text chip-text-blue" x="128" y="723" text-anchor="middle">float32</text>
+              <rect class="chip" x="160" y="712" width="42" height="16" rx="8" />
+              <text class="chip-text" x="181" y="723" text-anchor="middle">TFLM</text>
+              <rect class="chip" x="208" y="712" width="62" height="16" rx="8" />
+              <text class="chip-text chip-text-red" x="239" y="723" text-anchor="middle">无 esp-nn</text>
+            </g>
+          </g>
+
+          <g class="card">
+            <rect class="card-bg" x="44" y="752" width="460" height="90" rx="12" />
+            <rect class="icon-badge badge-purple" x="58" y="766" width="32" height="32" rx="9" />
+            <use class="icon icon-purple" href="#i-camera" x="64" y="772" width="20" height="20" />
+            <text class="card-title" x="102" y="782">XIAO ESP32-S3 · 人形检测</text>
+            <text class="card-sub" x="102" y="803">OV2640 96×96 → 2D CNN</text>
+            <g>
+              <rect class="chip" x="102" y="814" width="42" height="16" rx="8" />
+              <text class="chip-text chip-text-blue" x="123" y="825" text-anchor="middle">int8</text>
+              <rect class="chip" x="150" y="814" width="52" height="16" rx="8" />
+              <text class="chip-text chip-text-green" x="176" y="825" text-anchor="middle">esp-nn</text>
+              <rect class="chip" x="208" y="814" width="52" height="16" rx="8" />
+              <text class="chip-text" x="234" y="825" text-anchor="middle">≈50 ms</text>
+            </g>
+          </g>
+          <text class="panel-note" x="44" y="860">C5 验证链路；S3 验证量化与性能</text>
+
+          <!-- 05 invariants -->
+          <rect class="panel panel-red" x="548" y="590" width="470" height="280" rx="18" />
+          <text class="panel-label label-red" x="568" y="620">05 · 三条必须一致</text>
+
+          <g>
+            <rect class="inv-row-bg" x="568" y="640" width="430" height="62" rx="10" />
+            <circle class="inv-number" cx="590" cy="671" r="11" />
+            <text class="inv-number-text" x="590" y="675" text-anchor="middle">1</text>
+            <text class="inv-title" x="612" y="665">输入 shape / 布局</text>
+            <text class="inv-sub" x="612" y="683">训练 (200,3) / (96,96,1) ↔ 端侧 memcpy / reshape</text>
+          </g>
+          <g>
+            <rect class="inv-row-bg" x="568" y="712" width="430" height="62" rx="10" />
+            <circle class="inv-number" cx="590" cy="743" r="11" />
+            <text class="inv-number-text" x="590" y="747" text-anchor="middle">2</text>
+            <text class="inv-title" x="612" y="737">标签顺序</text>
+            <text class="inv-sub" x="612" y="755">0=圈 / 1=V / 2=Unknown ↔ kLabels[] 索引</text>
+          </g>
+          <g>
+            <rect class="inv-row-bg" x="568" y="784" width="430" height="62" rx="10" />
+            <circle class="inv-number" cx="590" cy="815" r="11" />
+            <text class="inv-number-text" x="590" y="819" text-anchor="middle">3</text>
+            <text class="inv-title" x="612" y="809">预处理 / 量化</text>
+            <text class="inv-sub" x="612" y="827">归一化 · scale / zero_point ↔ 输入转换 / 反量化</text>
+          </g>
+          <text class="panel-note" x="568" y="860">不一致时端侧往往不报错，只是结果错</text>
+
+          <!-- 06 tools -->
+          <rect class="panel panel-slate" x="1042" y="590" width="534" height="280" rx="18" />
+          <text class="panel-label label-slate" x="1062" y="620">06 · 工具与观测</text>
+
+          <g class="card">
+            <rect class="card-bg" x="1062" y="646" width="235" height="80" rx="10" />
+            <rect class="icon-badge badge-slate" x="1074" y="658" width="28" height="28" rx="8" />
+            <use class="icon icon-slate" href="#i-chart" x="1079" y="663" width="18" height="18" />
+            <text class="card-title-sm" x="1112" y="677">TensorBoard</text>
+            <text class="card-sub-sm" x="1074" y="704">loss / 曲线 / 图 / 直方图</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="1321" y="646" width="235" height="80" rx="10" />
+            <rect class="icon-badge badge-slate" x="1333" y="658" width="28" height="28" rx="8" />
+            <use class="icon icon-slate" href="#i-net" x="1338" y="663" width="18" height="18" />
+            <text class="card-title-sm" x="1371" y="677">Netron</text>
+            <text class="card-sub-sm" x="1333" y="704">算子 / 图结构 / 输入输出</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="1062" y="736" width="235" height="80" rx="10" />
+            <rect class="icon-badge badge-slate" x="1074" y="748" width="28" height="28" rx="8" />
+            <use class="icon icon-slate" href="#i-cube" x="1079" y="753" width="18" height="18" />
+            <text class="card-title-sm" x="1112" y="767">tf.lite.Interpreter</text>
+            <text class="card-sub-sm" x="1074" y="794">PC 验证 / scale / 误差</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="1321" y="736" width="235" height="80" rx="10" />
+            <rect class="icon-badge badge-slate" x="1333" y="748" width="28" height="28" rx="8" />
+            <use class="icon icon-slate" href="#i-terminal" x="1338" y="753" width="18" height="18" />
+            <text class="card-title-sm" x="1371" y="767">ESP-IDF</text>
+            <text class="card-sub-sm" x="1333" y="794">build / flash / monitor</text>
+          </g>
+          <text class="panel-note" x="1062" y="856">TensorRT / libcupti 警告不是模型错误</text>
+
+          <!-- 07 docs -->
+          <rect class="panel panel-slate" x="24" y="900" width="1552" height="100" rx="16" />
+          <text class="panel-label label-slate" x="44" y="930">07 · 文档与练习</text>
+
+          <g class="card">
+            <rect class="card-bg" x="240" y="935" width="245" height="48" rx="9" />
+            <text class="card-title-sm" x="254" y="954">README</text>
+            <text class="card-sub-sm" x="254" y="970">完整部署链路与实测</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="505" y="935" width="245" height="48" rx="9" />
+            <text class="card-title-sm" x="519" y="954">TensorFlow.md</text>
+            <text class="card-sub-sm" x="519" y="970">生态、边界与格式</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="770" y="935" width="245" height="48" rx="9" />
+            <text class="card-title-sm" x="784" y="954">learning / README</text>
+            <text class="card-sub-sm" x="784" y="970">从零开始的学习路线</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="1035" y="935" width="245" height="48" rx="9" />
+            <text class="card-title-sm" x="1049" y="954">tensorflow-basics/</text>
+            <text class="card-sub-sm" x="1049" y="970">12 篇官方基础笔记</text>
+          </g>
+          <g class="card">
+            <rect class="card-bg" x="1300" y="935" width="245" height="48" rx="9" />
+            <text class="card-title-sm" x="1314" y="954">practice/</text>
+            <text class="card-sub-sm" x="1314" y="970">01–08 动手练习</text>
+          </g>
+        </svg>

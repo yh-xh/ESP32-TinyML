@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![Tensor 切片示意图](diagrams/tensor_slicing.svg)](diagrams/tensor_slicing.svg)
+
 ## 一句话
 
 切片是从张量里取子集；TF 张量不可变，切片返回新张量，形状会随索引用法变化。写回则要用变量或 scatter 算子。

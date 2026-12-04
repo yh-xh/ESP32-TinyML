@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![自动微分示意图](diagrams/autodiff.svg)](diagrams/autodiff.svg)
+
 ## 一句话
 
 `tf.GradientTape` 记录前向计算，反向应用链式法则，算出损失对变量的梯度。训练就是用这些梯度更新变量。

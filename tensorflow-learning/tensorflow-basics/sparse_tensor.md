@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![稀疏张量示意图](diagrams/sparse_tensor.svg)](diagrams/sparse_tensor.svg)
+
 ## 一句话
 
 稀疏张量只存非零元素的位置和值，适合「形状很大、非零很少」的数据；它是存储格式，不是所有算子都支持的万能加速器。

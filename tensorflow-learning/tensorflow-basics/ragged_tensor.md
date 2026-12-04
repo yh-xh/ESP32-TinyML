@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![不规则张量示意图](diagrams/ragged_tensor.svg)](diagrams/ragged_tensor.svg)
+
 ## 一句话
 
 普通张量要求每一行长度相同；不规则张量允许每一行长度不同，用来表示变长序列，不浪费 padding。

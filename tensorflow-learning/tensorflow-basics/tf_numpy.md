@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![NumPy API示意图](diagrams/tf_numpy.svg)](diagrams/tf_numpy.svg)
+
 ## 一句话
 
 `tf.experimental.numpy` 让你在 TensorFlow 张量上使用 NumPy 风格的函数；它仍然是 TF 运算，能跑在设备上，也能参与自动微分。它的 ND Array 不是另造的类型，就是 `tf.Tensor` 本身。

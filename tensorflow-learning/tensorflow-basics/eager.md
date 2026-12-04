@@ -2,6 +2,8 @@
 
 [← 返回目录](README.md)
 
+[![即刻执行示意图](diagrams/eager.svg)](diagrams/eager.svg)
+
 ## 一句话
 
 TensorFlow 2 的默认执行方式：每个 `tf.*` 运算在调用时立即执行，结果作为**具体的张量值**返回给 Python。Python 控制代码怎么走，TensorFlow 负责把每一条运算算出来。
