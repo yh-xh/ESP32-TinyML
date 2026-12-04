@@ -258,6 +258,23 @@ class MySequentialModel(tf.keras.Model):
 
 最 Python 化，适合需要自定义控制流的模型；输入 shape 在第一次调用时才确定。子类化模型不需要 `InputLayer`，即使写了也会被忽略。
 
+### 三种写法对比
+
+| 维度 | Sequential | Functional | Subclassing |
+|---|---|---|---|
+| 写法 | `Sequential([层1, 层2, ...])` | `Input` + 层调用 + `Model(inputs, outputs)` | 继承 `Model`，写 `call` |
+| 结构 | 线性堆叠 | 有向无环图，可分支/跳连 | 任意 Python 逻辑 |
+| 输入 shape | 显式 `Input`，或首次前向时推断 | 构造时由 `Input` 声明 | 首次调用时推断 |
+| build/变量 | 有 `Input` 时构造期 build；否则首次前向 | 层在 `Input` 上被调用时 build | 层在首次 `call` 时 build |
+| 多输入/多输出 | 不擅长 | 支持 | 支持，自己写 `call` |
+| `summary()` | 未 build 时可能看不到参数 | 构造后即可看每层 shape/参数量 | 首次前向或显式 build 后才能看 |
+| 序列化 | 容易 | 容易 | 依赖 `call` 可追踪；自定义层通常要实现 `get_config`/注册 |
+| TFLite 导出 | 通常最稳 | 通常稳，输入签名清楚 | 可行，但更需要显式 `input_signature`，注意动态 shape/分支 |
+| 灵活性 | 低 | 中 | 最高 |
+| 适合 | 简单线性结构、快速原型 | 多输入/多输出、分支、跳连、需要看清 shape | 自定义训练逻辑、动态结构、研究 |
+
+一句话：**Sequential 是 Functional 的特例；Functional 用声明式图换来 shape、summary、序列化和部署的可预测性；Subclassing 用灵活性换掉这些可预测性。** 结构越声明式，越容易转换成 TFLite。
+
 三种写法的补充边界：
 
 - Sequential 也可以显式 `Input` 或先跑一次前向；没有输入 shape 时 `summary()` 可能报未构建或看不到参数。
