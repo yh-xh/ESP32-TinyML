@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="保存与加载">
+<title>保存与加载示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+</defs>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">KERAS GUIDE · 05 / 06</text>
+<text class="title" x="36" y="78">保存与加载</text>
+<text class="subtitle" x="36" y="102">完整模型、权重、导出与自定义对象</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="1376" height="300" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">保存完整模型 / 权重 / 导出</text>
+<g class="card">
+<rect class="card-bg" x="56" y="190" width="400" height="150" rx="12"/>
+<rect class="icon-badge badge-blue" x="68" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-save" x="72" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="222">.keras</text>
+<text class="card-sub-sm" x="68" y="243">推荐格式；zip 归档</text>
+<text class="card-sub-sm" x="68" y="257">config.json + weights.h5 + metadata</text>
+<text class="card-sub-sm" x="68" y="271">含 compile / optimizer 状态</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="496" y="190" width="400" height="150" rx="12"/>
+<rect class="icon-badge badge-blue" x="508" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-box" x="512" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="222">SavedModel / export</text>
+<text class="card-sub-sm" x="508" y="243">model.export()</text>
+<text class="card-sub-sm" x="508" y="257">只含前向 call()</text>
+<text class="card-sub-sm" x="508" y="271">TF Serving / 无 Python 代码</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="936" y="190" width="400" height="150" rx="12"/>
+<rect class="icon-badge badge-blue" x="948" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-cube" x="952" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="222">.weights.h5</text>
+<text class="card-sub-sm" x="948" y="243">model.save_weights()</text>
+<text class="card-sub-sm" x="948" y="257">只存权重</text>
+<text class="card-sub-sm" x="948" y="271">推理 / 迁移学习</text>
+</g>
+<text class="panel-note" x="56" y="370">model.save(&#x27;x.keras&#x27;) / keras.models.load_model(&#x27;x.keras&#x27;)</text>
+<text class="panel-note" x="496" y="370">无扩展名或 save_format=&#x27;tf&#x27; 会生成 SavedModel 目录</text>
+<text class="panel-note" x="936" y="370">权重文件需要同结构模型；不含 compile 配置</text>
+<rect class="panel panel-orange" x="32" y="460" width="680" height="240" rx="18"/>
+<text class="panel-label label-orange" x="52" y="488">.keras 里有什么</text>
+<circle cx="59" cy="507" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="510"><tspan font-weight="600" fill="var(--ink)">config.json</tspan> · 模型 / 层配置</text>
+<circle cx="59" cy="533" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="536"><tspan font-weight="600" fill="var(--ink)">weights.h5</tspan> · 权重值</text>
+<circle cx="59" cy="559" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="562"><tspan font-weight="600" fill="var(--ink)">metadata</tspan> · Keras 版本等</text>
+<circle cx="59" cy="585" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="588"><tspan font-weight="600" fill="var(--ink)">compile</tspan> · 优化器 / loss / metrics</text>
+<circle cx="59" cy="611" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="614"><tspan font-weight="600" fill="var(--ink)">optimizer state</tspan> · 可继续训练</text>
+<circle cx="59" cy="637" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="640"><tspan font-weight="600" fill="var(--ink)">custom objects</tspan> · 需要 get_config / 注册</text>
+<rect class="panel panel-green" x="720" y="460" width="688" height="240" rx="18"/>
+<text class="panel-label label-green" x="740" y="488">自定义对象</text>
+<circle cx="751" cy="507" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="510"><tspan font-weight="600" fill="var(--ink)">get_config</tspan> · 返回可 JSON 序列化 dict</text>
+<circle cx="751" cy="533" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="536"><tspan font-weight="600" fill="var(--ink)">from_config</tspan> · 复杂参数显式反序列化</text>
+<circle cx="751" cy="559" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="562"><tspan font-weight="600" fill="var(--ink)">register</tspan> · register_keras_serializable</text>
+<circle cx="751" cy="585" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="588"><tspan font-weight="600" fill="var(--ink)">custom_objects</tspan> · load_model(custom_objects=...)</text>
+<circle cx="751" cy="611" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="614"><tspan font-weight="600" fill="var(--ink)">scope</tspan> · custom_object_scope</text>
+<circle cx="751" cy="637" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="640"><tspan font-weight="600" fill="var(--ink)">兼容</tspan> · 类名 / 参数变化要小心</text>
+<rect class="panel panel-purple" x="32" y="720" width="1376" height="230" rx="18"/>
+<text class="panel-label label-purple" x="52" y="748">权重、导出与坑</text>
+<g class="card">
+<rect class="card-bg" x="56" y="770" width="400" height="130" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="782" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-sliders" x="72" y="786" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="802">权重</text>
+<text class="card-sub-sm" x="68" y="823">get_weights / set_weights</text>
+<text class="card-sub-sm" x="68" y="837">stateless 层不影响顺序</text>
+<text class="card-sub-sm" x="68" y="851">trainable 改变可能重排</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="496" y="770" width="400" height="130" rx="12"/>
+<rect class="icon-badge badge-purple" x="508" y="782" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-box" x="512" y="786" width="18" height="18"/>
+<text class="card-title-sm" x="542" y="802">导出推理</text>
+<text class="card-sub-sm" x="508" y="823">model.export()</text>
+<text class="card-sub-sm" x="508" y="837">artifact.serve()</text>
+<text class="card-sub-sm" x="508" y="851">ExportArchive 自定义端点</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="936" y="770" width="400" height="130" rx="12"/>
+<rect class="icon-badge badge-purple" x="948" y="782" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chip" x="952" y="786" width="18" height="18"/>
+<text class="card-title-sm" x="982" y="802">部署 / TFLite</text>
+<text class="card-sub-sm" x="948" y="823">SavedModel 可转 TFLite</text>
+<text class="card-sub-sm" x="948" y="837">固定 input signature</text>
+<text class="card-sub-sm" x="948" y="851">自定义层需算子支持</text>
+</g>
+<text class="panel-note" x="56" y="925">checkpoint 是训练状态；SavedModel/导出是推理产物；.keras 是完整模型归档</text>
+<text class="footer" x="36" y="976">keras · 保存与加载 · 详细内容见 Keras 官方指南 · 保存/加载</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
+</svg>

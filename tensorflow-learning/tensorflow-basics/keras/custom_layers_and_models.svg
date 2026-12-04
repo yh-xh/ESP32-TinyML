@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="自定义层与模型">
+<title>自定义层与模型示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+</defs>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">KERAS GUIDE · 04 / 06</text>
+<text class="title" x="36" y="78">自定义层与模型</text>
+<text class="subtitle" x="36" y="102">Layer 的 build/call、Model 的训练/保存与序列化</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="680" height="340" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">Layer：状态 + 计算</text>
+<rect class="node-bg node-blue" x="56" y="190" width="150" height="60" rx="10"/>
+<text class="node-title" x="131.0" y="219.0" text-anchor="middle">__init__</text>
+<text class="node-sub" x="131.0" y="234.0" text-anchor="middle">保存配置 / 子层</text>
+<rect class="node-bg node-blue" x="240" y="190" width="150" height="60" rx="10"/>
+<text class="node-title" x="315.0" y="219.0" text-anchor="middle">build</text>
+<text class="node-sub" x="315.0" y="234.0" text-anchor="middle">按 shape 建权重</text>
+<rect class="node-bg node-blue" x="424" y="190" width="150" height="60" rx="10"/>
+<text class="node-title" x="499.0" y="219.0" text-anchor="middle">call</text>
+<text class="node-sub" x="499.0" y="234.0" text-anchor="middle">每次前向</text>
+<path class="connector" d="M206 220 H238" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M390 220 H422" marker-end="url(#arrowBlue)"/>
+<circle cx="59" cy="282" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="285"><tspan font-weight="600" fill="var(--ink)">add_weight</tspan> · 推荐；自动跟踪 / 命名 / trainable</text>
+<circle cx="59" cy="308" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="311"><tspan font-weight="600" fill="var(--ink)">不可训练</tspan> · trainable=False，仍在 weights</text>
+<circle cx="59" cy="334" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="337"><tspan font-weight="600" fill="var(--ink)">training</tspan> · call(..., training=None) 区分训练/推理</text>
+<circle cx="59" cy="360" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="363"><tspan font-weight="600" fill="var(--ink)">mask</tspan> · 布尔掩码；Embedding/Masking 自动传</text>
+<circle cx="59" cy="386" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="389"><tspan font-weight="600" fill="var(--ink)">add_loss</tspan> · 正则/辅助损失，layer.losses</text>
+<circle cx="59" cy="412" r="2.2" fill="var(--blue)"/>
+<text class="detail" x="69" y="415"><tspan font-weight="600" fill="var(--ink)">add_metric</tspan> · 训练中跟踪，layer.metrics</text>
+<text class="panel-note" x="56" y="450">第一次 __call__ 自动 build；build 只建一次状态</text>
+<rect class="panel panel-orange" x="720" y="130" width="688" height="340" rx="18"/>
+<text class="panel-label label-orange" x="740" y="158">Model：训练 / 评估 / 保存</text>
+<g class="card">
+<rect class="card-bg" x="748" y="190" width="300" height="110" rx="12"/>
+<rect class="icon-badge badge-orange" x="760" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-net" x="764" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="794" y="222">Model API</text>
+<text class="card-sub-sm" x="760" y="243">fit / evaluate / predict</text>
+<text class="card-sub-sm" x="760" y="257">model.layers</text>
+<text class="card-sub-sm" x="760" y="271">save / save_weights</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1060" y="190" width="320" height="110" rx="12"/>
+<rect class="icon-badge badge-orange" x="1072" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-terminal" x="1076" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="1106" y="222">自定义训练循环</text>
+<text class="card-sub-sm" x="1072" y="243">GradientTape</text>
+<text class="card-sub-sm" x="1072" y="257">loss += sum(model.losses)</text>
+<text class="card-sub-sm" x="1072" y="271">apply_gradients</text>
+</g>
+<circle cx="751" cy="327" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="761" y="330"><tspan font-weight="600" fill="var(--ink)">顶层容器</tspan> · 需要 fit/evaluate/save 时继承 Model</text>
+<circle cx="751" cy="352" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="761" y="355"><tspan font-weight="600" fill="var(--ink)">内部块</tspan> · 普通层继承 Layer 即可</text>
+<circle cx="751" cy="377" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="761" y="380"><tspan font-weight="600" fill="var(--ink)">嵌套</tspan> · 子层作为属性自动跟踪</text>
+<circle cx="751" cy="402" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="761" y="405"><tspan font-weight="600" fill="var(--ink)">混用</tspan> · 自定义层可用于 Functional</text>
+<rect class="panel panel-purple" x="32" y="490" width="1376" height="460" rx="18"/>
+<text class="panel-label label-purple" x="52" y="518">细节、序列化与坑</text>
+<g class="card">
+<rect class="card-bg" x="56" y="540" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="552" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-cube" x="72" y="556" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="572">延迟建权重</text>
+<text class="card-sub-sm" x="68" y="593">不要在 __init__ 建依赖 input shape 的权重</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="540" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="404" y="552" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-sliders" x="408" y="556" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="572">add_weight</text>
+<text class="card-sub-sm" x="404" y="593">shape / initializer / regularizer / trainable</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="540" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="740" y="552" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-check" x="744" y="556" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="572">training</text>
+<text class="card-sub-sm" x="740" y="593">Dropout / BN 行为依赖它</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="540" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="1076" y="552" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-layers" x="1080" y="556" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="572">mask</text>
+<text class="card-sub-sm" x="1076" y="593">支持掩码的层要接收 mask</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="56" y="650" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="662" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-train" x="72" y="666" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="682">add_loss</text>
+<text class="card-sub-sm" x="68" y="703">训练时加入主损失；自定义循环手动加</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="650" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="404" y="662" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chart" x="408" y="666" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="682">add_metric</text>
+<text class="card-sub-sm" x="404" y="703">fit 会记录；layer.metrics 可查</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="650" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="740" y="662" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-save" x="744" y="666" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="682">get_config</text>
+<text class="card-sub-sm" x="740" y="703">保存配置；super().get_config()</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="650" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="1076" y="662" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-terminal" x="1080" y="666" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="682">from_config</text>
+<text class="card-sub-sm" x="1076" y="703">复杂参数要显式反序列化</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="56" y="760" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-box" x="72" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="792">嵌套跟踪</text>
+<text class="card-sub-sm" x="68" y="813">子层放 __init__ 属性；自动收集权重</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="760" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="404" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-layers" x="408" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="792">build</text>
+<text class="card-sub-sm" x="404" y="813">只创建一次权重；形状变化不重建</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="760" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="740" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-target" x="744" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="792">自定义循环</text>
+<text class="card-sub-sm" x="740" y="813">model.losses 不要漏</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="760" width="300" height="95" rx="12"/>
+<rect class="icon-badge badge-purple" x="1076" y="772" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-net" x="1080" y="776" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="792">Functional</text>
+<text class="card-sub-sm" x="1076" y="813">子类化层可在函数式 API 中复用</text>
+</g>
+<text class="panel-note" x="56" y="930">自定义层随模型序列化时，get_config 不完整会导致加载失败</text>
+<text class="footer" x="36" y="976">keras · 自定义层与模型 · 详细内容见 Keras 官方指南 · 子类化</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
+</svg>

@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="训练与评估">
+<title>训练与评估示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+</defs>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">KERAS GUIDE · 03 / 06</text>
+<text class="title" x="36" y="78">训练与评估</text>
+<text class="subtitle" x="36" y="102">内置 compile / fit / evaluate / predict 的完整链路</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="1376" height="260" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">compile → fit → evaluate → predict</text>
+<rect class="node-bg node-blue" x="56" y="190" width="280" height="90" rx="10"/>
+<text class="node-title" x="196.0" y="234.0" text-anchor="middle">compile</text>
+<text class="node-sub" x="196.0" y="249.0" text-anchor="middle">optimizer / loss / metrics</text>
+<text class="panel-note" x="64" y="310">配置训练目标</text>
+<path class="connector" d="M336 235 H386" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="390" y="190" width="280" height="90" rx="10"/>
+<text class="node-title" x="530.0" y="234.0" text-anchor="middle">fit</text>
+<text class="node-sub" x="530.0" y="249.0" text-anchor="middle">epochs / batch / validation</text>
+<text class="panel-note" x="398" y="310">训练并返回 History</text>
+<path class="connector" d="M670 235 H720" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="724" y="190" width="280" height="90" rx="10"/>
+<text class="node-title" x="864.0" y="234.0" text-anchor="middle">evaluate</text>
+<text class="node-sub" x="864.0" y="249.0" text-anchor="middle">test data / batch_size</text>
+<text class="panel-note" x="732" y="310">返回 [loss, ...metrics]</text>
+<path class="connector" d="M1004 235 H1054" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="1058" y="190" width="280" height="90" rx="10"/>
+<text class="node-title" x="1198.0" y="234.0" text-anchor="middle">predict</text>
+<text class="node-sub" x="1198.0" y="249.0" text-anchor="middle">输入数据</text>
+<text class="panel-note" x="1066" y="310">返回预测数组</text>
+<rect class="panel panel-orange" x="32" y="410" width="680" height="240" rx="18"/>
+<text class="panel-label label-orange" x="52" y="438">输入与验证</text>
+<circle cx="59" cy="457" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="460"><tspan font-weight="600" fill="var(--ink)">输入格式</tspan> · NumPy / EagerTensor / Dataset / Sequence / 生成器</text>
+<circle cx="59" cy="483" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="486"><tspan font-weight="600" fill="var(--ink)">validation_data</tspan> · 每个 epoch 末算 val_loss / val_metrics</text>
+<circle cx="59" cy="509" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="512"><tspan font-weight="600" fill="var(--ink)">validation_split</tspan> · 仅 NumPy；打乱前取最后 x%</text>
+<circle cx="59" cy="535" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="538"><tspan font-weight="600" fill="var(--ink)">steps_per_epoch</tspan> · Dataset 不每 epoch 重置</text>
+<circle cx="59" cy="561" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="564"><tspan font-weight="600" fill="var(--ink)">sample / class weight</tspan> · NumPy 直接传；Dataset 返回三元组</text>
+<circle cx="59" cy="587" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="69" y="590"><tspan font-weight="600" fill="var(--ink)">多输入输出</tspan> · list 或 dict；Dataset 返回字典元组</text>
+<rect class="panel panel-green" x="720" y="410" width="688" height="240" rx="18"/>
+<text class="panel-label label-green" x="740" y="438">回调、指标、损失</text>
+<g class="card">
+<rect class="card-bg" x="748" y="460" width="300" height="100" rx="12"/>
+<rect class="icon-badge badge-green" x="760" y="472" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-chart" x="764" y="476" width="18" height="18"/>
+<text class="card-title-sm" x="794" y="492">常用回调</text>
+<text class="card-sub-sm" x="760" y="513">EarlyStopping</text>
+<text class="card-sub-sm" x="760" y="527">ModelCheckpoint</text>
+<text class="card-sub-sm" x="760" y="541">TensorBoard / CSVLogger</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1060" y="460" width="320" height="100" rx="12"/>
+<rect class="icon-badge badge-green" x="1072" y="472" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-sliders" x="1076" y="476" width="18" height="18"/>
+<text class="card-title-sm" x="1106" y="492">指标与损失</text>
+<text class="card-sub-sm" x="1072" y="513">内置 metric</text>
+<text class="card-sub-sm" x="1072" y="527">自定义 Metric 四件套</text>
+<text class="card-sub-sm" x="1072" y="541">add_loss / add_metric</text>
+</g>
+<circle cx="751" cy="577" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="580"><tspan font-weight="600" fill="var(--ink)">metrics_names</tspan> · evaluate 返回值按此对应</text>
+<circle cx="751" cy="601" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="604"><tspan font-weight="600" fill="var(--ink)">多输出</tspan> · loss/metrics 用 dict 指定</text>
+<circle cx="751" cy="625" r="2.2" fill="var(--green)"/>
+<text class="detail" x="761" y="628"><tspan font-weight="600" fill="var(--ink)">自定义</tspan> · Loss/Metric 继承并实现 call/update_state</text>
+<rect class="panel panel-purple" x="32" y="670" width="1376" height="280" rx="18"/>
+<text class="panel-label label-purple" x="52" y="698">细节与坑</text>
+<g class="card">
+<rect class="card-bg" x="56" y="720" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="732" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-db" x="72" y="736" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="752">Dataset</text>
+<text class="card-sub-sm" x="68" y="773">已 batch 时不要再传 batch_size</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="720" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="404" y="732" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-shield" x="408" y="736" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="752">validation_split</text>
+<text class="card-sub-sm" x="404" y="773">不支持 Dataset</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="720" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="740" y="732" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-target" x="744" y="736" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="752">多输出损失</text>
+<text class="card-sub-sm" x="740" y="773">只传单个 loss 会应用到所有输出</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="720" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="1076" y="732" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-layers" x="1080" y="736" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="752">add_loss</text>
+<text class="card-sub-sm" x="1076" y="773">有 add_loss 时 compile 可省略 loss</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="56" y="825" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="68" y="837" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-check" x="72" y="841" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="857">输出匹配</text>
+<text class="card-sub-sm" x="68" y="878">logits 配 from_logits=True</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="825" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="404" y="837" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-gauge" x="408" y="841" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="857">性能</text>
+<text class="card-sub-sm" x="404" y="878">Dataset + steps + prefetch</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="825" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="740" y="837" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-save" x="744" y="841" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="857">检查点</text>
+<text class="card-sub-sm" x="740" y="878">ModelCheckpoint 可断点续训</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="825" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-purple" x="1076" y="837" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chart" x="1080" y="841" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="857">TensorBoard</text>
+<text class="card-sub-sm" x="1076" y="878">monitor loss / 指标</text>
+</g>
+<text class="panel-note" x="56" y="938">fit 内部是 Python 循环 + tf.function(train_step)；自定义循环要自己补 losses/metrics</text>
+<text class="footer" x="36" y="976">keras · 训练与评估 · 详细内容见 Keras 官方指南 · 训练与评估</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
+</svg>

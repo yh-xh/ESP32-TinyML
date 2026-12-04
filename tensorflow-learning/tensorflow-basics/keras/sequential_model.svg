@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="Sequential 模型">
+<title>Sequential 模型示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+</defs>
+<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
+<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">KERAS GUIDE · 01 / 06</text>
+<text class="title" x="36" y="78">Sequential 模型</text>
+<text class="subtitle" x="36" y="102">线性层栈；输入形状确定后才能 build</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
+<rect class="panel panel-blue" x="32" y="130" width="820" height="520" rx="18"/>
+<text class="panel-label label-blue" x="52" y="158">Sequential = 线性层栈</text>
+<rect class="node-bg node-blue" x="70" y="190" width="160" height="50" rx="10"/>
+<text class="node-title" x="150.0" y="214.0" text-anchor="middle">Input</text>
+<text class="node-sub" x="150.0" y="229.0" text-anchor="middle">(4,)</text>
+<rect class="cell-on-blue" x="70" y="270" width="160" height="36" rx="8"/>
+<text class="card-sub" x="96" y="293">Dense(2)</text>
+<rect class="cell-on-blue" x="70" y="320" width="160" height="36" rx="8"/>
+<text class="card-sub" x="96" y="343">Dense(3)</text>
+<rect class="cell-on-blue" x="70" y="370" width="160" height="36" rx="8"/>
+<text class="card-sub" x="96" y="393">Dense(4)</text>
+<rect class="node-bg node-blue" x="70" y="430" width="160" height="50" rx="10"/>
+<text class="node-title" x="150.0" y="454.0" text-anchor="middle">Output</text>
+<text class="node-sub" x="150.0" y="469.0" text-anchor="middle">(4,)</text>
+<path class="connector" d="M150 240 V268" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M150 306 V318" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M150 356 V368" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M150 406 V428" marker-end="url(#arrowBlue)"/>
+<g class="card">
+<rect class="card-bg" x="290" y="190" width="250" height="110" rx="12"/>
+<rect class="icon-badge badge-blue" x="302" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-terminal" x="306" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="336" y="222">构造</text>
+<text class="card-sub-sm" x="302" y="243">Sequential([...])</text>
+<text class="card-sub-sm" x="302" y="257">add() / pop()</text>
+<text class="card-sub-sm" x="302" y="271">name=...</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="560" y="190" width="260" height="110" rx="12"/>
+<rect class="icon-badge badge-blue" x="572" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-cube" x="576" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="606" y="222">输入形状</text>
+<text class="card-sub-sm" x="572" y="243">Input(shape=(4,))</text>
+<text class="card-sub-sm" x="572" y="257">input_shape=...</text>
+<text class="card-sub-sm" x="572" y="271">build → summary</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="290" y="320" width="530" height="110" rx="12"/>
+<rect class="icon-badge badge-blue" x="302" y="332" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-layers" x="306" y="336" width="18" height="18"/>
+<text class="card-title-sm" x="336" y="352">已训练模型</text>
+<text class="card-sub-sm" x="302" y="373">layer.output 特征提取</text>
+<text class="card-sub-sm" x="302" y="387">base_model.trainable=False</text>
+<text class="card-sub-sm" x="302" y="401">冻结后重新 compile</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="290" y="450" width="530" height="90" rx="12"/>
+<rect class="icon-badge badge-blue" x="302" y="462" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-chart" x="306" y="466" width="18" height="18"/>
+<text class="card-title-sm" x="336" y="482">调试工作流</text>
+<text class="card-sub-sm" x="302" y="503">add() 后反复 summary()</text>
+<text class="card-sub-sm" x="302" y="517">逐层确认输出 shape</text>
+</g>
+<text class="panel-note" x="60" y="620">Input 不是 layer，不出现在 model.layers；没有输入 shape 时模型未 build</text>
+<rect class="panel panel-orange" x="880" y="130" width="528" height="520" rx="18"/>
+<text class="panel-label label-orange" x="900" y="158">适用 / 不适用</text>
+<g class="card">
+<rect class="card-bg" x="908" y="190" width="472" height="120" rx="12"/>
+<rect class="icon-badge badge-orange" x="920" y="202" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-check" x="924" y="206" width="18" height="18"/>
+<text class="card-title-sm" x="954" y="222">适用</text>
+<text class="card-sub-sm" x="920" y="243">plain stack</text>
+<text class="card-sub-sm" x="920" y="257">每层恰好一个输入、一个输出</text>
+<text class="card-sub-sm" x="920" y="271">简单 MLP / CNN / baseline</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="908" y="330" width="472" height="120" rx="12"/>
+<rect class="icon-badge badge-orange" x="920" y="342" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-shield" x="924" y="346" width="18" height="18"/>
+<text class="card-title-sm" x="954" y="362">不适用</text>
+<text class="card-sub-sm" x="920" y="383">多输入 / 多输出</text>
+<text class="card-sub-sm" x="920" y="397">层共享</text>
+<text class="card-sub-sm" x="920" y="411">残差 / 分支 / 非线性拓扑</text>
+</g>
+<circle cx="911" cy="477" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="921" y="480"><tspan font-weight="600" fill="var(--ink)">层列表</tspan> · model.layers；add / pop 像 list</text>
+<circle cx="911" cy="505" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="921" y="508"><tspan font-weight="600" fill="var(--ink)">延迟 build</tspan> · 第一次调用才建权重</text>
+<circle cx="911" cy="533" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="921" y="536"><tspan font-weight="600" fill="var(--ink)">summary</tspan> · build 前调用会报错</text>
+<circle cx="911" cy="561" r="2.2" fill="var(--orange)"/>
+<text class="detail" x="921" y="564"><tspan font-weight="600" fill="var(--ink)">迁移学习</tspan> · 冻结底层后要重新 compile</text>
+<text class="panel-note" x="908" y="610">Sequential build 后拥有 Functional 的 input/output，可做特征提取</text>
+<rect class="panel panel-green" x="32" y="680" width="1376" height="280" rx="18"/>
+<text class="panel-label label-green" x="52" y="708">更多细节</text>
+<g class="card">
+<rect class="card-bg" x="56" y="730" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="68" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-terminal" x="72" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="762">Input 不是层</text>
+<text class="card-sub-sm" x="68" y="783">model.layers 不包含 Input</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="730" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="404" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-cube" x="408" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="762">延迟建权重</text>
+<text class="card-sub-sm" x="404" y="783">无 Input 时首次前向才 build</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="730" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="740" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-chart" x="744" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="762">summary</text>
+<text class="card-sub-sm" x="740" y="783">增量 add 后立即看 shape</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="730" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="1076" y="742" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-layers" x="1080" y="746" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="762">input_shape</text>
+<text class="card-sub-sm" x="1076" y="783">可传给首层；推荐显式 Input</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="56" y="835" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="68" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-sliders" x="72" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="102" y="867">add / pop</text>
+<text class="card-sub-sm" x="68" y="888">顺序模型像列表</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="392" y="835" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="404" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-target" x="408" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="438" y="867">特征提取</text>
+<text class="card-sub-sm" x="404" y="888">用 layer.output 构造新 Model</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="728" y="835" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="740" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-train" x="744" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="774" y="867">迁移学习</text>
+<text class="card-sub-sm" x="740" y="888">冻结 + 替换分类头</text>
+</g>
+<g class="card">
+<rect class="card-bg" x="1064" y="835" width="300" height="90" rx="12"/>
+<rect class="icon-badge badge-green" x="1076" y="847" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-box" x="1080" y="851" width="18" height="18"/>
+<text class="card-title-sm" x="1110" y="867">TFLite</text>
+<text class="card-sub-sm" x="1076" y="888">固定输入 shape 最稳</text>
+</g>
+<text class="panel-note" x="56" y="948">简单线性结构优先 Sequential；一旦分支/共享/多输出就换 Functional</text>
+<text class="footer" x="36" y="976">keras · Sequential 模型 · 详细内容见 Keras 官方指南 · Sequential</text>
+<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
+</svg>
