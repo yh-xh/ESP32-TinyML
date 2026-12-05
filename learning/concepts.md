@@ -596,7 +596,7 @@ float = (int8 - zero_point) × scale
 
 TFLM 在单片机上加载模型、分配 tensor arena、执行算子；esp-nn 加速其中的 int8 算子。
 
-参考：[README.md](README.md)、[TensorFlow.md](../TensorFlow.md)、[本分支的部署笔记](../README.md)
+参考：[README.md](README.md)、[docs/tensorflow.md](../docs/tensorflow.md)、[本分支的部署笔记](../deployment/README.md)
 
 ---
 

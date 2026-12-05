@@ -5,7 +5,7 @@
 > 定位：每篇按「一句话 → 机制 → 边界 → 常见坑 → 掌握标准」展开，用通俗的中文讲清楚，不逐字翻译，不堆源码示例；细节以每篇末尾的官方链接为准。
 > 英文站现在把 Tensor slicing、Advanced autodiff、Ragged/Sparse tensor、NumPy API 放在「TensorFlow in depth」分组，中文旧版侧栏把它们都归在基础知识下；这里按截图顺序收齐。
 > 图示：每篇开头有一张 SVG 架构示意图；总览见 [diagrams/overview.svg](diagrams/overview.svg)。
-> Keras 指南的 6 张图见 [keras/README.md](keras/README.md)。
+> Keras 指南的 6 张图见 [keras/README.md](../keras/README.md)。
 
 ## 这组笔记解决什么
 

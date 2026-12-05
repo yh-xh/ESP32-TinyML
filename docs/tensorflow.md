@@ -3,7 +3,7 @@
 > **适用环境**：TensorFlow 2.15.1 / Keras 2.15 / TFLite Micro 1.4.3 / esp-nn 1.5.0 / ESP-IDF 5.5.3
 > **记录时间**：2026-11
 > 本文不教 Keras API，而是把 **TensorFlow、Keras、TFLite、TFLite Micro、esp-tflite-micro、esp-nn** 放在一张图里，讲清它们各自是什么、边界在哪、什么时候该用哪个。
-> 配套实战见 [README.md](README.md)；模型与部署基础见主分支 [model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)。
+> 配套实战见 [部署笔记](../deployment/README.md)；模型与部署基础见主分支 [model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)。
 
 ---
 
@@ -124,7 +124,7 @@ Keras 训练
 
 TF2 不是「只有动态图」：默认 eager，但 `tf.function` 会把 Python 函数追踪成图，第一次调用建图并缓存，之后复用；Keras 的 `fit` 内部也把训练步包进 `tf.function`。想强制纯 eager 调试，用 `model.fit(..., run_eagerly=True)`，会慢一些。当前是否 eager，用 `tf.executing_eagerly()` 查。
 
-追踪、签名、Python 副作用和重录的细节，见 [tensorflow-learning/tensorflow-basics/intro_to_graphs.md](tensorflow-learning/tensorflow-basics/intro_to_graphs.md)。
+追踪、签名、Python 副作用和重录的细节，见 [learning/tensorflow-basics/intro_to_graphs.md](../learning/tensorflow-basics/intro_to_graphs.md)。
 
 #### 对应到我们的训练和部署
 
@@ -323,7 +323,7 @@ converter = tf.lite.TFLiteConverter.from_keras_model(model)
 tflite_model = converter.convert()
 ```
 
-int8 全量化的完整代码、`representative_dataset` 写法和转换后检查，见 [practice/06-tflite](tensorflow-learning/practice/06-tflite/README.md)；根 [README.md](README.md) 第 5 章有 C5/S3 的具体参数。
+int8 全量化的完整代码、`representative_dataset` 写法和转换后检查，见 [practice/06-tflite](../learning/practice/06-tflite/README.md)；[部署笔记](../deployment/README.md) 第 5 章有 C5/S3 的具体参数。
 
 ### 8.2 TFLite Interpreter
 
@@ -533,7 +533,7 @@ TFLite Micro（TFLM）是为微控制器设计的 **C++ 推理运行时**。它�
 
 ## 15. 学习路径
 
-按项目产物组织的完整路线（阶段、时间、验收标准）见 [tensorflow-learning/README.md](tensorflow-learning/README.md)。一句话版本：
+按项目产物组织的完整路线（阶段、时间、验收标准）见 [learning/README.md](../learning/README.md)。一句话版本：
 
 Keras 基础 → TensorFlow 导出（SavedModel / `tf.function`）→ TFLite Converter（float32 → int8）→ TFLite Interpreter 验证 → TFLM 集成 → 按需 QAT。
 
@@ -553,7 +553,7 @@ Keras 基础 → TensorFlow 导出（SavedModel / `tf.function`）→ TFLite Con
 - esp-tflite-micro：<https://github.com/espressif/esp-tflite-micro>
 - esp-nn：<https://github.com/espressif/esp-nn>
 - 上游 TFLM：<https://github.com/tensorflow/tflite-micro>
-- 本仓库实战：[README.md](README.md)
+- 本仓库实战：[部署笔记](../deployment/README.md)
 - 公共基础：[model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)、[neural-networks.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/neural-networks.md)
 
 ---

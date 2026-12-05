@@ -166,7 +166,7 @@ p < 0.5   -> horizontal
 cd /home/v/esp/xiao_esp32s3/tflite_cnn_hello
 ```
 
-如果看的是学习项目里的副本，从 `tensorflow-learning` 目录进：
+如果看的是学习项目里的副本，从 `learning` 目录进：
 
 ```bash
 cd practice/07-xiao/firmware
