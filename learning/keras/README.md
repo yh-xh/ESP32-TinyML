@@ -6,12 +6,12 @@
 
 | # | 章节 | 图 | 一句话 |
 |---|---|---|---|
-| 1 | Sequential 模型 | [sequential_model.svg](sequential_model.svg) | 线性层栈；输入 shape 决定 build 与 summary |
-| 2 | Functional API | [functional_api.svg](functional_api.svg) | 层组成的 DAG；多输入输出、共享层、分支合并 |
+| 1 | Sequential 模型 | [sequential_model.svg](sequential_model.svg) | 构造、输入形状/build、调试、特征提取、迁移学习与边界 |
+| 2 | Functional API | [functional_api.svg](functional_api.svg) | DAG 创建、多输入输出、共享层、中间张量、与子类化对比 |
 | 3 | 训练与评估 | [train_and_evaluate.svg](train_and_evaluate.svg) | 覆盖官方全 13 节：compile/fit 参数、验证、加权、回调、调度、检查点 + 核心基类 |
-| 4 | 通过子类化构建层和模型 | [custom_layers_and_models.svg](custom_layers_and_models.svg) | Layer 的 build/call、Model 训练/保存与序列化 |
-| 5 | 保存与加载模型 | [serialization_and_saving.svg](serialization_and_saving.svg) | `.keras` / SavedModel / 权重 / 自定义对象 |
-| 6 | 预处理层 | [preprocessing_layers.svg](preprocessing_layers.svg) | 文本/数值/类别/图像预处理、adapt 与部署 |
+| 4 | 通过子类化构建层和模型 | [custom_layers_and_models.svg](custom_layers_and_models.svg) | Layer 生命周期、add_weight、training/mask、Model 子类化、train_step、序列化 |
+| 5 | 保存与加载模型 | [serialization_and_saving.svg](serialization_and_saving.svg) | 四种产物、.keras/SavedModel 结构、权重、检查点、自定义对象、格式对比 |
+| 6 | 预处理层 | [preprocessing_layers.svg](preprocessing_layers.svg) | 数值/类别/文本/图像、adapt 状态、模型内 vs tf.data、TFLite 部署 |
 
 ## 对应官方页面
 

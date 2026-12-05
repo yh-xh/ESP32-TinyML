@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-label="Sequential 模型">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 3310" width="1440" height="3310" role="img" aria-label="Sequential 模型">
 <title>Sequential 模型示意图</title>
 <defs>
 <style>
@@ -83,6 +83,21 @@
 .table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
 .table-text { font-size: 8.7px; fill: var(--muted); }
 .table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+
+.panel-num { font-size: 8.4px; font-weight: 700; }
+.panel-ref { font-size: 8.4px; fill: var(--faint); }
+.card-subhead { font-size: 9.2px; }
+.card-code { font-size: 8.3px; }
+.diagram .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl-body { fill: #ffffff; stroke: none; }
+.tbl-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.row-line { stroke: var(--line); stroke-width: 0.7; }
+.tbl-head { font-size: 8.7px; fill: var(--slate); font-weight: 600; }
+.tbl-text { font-size: 8.55px; fill: var(--muted); }
+.tbl-mono { font-size: 8.35px; fill: var(--ink); font-weight: 600; }
+.hook-title { font-size: 8.3px; }
+.hook-arrow { font-size: 14px; }
+.node-ret { font-size: 8px; fill: var(--faint); }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -113,156 +128,396 @@
 <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
 <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
 <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
-</defs>
-<rect class="canvas" x="0" y="0" width="1440" height="1000" rx="20"/>
-<rect x="0" y="0" width="1440" height="1000" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+</defs><rect class="canvas" x="0" y="0" width="1440" height="3310" rx="20"/>
+<rect x="0" y="0" width="1440" height="3310" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
 <text class="eyebrow" x="36" y="38">KERAS GUIDE · 01 / 06</text>
 <text class="title" x="36" y="78">Sequential 模型</text>
-<text class="subtitle" x="36" y="102">线性层栈；输入形状确定后才能 build</text>
+<text class="subtitle" x="36" y="102">线性层栈：构造、输入形状、调试、特征提取与迁移学习</text>
 <text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
-<rect class="panel panel-blue" x="32" y="130" width="820" height="520" rx="18"/>
-<text class="panel-label label-blue" x="52" y="158">Sequential = 线性层栈</text>
-<rect class="node-bg node-blue" x="70" y="190" width="160" height="50" rx="10"/>
-<text class="node-title" x="150.0" y="214.0" text-anchor="middle">Input</text>
-<text class="node-sub" x="150.0" y="229.0" text-anchor="middle">(4,)</text>
-<rect class="cell-on-blue" x="70" y="270" width="160" height="36" rx="8"/>
-<text class="card-sub" x="96" y="293">Dense(2)</text>
-<rect class="cell-on-blue" x="70" y="320" width="160" height="36" rx="8"/>
-<text class="card-sub" x="96" y="343">Dense(3)</text>
-<rect class="cell-on-blue" x="70" y="370" width="160" height="36" rx="8"/>
-<text class="card-sub" x="96" y="393">Dense(4)</text>
-<rect class="node-bg node-blue" x="70" y="430" width="160" height="50" rx="10"/>
-<text class="node-title" x="150.0" y="454.0" text-anchor="middle">Output</text>
-<text class="node-sub" x="150.0" y="469.0" text-anchor="middle">(4,)</text>
-<path class="connector" d="M150 240 V268" marker-end="url(#arrowBlue)"/>
-<path class="connector" d="M150 306 V318" marker-end="url(#arrowBlue)"/>
-<path class="connector" d="M150 356 V368" marker-end="url(#arrowBlue)"/>
-<path class="connector" d="M150 406 V428" marker-end="url(#arrowBlue)"/>
-<g class="card">
-<rect class="card-bg" x="290" y="190" width="250" height="110" rx="12"/>
-<rect class="icon-badge badge-blue" x="302" y="202" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-terminal" x="306" y="206" width="18" height="18"/>
-<text class="card-title-sm" x="336" y="222">构造</text>
-<text class="card-sub-sm" x="302" y="243">Sequential([...])</text>
-<text class="card-sub-sm" x="302" y="257">add() / pop()</text>
-<text class="card-sub-sm" x="302" y="271">name=...</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="560" y="190" width="260" height="110" rx="12"/>
-<rect class="icon-badge badge-blue" x="572" y="202" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-cube" x="576" y="206" width="18" height="18"/>
-<text class="card-title-sm" x="606" y="222">输入形状</text>
-<text class="card-sub-sm" x="572" y="243">Input(shape=(4,))</text>
-<text class="card-sub-sm" x="572" y="257">input_shape=...</text>
-<text class="card-sub-sm" x="572" y="271">build → summary</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="290" y="320" width="530" height="110" rx="12"/>
-<rect class="icon-badge badge-blue" x="302" y="332" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-layers" x="306" y="336" width="18" height="18"/>
-<text class="card-title-sm" x="336" y="352">已训练模型</text>
-<text class="card-sub-sm" x="302" y="373">layer.output 特征提取</text>
-<text class="card-sub-sm" x="302" y="387">base_model.trainable=False</text>
-<text class="card-sub-sm" x="302" y="401">冻结后重新 compile</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="290" y="450" width="530" height="90" rx="12"/>
-<rect class="icon-badge badge-blue" x="302" y="462" width="26" height="26" rx="8"/>
-<use class="icon icon-blue" href="#i-chart" x="306" y="466" width="18" height="18"/>
-<text class="card-title-sm" x="336" y="482">调试工作流</text>
-<text class="card-sub-sm" x="302" y="503">add() 后反复 summary()</text>
-<text class="card-sub-sm" x="302" y="517">逐层确认输出 shape</text>
-</g>
-<text class="panel-note" x="60" y="620">Input 不是 layer，不出现在 model.layers；没有输入 shape 时模型未 build</text>
-<rect class="panel panel-orange" x="880" y="130" width="528" height="520" rx="18"/>
-<text class="panel-label label-orange" x="900" y="158">适用 / 不适用</text>
-<g class="card">
-<rect class="card-bg" x="908" y="190" width="472" height="120" rx="12"/>
-<rect class="icon-badge badge-orange" x="920" y="202" width="26" height="26" rx="8"/>
-<use class="icon icon-orange" href="#i-check" x="924" y="206" width="18" height="18"/>
-<text class="card-title-sm" x="954" y="222">适用</text>
-<text class="card-sub-sm" x="920" y="243">plain stack</text>
-<text class="card-sub-sm" x="920" y="257">每层恰好一个输入、一个输出</text>
-<text class="card-sub-sm" x="920" y="271">简单 MLP / CNN / baseline</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="908" y="330" width="472" height="120" rx="12"/>
-<rect class="icon-badge badge-orange" x="920" y="342" width="26" height="26" rx="8"/>
-<use class="icon icon-orange" href="#i-shield" x="924" y="346" width="18" height="18"/>
-<text class="card-title-sm" x="954" y="362">不适用</text>
-<text class="card-sub-sm" x="920" y="383">多输入 / 多输出</text>
-<text class="card-sub-sm" x="920" y="397">层共享</text>
-<text class="card-sub-sm" x="920" y="411">残差 / 分支 / 非线性拓扑</text>
-</g>
-<circle cx="911" cy="477" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="921" y="480"><tspan font-weight="600" fill="var(--ink)">层列表</tspan> · model.layers；add / pop 像 list</text>
-<circle cx="911" cy="505" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="921" y="508"><tspan font-weight="600" fill="var(--ink)">延迟 build</tspan> · 第一次调用才建权重</text>
-<circle cx="911" cy="533" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="921" y="536"><tspan font-weight="600" fill="var(--ink)">summary</tspan> · build 前调用会报错</text>
-<circle cx="911" cy="561" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="921" y="564"><tspan font-weight="600" fill="var(--ink)">迁移学习</tspan> · 冻结底层后要重新 compile</text>
-<text class="panel-note" x="908" y="610">Sequential build 后拥有 Functional 的 input/output，可做特征提取</text>
-<rect class="panel panel-green" x="32" y="680" width="1376" height="280" rx="18"/>
-<text class="panel-label label-green" x="52" y="708">更多细节</text>
-<g class="card">
-<rect class="card-bg" x="56" y="730" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="68" y="742" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-terminal" x="72" y="746" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="762">Input 不是层</text>
-<text class="card-sub-sm" x="68" y="783">model.layers 不包含 Input</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="392" y="730" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="404" y="742" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-cube" x="408" y="746" width="18" height="18"/>
-<text class="card-title-sm" x="438" y="762">延迟建权重</text>
-<text class="card-sub-sm" x="404" y="783">无 Input 时首次前向才 build</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="728" y="730" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="740" y="742" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-chart" x="744" y="746" width="18" height="18"/>
-<text class="card-title-sm" x="774" y="762">summary</text>
-<text class="card-sub-sm" x="740" y="783">增量 add 后立即看 shape</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="1064" y="730" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="1076" y="742" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-layers" x="1080" y="746" width="18" height="18"/>
-<text class="card-title-sm" x="1110" y="762">input_shape</text>
-<text class="card-sub-sm" x="1076" y="783">可传给首层；推荐显式 Input</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="56" y="835" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="68" y="847" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-sliders" x="72" y="851" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="867">add / pop</text>
-<text class="card-sub-sm" x="68" y="888">顺序模型像列表</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="392" y="835" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="404" y="847" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-target" x="408" y="851" width="18" height="18"/>
-<text class="card-title-sm" x="438" y="867">特征提取</text>
-<text class="card-sub-sm" x="404" y="888">用 layer.output 构造新 Model</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="728" y="835" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="740" y="847" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-train" x="744" y="851" width="18" height="18"/>
-<text class="card-title-sm" x="774" y="867">迁移学习</text>
-<text class="card-sub-sm" x="740" y="888">冻结 + 替换分类头</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="1064" y="835" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-green" x="1076" y="847" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-box" x="1080" y="851" width="18" height="18"/>
-<text class="card-title-sm" x="1110" y="867">TFLite</text>
-<text class="card-sub-sm" x="1076" y="888">固定输入 shape 最稳</text>
-</g>
-<text class="panel-note" x="56" y="948">简单线性结构优先 Sequential；一旦分支/共享/多输出就换 Functional</text>
-<text class="footer" x="36" y="976">keras · Sequential 模型 · 详细内容见 Keras 官方指南 · Sequential</text>
-<text class="footer" x="1404" y="976" text-anchor="end">官方指南通俗笔记 · SVG</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 边界</text>
+<rect class="panel panel-blue" x="32" y="126" width="1376" height="340" rx="18"/>
+<rect class="icon-badge badge-blue" x="50" y="138" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="151.5" text-anchor="middle" fill="var(--blue)" font-weight="700">01</text>
+<text class="panel-label label-blue" x="86" y="153" font-weight="600">定位 · Sequential 是什么</text>
+<text class="panel-ref" x="1388" y="153" text-anchor="end">官方 · 何时使用</text>
+<rect class="node-bg node-blue" x="72" y="180" width="240" height="42" rx="10"/>
+<text class="node-title" x="192" y="199" text-anchor="middle" font-weight="600">Input</text>
+<text class="node-sub" x="192" y="214" text-anchor="middle">(784,)</text>
+<rect class="cell-on-blue" x="72" y="236" width="240" height="34" rx="8"/>
+<text class="card-sub" x="192" y="257" text-anchor="middle">Dense(64, relu)</text>
+<rect class="cell-on-blue" x="72" y="286" width="240" height="34" rx="8"/>
+<text class="card-sub" x="192" y="307" text-anchor="middle">Dense(64, relu)</text>
+<rect class="cell-on-blue" x="72" y="336" width="240" height="34" rx="8"/>
+<text class="card-sub" x="192" y="357" text-anchor="middle">Dense(10, softmax)</text>
+<rect class="node-bg node-blue" x="72" y="386" width="240" height="42" rx="10"/>
+<text class="node-title" x="192" y="405" text-anchor="middle" font-weight="600">Output</text>
+<text class="node-sub" x="192" y="420" text-anchor="middle">(10,)</text>
+<path class="connector" d="M192 222 V234" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M192 270 V284" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M192 320 V334" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M192 370 V384" marker-end="url(#arrowBlue)"/>
+<rect class="card-bg" x="348" y="180" width="496" height="108" rx="12"/>
+<rect class="icon-badge badge-green" x="362" y="193" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-check" x="366" y="197" width="18" height="18"/>
+<text class="card-title" x="398" y="212" font-weight="600">适用</text>
+<text class="card-sub-sm" x="364" y="234">普通层堆叠：MLP / CNN / baseline</text>
+<text class="card-sub-sm" x="364" y="249.8">每层只有一个输入张量、一个输出张量</text>
+<text class="card-sub-sm" x="364" y="265.6">想用最少代码快速搭一个原型</text>
+<rect class="card-bg" x="864" y="180" width="524" height="108" rx="12"/>
+<rect class="icon-badge badge-red" x="878" y="193" width="26" height="26" rx="8"/>
+<use class="icon icon-red" href="#i-shield" x="882" y="197" width="18" height="18"/>
+<text class="card-title" x="914" y="212" font-weight="600">不适用</text>
+<text class="card-sub-sm" x="880" y="234">分支、残差、Inception 等多路拓扑</text>
+<text class="card-sub-sm" x="880" y="249.8">层共享（同一层被多次调用）</text>
+<text class="card-sub-sm" x="880" y="265.6">多输入 / 多输出模型</text>
+<rect class="card-bg" x="348" y="304" width="496" height="108" rx="12"/>
+<rect class="icon-badge badge-blue" x="362" y="317" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-layers" x="366" y="321" width="18" height="18"/>
+<text class="card-title" x="398" y="336" font-weight="600">本质</text>
+<text class="card-sub-sm" x="364" y="358">Sequential 是 keras.Model 的子类</text>
+<text class="card-sub-sm" x="364" y="373.8">内部维护一个有序层列表</text>
+<text class="card-sub-sm" x="364" y="389.6">build 后拥有 input / output，可当模型用</text>
+<rect class="card-bg" x="864" y="304" width="524" height="108" rx="12"/>
+<rect class="icon-badge badge-orange" x="878" y="317" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-cube" x="882" y="321" width="18" height="18"/>
+<text class="card-title" x="914" y="336" font-weight="600">边界</text>
+<text class="card-sub-sm" x="880" y="358">不能表达任意 DAG：没有 add / concat 节点</text>
+<text class="card-sub-sm" x="880" y="373.8">不能任意插入中间层，只能 append / pop</text>
+<text class="card-sub-sm" x="880" y="389.6">需要图结构时改用 Functional API</text>
+<text class="panel-note" x="64" y="450">每层恰好一个输入 / 一个输出；一旦拓扑出现分叉，就换 Functional API。</text>
+<rect class="panel panel-green" x="32" y="486" width="1376" height="310" rx="18"/>
+<rect class="icon-badge badge-green" x="50" y="498" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="511.5" text-anchor="middle" fill="var(--green)" font-weight="700">02</text>
+<text class="panel-label label-green" x="86" y="513" font-weight="600">三种创建方式</text>
+<text class="panel-ref" x="1388" y="513" text-anchor="end">官方 · 创建模型</text>
+<rect class="card-bg" x="52" y="536" width="432" height="220" rx="12"/>
+<rect class="icon-badge badge-green" x="66" y="549" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-terminal" x="70" y="553" width="18" height="18"/>
+<text class="card-title" x="102" y="568" font-weight="600">列表一次构造</text>
+<text class="mono card-code" x="68" y="590" fill="#334155">model&#160;=&#160;keras.Sequential([</text>
+<text class="mono card-code" x="68" y="605" fill="#334155">&#160;&#160;keras.Input(shape=(784,)),</text>
+<text class="mono card-code" x="68" y="620" fill="#334155">&#160;&#160;layers.Dense(64,&#160;activation="relu"),</text>
+<text class="mono card-code" x="68" y="635" fill="#334155">&#160;&#160;layers.Dense(10,&#160;activation="softmax"),</text>
+<text class="mono card-code" x="68" y="650" fill="#334155">])</text>
+<text class="card-sub-sm" x="68" y="665">Input 作为第一项，shape 不含 batch</text>
+<text class="card-sub-sm" x="68" y="680.8">构造后即可 compile / fit / save</text>
+<text class="card-sub-sm" x="68" y="696.6">适合结构已经确定的场景</text>
+<rect class="card-bg" x="504" y="536" width="432" height="220" rx="12"/>
+<rect class="icon-badge badge-green" x="518" y="549" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-sliders" x="522" y="553" width="18" height="18"/>
+<text class="card-title" x="554" y="568" font-weight="600">add 增量构造</text>
+<text class="mono card-code" x="520" y="590" fill="#334155">model&#160;=&#160;keras.Sequential(name="mlp")</text>
+<text class="mono card-code" x="520" y="605" fill="#334155">model.add(keras.Input(shape=(784,)))</text>
+<text class="mono card-code" x="520" y="620" fill="#334155">model.add(layers.Dense(64,&#160;activation="relu"))</text>
+<text class="mono card-code" x="520" y="635" fill="#334155">model.add(layers.Dense(10))</text>
+<text class="card-sub-sm" x="520" y="650">每 add 一次层数 +1，适合边搭边看</text>
+<text class="card-sub-sm" x="520" y="665.8">可在任意位置继续 add</text>
+<text class="card-sub-sm" x="520" y="681.6">调试时配合 summary() 逐层确认</text>
+<rect class="card-bg" x="956" y="536" width="432" height="220" rx="12"/>
+<rect class="icon-badge badge-green" x="970" y="549" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-layers" x="974" y="553" width="18" height="18"/>
+<text class="card-title" x="1006" y="568" font-weight="600">pop / 修改</text>
+<text class="mono card-code" x="972" y="590" fill="#334155">model.pop()&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#&#160;去掉最后一层</text>
+<text class="mono card-code" x="972" y="605" fill="#334155">model.layers&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#&#160;层列表（不含&#160;Input）</text>
+<text class="mono card-code" x="972" y="620" fill="#334155">model.layers[0].name&#160;&#160;#&#160;"dense"</text>
+<text class="mono card-code" x="972" y="635" fill="#334155">len(model.layers)&#160;&#160;&#160;&#160;&#160;#&#160;层数</text>
+<text class="card-sub-sm" x="972" y="650">像 list 一样操作；不能中间插入</text>
+<text class="card-sub-sm" x="972" y="665.8">迁移学习常用 pop() 换分类头</text>
+<text class="card-sub-sm" x="972" y="681.6">pop 后记得重新 build / compile</text>
+<text class="panel-note" x="64" y="780">带 name 的模型在 summary、plot_model、保存后加载时更容易定位。</text>
+<rect class="panel panel-orange" x="32" y="816" width="1376" height="370" rx="18"/>
+<rect class="icon-badge badge-orange" x="50" y="828" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="841.5" text-anchor="middle" fill="var(--orange)" font-weight="700">03</text>
+<text class="panel-label label-orange" x="86" y="843" font-weight="600">输入形状与 build 时机</text>
+<text class="panel-ref" x="1388" y="843" text-anchor="end">官方 · 输入形状</text>
+<rect class="table-head" x="52" y="866" width="700" height="26" rx="8"/>
+<rect class="tbl-body" x="52" y="886" width="700" height="126" rx="8"/>
+<rect class="tbl-frame" x="52" y="866" width="700" height="146" rx="8"/>
+<text class="tbl-head" x="64" y="883.5" font-weight="600">写法</text>
+<text class="tbl-head" x="314" y="883.5" font-weight="600">含 batch 维?</text>
+<text class="tbl-head" x="464" y="883.5" font-weight="600">作用</text>
+<text class="tbl-mono mono" x="64" y="910.2" font-weight="600">Input(shape=(4,))</text>
+<text class="tbl-text" x="314" y="910.2">否</text>
+<text class="tbl-text" x="464" y="910.2">图输入，推荐写法</text>
+<line class="row-line" x1="52" y1="922" x2="752" y2="922"/>
+<text class="tbl-mono mono" x="64" y="940.2" font-weight="600">input_shape=(4,)</text>
+<text class="tbl-text" x="314" y="940.2">否</text>
+<text class="tbl-text" x="464" y="940.2">传给首层的参数</text>
+<line class="row-line" x1="52" y1="952" x2="752" y2="952"/>
+<text class="tbl-mono mono" x="64" y="970.2" font-weight="600">model.build((None,&#160;4))</text>
+<text class="tbl-text" x="314" y="970.2">是</text>
+<text class="tbl-text" x="464" y="970.2">手动创建权重</text>
+<line class="row-line" x1="52" y1="982" x2="752" y2="982"/>
+<text class="tbl-mono mono" x="64" y="1000.2" font-weight="600">model.input_shape</text>
+<text class="tbl-text" x="314" y="1000.2">是</text>
+<text class="tbl-text" x="464" y="1000.2">返回 (None, 4)</text>
+<rect class="card-bg" x="772" y="866" width="596" height="146" rx="12"/>
+<rect class="icon-badge badge-orange" x="786" y="879" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-bolt" x="790" y="883" width="18" height="18"/>
+<text class="card-title" x="822" y="898" font-weight="600">build 做什么</text>
+<text class="card-sub-sm" x="788" y="920">根据输入 shape 创建并初始化权重</text>
+<text class="card-sub-sm" x="788" y="935.8">第一次 __call__ / fit / build 时触发</text>
+<text class="card-sub-sm" x="788" y="951.6">只执行一次；之后形状固定</text>
+<text class="card-sub-sm" x="788" y="967.4">没有输入 shape 时 model.built == False</text>
+<rect class="card-bg" x="52" y="1032" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-orange" x="66" y="1045" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-cube" x="70" y="1049" width="18" height="18"/>
+<text class="card-title" x="102" y="1064" font-weight="600">Input 不是层</text>
+<text class="card-sub-sm" x="68" y="1086">keras.Input 只描述张量的 shape / dtype</text>
+<text class="card-sub-sm" x="68" y="1101.8">不出现在 model.layers 里</text>
+<text class="card-sub-sm" x="68" y="1117.6">只描述单样本 shape，不含 batch</text>
+<rect class="card-bg" x="504" y="1032" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-orange" x="518" y="1045" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-gauge" x="522" y="1049" width="18" height="18"/>
+<text class="card-title" x="554" y="1064" font-weight="600">延迟 build</text>
+<text class="card-sub-sm" x="520" y="1086">没有 Input 时，首次前向才建权重</text>
+<text class="card-sub-sm" x="520" y="1101.8">summary() 在 build 前没有参数行</text>
+<text class="card-sub-sm" x="520" y="1117.6">用 Input 或 build() 提前触发</text>
+<rect class="card-bg" x="956" y="1032" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-orange" x="970" y="1045" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-chart" x="974" y="1049" width="18" height="18"/>
+<text class="card-title" x="1006" y="1064" font-weight="600">shape 一致性</text>
+<text class="card-sub-sm" x="972" y="1086">除第一层外，输入维度由上一层决定</text>
+<text class="card-sub-sm" x="972" y="1101.8">形状不匹配会在 build / 前向时报错</text>
+<text class="card-sub-sm" x="972" y="1117.6">summary 里逐层核对最直接</text>
+<text class="panel-note" x="64" y="1170">Input(shape=...) 与 build(input_shape=...) 的 batch 约定相反：前者不含，后者含 None。</text>
+<rect class="panel panel-slate" x="32" y="1206" width="1376" height="330" rx="18"/>
+<rect class="icon-badge badge-slate" x="50" y="1218" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1231.5" text-anchor="middle" fill="var(--slate)" font-weight="700">04</text>
+<text class="panel-label label-slate" x="86" y="1233" font-weight="600">调试与查看模型</text>
+<text class="panel-ref" x="1388" y="1233" text-anchor="end">官方 · 调试工作流</text>
+<rect class="card-bg" x="52" y="1256" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="66" y="1269" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-chart" x="70" y="1273" width="18" height="18"/>
+<text class="card-title" x="102" y="1288" font-weight="600">summary()</text>
+<text class="card-sub-sm" x="68" y="1310">model.summary()</text>
+<text class="card-sub-sm" x="68" y="1325.8">每层输出 shape / 参数量</text>
+<text class="card-sub-sm" x="68" y="1341.6">build 后才有参数</text>
+<rect class="card-bg" x="504" y="1256" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="518" y="1269" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-layers" x="522" y="1273" width="18" height="18"/>
+<text class="card-title" x="554" y="1288" font-weight="600">model.layers</text>
+<text class="card-sub-sm" x="520" y="1310">按执行顺序排列</text>
+<text class="card-sub-sm" x="520" y="1325.8">不含 Input</text>
+<text class="card-sub-sm" x="520" y="1341.6">layer.name / layer.output</text>
+<rect class="card-bg" x="956" y="1256" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="970" y="1269" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-target" x="974" y="1273" width="18" height="18"/>
+<text class="card-title" x="1006" y="1288" font-weight="600">get_layer()</text>
+<text class="card-sub-sm" x="972" y="1310">model.get_layer("dense_1")</text>
+<text class="card-sub-sm" x="972" y="1325.8">按 name 或 index 取层</text>
+<text class="card-sub-sm" x="972" y="1341.6">可拿中间输出</text>
+<rect class="card-bg" x="52" y="1386" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="66" y="1399" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-save" x="70" y="1403" width="18" height="18"/>
+<text class="card-title" x="102" y="1418" font-weight="600">get_config()</text>
+<text class="card-sub-sm" x="68" y="1440">model.get_config()</text>
+<text class="card-sub-sm" x="68" y="1455.8">返回可 JSON 化的配置</text>
+<text class="card-sub-sm" x="68" y="1471.6">Model.from_config 重建</text>
+<rect class="card-bg" x="504" y="1386" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="518" y="1399" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-net" x="522" y="1403" width="18" height="18"/>
+<text class="card-title" x="554" y="1418" font-weight="600">plot_model()</text>
+<text class="card-sub-sm" x="520" y="1440">keras.utils.plot_model(...)</text>
+<text class="card-sub-sm" x="520" y="1455.8">show_shapes=True</text>
+<text class="card-sub-sm" x="520" y="1471.6">show_layer_names=True</text>
+<rect class="card-bg" x="956" y="1386" width="432" height="120" rx="12"/>
+<rect class="icon-badge badge-slate" x="970" y="1399" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-cube" x="974" y="1403" width="18" height="18"/>
+<text class="card-title" x="1006" y="1418" font-weight="600">input / output shape</text>
+<text class="card-sub-sm" x="972" y="1440">model.input_shape</text>
+<text class="card-sub-sm" x="972" y="1455.8">model.output_shape</text>
+<text class="card-sub-sm" x="972" y="1471.6">都含 batch 维 (None, ...)</text>
+<text class="panel-note" x="64" y="1520">summary 是逐层核对 shape 的最快方式；plot_model 需要 pydot + graphviz。</text>
+<rect class="panel panel-purple" x="32" y="1556" width="1376" height="330" rx="18"/>
+<rect class="icon-badge badge-purple" x="50" y="1568" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1581.5" text-anchor="middle" fill="var(--purple)" font-weight="700">05</text>
+<text class="panel-label label-purple" x="86" y="1583" font-weight="600">特征提取与权重读写</text>
+<text class="panel-ref" x="1388" y="1583" text-anchor="end">官方 · 特征提取</text>
+<rect class="card-bg" x="52" y="1606" width="680" height="230" rx="12"/>
+<rect class="icon-badge badge-purple" x="66" y="1619" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-terminal" x="70" y="1623" width="18" height="18"/>
+<text class="card-title" x="102" y="1638" font-weight="600">构造特征提取模型</text>
+<text class="mono card-code" x="68" y="1660" fill="#334155">feature_extractor&#160;=&#160;keras.Model(</text>
+<text class="mono card-code" x="68" y="1675" fill="#334155">&#160;&#160;&#160;&#160;inputs=model.inputs,</text>
+<text class="mono card-code" x="68" y="1690" fill="#334155">&#160;&#160;&#160;&#160;outputs=[layer.output&#160;for&#160;layer&#160;in&#160;model.layers],</text>
+<text class="mono card-code" x="68" y="1705" fill="#334155">)</text>
+<text class="card-sub-sm" x="68" y="1720">一次拿到所有中间层输出</text>
+<text class="card-sub-sm" x="68" y="1735.8">也可只取一层：model.get_layer(...).output</text>
+<text class="card-subhead" x="68" y="1751.6" fill="var(--ink)" font-weight="600">权重读写</text>
+<text class="mono card-code" x="68" y="1768.2" fill="#334155">layer.get_weights()&#160;/&#160;set_weights(...)</text>
+<text class="mono card-code" x="68" y="1783.2" fill="#334155">layer.weights&#160;/&#160;trainable_weights</text>
+<rect class="card-bg" x="748" y="1606" width="620" height="230" rx="12"/>
+<rect class="icon-badge badge-purple" x="762" y="1619" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-target" x="766" y="1623" width="18" height="18"/>
+<text class="card-title" x="798" y="1638" font-weight="600">典型用途</text>
+<text class="card-sub-sm" x="764" y="1660">把预训练网络当特征提取器</text>
+<text class="card-sub-sm" x="764" y="1675.8">中间层做可视化 / 探测</text>
+<text class="card-sub-sm" x="764" y="1691.6">构造多输出辅助模型</text>
+<text class="card-sub-sm" x="764" y="1707.4">迁移学习前确认层名与层数</text>
+<text class="card-sub-sm" x="764" y="1723.2">检查某层是否真的可训练</text>
+<text class="card-sub-sm" x="764" y="1739">注意：子类化模型没有可靠的 .output</text>
+<text class="panel-note" x="64" y="1868">特征提取模型共享原模型的层和权重，不是拷贝；改动会互相影响。</text>
+<rect class="panel panel-orange" x="32" y="1906" width="1376" height="350" rx="18"/>
+<rect class="icon-badge badge-orange" x="50" y="1918" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1931.5" text-anchor="middle" fill="var(--orange)" font-weight="700">06</text>
+<text class="panel-label label-orange" x="86" y="1933" font-weight="600">迁移学习流程</text>
+<text class="panel-ref" x="1388" y="1933" text-anchor="end">官方 · 迁移学习</text>
+<rect class="node-bg node-orange" x="52" y="1956" width="240" height="64" rx="10"/>
+<text class="node-title" x="172" y="1984" text-anchor="middle" font-weight="600">加载预训练模型</text>
+<rect class="node-bg node-orange" x="316" y="1956" width="240" height="64" rx="10"/>
+<text class="node-title" x="436" y="1984" text-anchor="middle" font-weight="600">冻结 base</text>
+<rect class="node-bg node-orange" x="580" y="1956" width="240" height="64" rx="10"/>
+<text class="node-title" x="700" y="1984" text-anchor="middle" font-weight="600">加新分类头</text>
+<rect class="node-bg node-orange" x="844" y="1956" width="240" height="64" rx="10"/>
+<text class="node-title" x="964" y="1984" text-anchor="middle" font-weight="600">compile + fit</text>
+<rect class="node-bg node-orange" x="1108" y="1956" width="240" height="64" rx="10"/>
+<text class="node-title" x="1228" y="1984" text-anchor="middle" font-weight="600">解冻微调</text>
+<path class="connector" d="M292 1988 H310" marker-end="url(#arrowOrange)"/>
+<path class="connector" d="M556 1988 H574" marker-end="url(#arrowOrange)"/>
+<path class="connector" d="M820 1988 H838" marker-end="url(#arrowOrange)"/>
+<path class="connector" d="M1084 1988 H1102" marker-end="url(#arrowOrange)"/>
+<rect class="card-bg" x="52" y="2040" width="432" height="150" rx="12"/>
+<rect class="icon-badge badge-orange" x="66" y="2053" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-shield" x="70" y="2057" width="18" height="18"/>
+<text class="card-title" x="102" y="2072" font-weight="600">冻结 base</text>
+<text class="mono card-code" x="68" y="2094" fill="#334155">base_model.trainable&#160;=&#160;False</text>
+<text class="card-sub-sm" x="68" y="2109">BN 层在冻结时用推理模式</text>
+<text class="card-sub-sm" x="68" y="2124.8">summary() 看 Trainable params 是否归零</text>
+<rect class="card-bg" x="504" y="2040" width="432" height="150" rx="12"/>
+<rect class="icon-badge badge-orange" x="518" y="2053" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-layers" x="522" y="2057" width="18" height="18"/>
+<text class="card-title" x="554" y="2072" font-weight="600">加新分类头</text>
+<text class="mono card-code" x="520" y="2094" fill="#334155">x&#160;=&#160;base_model.output</text>
+<text class="mono card-code" x="520" y="2109" fill="#334155">x&#160;=&#160;layers.GlobalAveragePooling2D()(x)</text>
+<text class="mono card-code" x="520" y="2124" fill="#334155">x&#160;=&#160;layers.Dense(1)(x)</text>
+<text class="card-sub-sm" x="520" y="2139">新加的层默认 trainable=True</text>
+<rect class="card-bg" x="956" y="2040" width="432" height="150" rx="12"/>
+<rect class="icon-badge badge-orange" x="970" y="2053" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-bolt" x="974" y="2057" width="18" height="18"/>
+<text class="card-title" x="1006" y="2072" font-weight="600">解冻微调</text>
+<text class="card-sub-sm" x="972" y="2094">解冻最后 N 层（或全部）</text>
+<text class="card-sub-sm" x="972" y="2109.8">必须重新 compile，优化器才会生效</text>
+<text class="card-sub-sm" x="972" y="2125.6">用小学习率，避免破坏预训练特征</text>
+<text class="panel-note" x="64" y="2238">冻结 / 解冻改变的是 trainable 标记；已经 compile 的优化器不会自动感知，必须重新 compile。</text>
+<rect class="panel panel-red" x="32" y="2276" width="1376" height="330" rx="18"/>
+<rect class="icon-badge badge-red" x="50" y="2288" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="2301.5" text-anchor="middle" fill="var(--red)" font-weight="700">07</text>
+<text class="panel-label label-red" x="86" y="2303" font-weight="600">能力边界与替代方案</text>
+<text class="panel-ref" x="1388" y="2303" text-anchor="end">官方 · 何时不用</text>
+<rect class="table-head" x="52" y="2326" width="900" height="26" rx="8"/>
+<rect class="tbl-body" x="52" y="2346" width="900" height="202" rx="8"/>
+<rect class="tbl-frame" x="52" y="2326" width="900" height="222" rx="8"/>
+<text class="tbl-head" x="64" y="2343.5" font-weight="600">能力</text>
+<text class="tbl-head" x="364" y="2343.5" font-weight="600">Sequential</text>
+<text class="tbl-head" x="664" y="2343.5" font-weight="600">替代</text>
+<text class="tbl-mono mono" x="64" y="2369.2" font-weight="600">线性层栈</text>
+<text class="tbl-text" x="364" y="2369.2">支持</text>
+<text class="tbl-text" x="664" y="2369.2">—</text>
+<line class="row-line" x1="52" y1="2380" x2="952" y2="2380"/>
+<text class="tbl-mono mono" x="64" y="2397.2" font-weight="600">分支&#160;/&#160;残差</text>
+<text class="tbl-text" x="364" y="2397.2">不支持</text>
+<text class="tbl-text" x="664" y="2397.2">Functional API</text>
+<line class="row-line" x1="52" y1="2408" x2="952" y2="2408"/>
+<text class="tbl-mono mono" x="64" y="2425.2" font-weight="600">层共享</text>
+<text class="tbl-text" x="364" y="2425.2">不支持</text>
+<text class="tbl-text" x="664" y="2425.2">Functional API</text>
+<line class="row-line" x1="52" y1="2436" x2="952" y2="2436"/>
+<text class="tbl-mono mono" x="64" y="2453.2" font-weight="600">多输入&#160;/&#160;多输出</text>
+<text class="tbl-text" x="364" y="2453.2">不支持</text>
+<text class="tbl-text" x="664" y="2453.2">Functional API</text>
+<line class="row-line" x1="52" y1="2464" x2="952" y2="2464"/>
+<text class="tbl-mono mono" x="64" y="2481.2" font-weight="600">动态拓扑（数据相关）</text>
+<text class="tbl-text" x="364" y="2481.2">不支持</text>
+<text class="tbl-text" x="664" y="2481.2">Model 子类化</text>
+<line class="row-line" x1="52" y1="2492" x2="952" y2="2492"/>
+<text class="tbl-mono mono" x="64" y="2509.2" font-weight="600">自定义&#160;train_step</text>
+<text class="tbl-text" x="364" y="2509.2">需子类化 Model</text>
+<text class="tbl-text" x="664" y="2509.2">Model 子类化</text>
+<line class="row-line" x1="52" y1="2520" x2="952" y2="2520"/>
+<text class="tbl-mono mono" x="64" y="2537.2" font-weight="600">快速原型</text>
+<text class="tbl-text" x="364" y="2537.2">最简</text>
+<text class="tbl-text" x="664" y="2537.2">—</text>
+<rect class="card-bg" x="972" y="2326" width="416" height="222" rx="12"/>
+<rect class="icon-badge badge-red" x="986" y="2339" width="26" height="26" rx="8"/>
+<use class="icon icon-red" href="#i-shield" x="990" y="2343" width="18" height="18"/>
+<text class="card-title" x="1022" y="2358" font-weight="600">判断规则</text>
+<text class="card-sub-sm" x="988" y="2380">每层一个输入、一个输出 → Sequential</text>
+<text class="card-sub-sm" x="988" y="2395.8">出现第二路输入 / 输出 → Functional</text>
+<text class="card-sub-sm" x="988" y="2411.6">需要 if / loop 依赖数据 → 子类化</text>
+<text class="card-sub-sm" x="988" y="2427.4">需要共享层 → Functional</text>
+<text class="card-sub-sm" x="988" y="2443.2">只做推理封装 → 都可以</text>
+<text class="card-sub-sm" x="988" y="2459">层名冲突时给每层唯一 name</text>
+<text class="card-sub-sm" x="988" y="2474.8">拿不准时先用 plot_model 看拓扑</text>
+<text class="panel-note" x="64" y="2588">Sequential 的“简单”是拓扑简单，不是模型小；大模型只要是直线结构也能用。</text>
+<rect class="panel panel-blue" x="32" y="2626" width="1376" height="300" rx="18"/>
+<rect class="icon-badge badge-blue" x="50" y="2638" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="2651.5" text-anchor="middle" fill="var(--blue)" font-weight="700">08</text>
+<text class="panel-label label-blue" x="86" y="2653" font-weight="600">保存、导出与部署</text>
+<text class="panel-ref" x="1388" y="2653" text-anchor="end">官方 · 下一步</text>
+<rect class="card-bg" x="52" y="2676" width="323" height="170" rx="12"/>
+<rect class="icon-badge badge-blue" x="66" y="2689" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-save" x="70" y="2693" width="18" height="18"/>
+<text class="card-title" x="102" y="2708" font-weight="600">完整模型</text>
+<text class="card-sub-sm" x="68" y="2730">model.save("m.keras")</text>
+<text class="card-sub-sm" x="68" y="2745.8">keras.models.load_model(...)</text>
+<text class="card-sub-sm" x="68" y="2761.6">含结构 / 权重 / 优化器</text>
+<text class="card-sub-sm" x="68" y="2777.4">恢复后可继续训练</text>
+<text class="card-sub-sm" x="68" y="2793.2">自定义层需 custom_objects</text>
+<rect class="card-bg" x="395" y="2676" width="323" height="170" rx="12"/>
+<rect class="icon-badge badge-blue" x="409" y="2689" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-db" x="413" y="2693" width="18" height="18"/>
+<text class="card-title" x="445" y="2708" font-weight="600">只存权重</text>
+<text class="card-sub-sm" x="411" y="2730">save_weights("m.weights.h5")</text>
+<text class="card-sub-sm" x="411" y="2745.8">load_weights(...)</text>
+<text class="card-sub-sm" x="411" y="2761.6">需要相同结构</text>
+<text class="card-sub-sm" x="411" y="2777.4">适合迁移学习</text>
+<text class="card-sub-sm" x="411" y="2793.2">结构在代码里重建</text>
+<rect class="card-bg" x="738" y="2676" width="323" height="170" rx="12"/>
+<rect class="icon-badge badge-blue" x="752" y="2689" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-convert" x="756" y="2693" width="18" height="18"/>
+<text class="card-title" x="788" y="2708" font-weight="600">导出推理</text>
+<text class="card-sub-sm" x="754" y="2730">model.export("saved_model")</text>
+<text class="card-sub-sm" x="754" y="2745.8">TF Serving / TFLite</text>
+<text class="card-sub-sm" x="754" y="2761.6">只含前向图</text>
+<text class="card-sub-sm" x="754" y="2777.4">固定签名，无 Python 类</text>
+<text class="card-sub-sm" x="754" y="2793.2">不要用 load_model 读</text>
+<rect class="card-bg" x="1081" y="2676" width="323" height="170" rx="12"/>
+<rect class="icon-badge badge-blue" x="1095" y="2689" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-chip" x="1099" y="2693" width="18" height="18"/>
+<text class="card-title" x="1131" y="2708" font-weight="600">TFLite</text>
+<text class="card-sub-sm" x="1097" y="2730">固定输入 shape 最稳</text>
+<text class="card-sub-sm" x="1097" y="2745.8">float32 / int8 量化</text>
+<text class="card-sub-sm" x="1097" y="2761.6">ESP32 上用 TFLM 解释</text>
+<text class="card-sub-sm" x="1097" y="2777.4">代表数据集做校准</text>
+<text class="card-sub-sm" x="1097" y="2793.2">确认算子可转换</text>
+<text class="panel-note" x="64" y="2908">训练产物（.keras / checkpoint）与推理产物（export / TFLite）用途不同，不要混用。</text>
+<rect class="panel panel-red" x="32" y="2946" width="1376" height="300" rx="18"/>
+<rect class="icon-badge badge-red" x="50" y="2958" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="2971.5" text-anchor="middle" fill="var(--red)" font-weight="700">09</text>
+<text class="panel-label label-red" x="86" y="2973" font-weight="600">细节与坑</text>
+<text class="panel-ref" x="1388" y="2973" text-anchor="end">官方 · 边界</text>
+<circle cx="68" cy="3003" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="3006"><tspan font-weight="600" fill="var(--ink)">Input</tspan><tspan fill="var(--muted)"> 不是 Layer，不会出现在 model.layers</tspan></text>
+<circle cx="68" cy="3034" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="3037"><tspan font-weight="600" fill="var(--ink)">input_shape</tspan><tspan fill="var(--muted)"> 不含 batch；build 的 shape 含 None</tspan></text>
+<circle cx="68" cy="3065" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="3068"><tspan font-weight="600" fill="var(--ink)">没有输入 shape</tspan><tspan fill="var(--muted)"> 时 summary 没有参数行</tspan></text>
+<circle cx="68" cy="3096" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="3099"><tspan font-weight="600" fill="var(--ink)">add 的顺序</tspan><tspan fill="var(--muted)"> 就是执行顺序，不能中间插入</tspan></text>
+<circle cx="68" cy="3127" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="3130"><tspan font-weight="600" fill="var(--ink)">冻结 base</tspan><tspan fill="var(--muted)"> 后必须重新 compile 才生效</tspan></text>
+<circle cx="728" cy="3003" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="3006"><tspan font-weight="600" fill="var(--ink)">BatchNormalization</tspan><tspan fill="var(--muted)"> 冻结时要用 training=False</tspan></text>
+<circle cx="728" cy="3034" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="3037"><tspan font-weight="600" fill="var(--ink)">微调</tspan><tspan fill="var(--muted)"> 先用小学习率，别一上来就大改</tspan></text>
+<circle cx="728" cy="3065" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="3068"><tspan font-weight="600" fill="var(--ink)">Sequential</tspan><tspan fill="var(--muted)"> 无法表达分支 / 共享 / 多输出</tspan></text>
+<circle cx="728" cy="3096" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="3099"><tspan font-weight="600" fill="var(--ink)">子类化模型</tspan><tspan fill="var(--muted)"> 没有可靠的 .output，别做特征提取</tspan></text>
+<circle cx="728" cy="3127" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="3130"><tspan font-weight="600" fill="var(--ink)">TFLite</tspan><tspan fill="var(--muted)"> 导出前固定输入 shape 和 batch</tspan></text>
+<text class="panel-note" x="64" y="3228">先保证拓扑是直线，再谈性能和部署；拓扑不对，调参没有意义。</text>
+<text class="footer" x="36" y="3268">keras · Sequential 模型 · 详细内容见 Keras 官方指南 · Sequential</text>
+<text class="footer" x="1404" y="3268" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>
