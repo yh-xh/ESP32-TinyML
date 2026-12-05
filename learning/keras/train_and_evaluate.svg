@@ -52,6 +52,8 @@
 .arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
 .arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
 .arrowhead-orange { fill: var(--orange); }
+.arrowhead-purple { fill: var(--purple); }
+.arrowhead-slate { fill: var(--slate); }
 .edge-label { font-size: 8.7px; fill: var(--muted); }
 .edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
 .node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
@@ -128,6 +130,8 @@
 <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
 <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
 <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+<marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-purple"/></marker>
+<marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-slate"/></marker>
 </defs><rect class="canvas" x="0" y="0" width="1440" height="4318" rx="20"/>
 <rect x="0" y="0" width="1440" height="4318" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
 <text class="eyebrow" x="36" y="38" font-weight="600">KERAS GUIDE · 03 / 06</text>
@@ -270,17 +274,19 @@
 <rect class="card-bg" x="956" y="1014" width="432" height="266" rx="12"/>
 <rect class="icon-badge badge-green" x="970" y="1027" width="26" height="26" rx="8"/>
 <use class="icon icon-green" href="#i-layers" x="974" y="1031" width="18" height="18"/>
-<text class="card-title" x="1006" y="1046" font-weight="600">不适合标准签名的损失</text>
-<text class="card-subhead" x="972" y="1068" fill="var(--ink)" font-weight="600">在层内计算，不经过 y_true</text>
-<text class="mono card-code" x="972" y="1084.6" fill="#334155">self.add_loss(tensor)</text>
-<text class="mono card-code" x="972" y="1099.6" fill="#334155">self.add_metric(value, name, aggregation)</text>
-<text class="card-subhead" x="972" y="1114.6" fill="var(--ink)" font-weight="600">Functional 模型</text>
-<text class="mono card-code" x="972" y="1131.2" fill="#334155">model.add_loss(loss_tensor)</text>
-<text class="mono card-code" x="972" y="1146.2" fill="#334155">model.add_metric(...)</text>
-<text class="card-sub-sm" x="972" y="1161.2">模型自带 loss 时，compile 可不传 loss</text>
-<text class="card-sub-sm" x="972" y="1177">add_loss 会加到主损失 → 显示 loss 变大</text>
-<text class="card-sub-sm" x="972" y="1192.8">典型：LogisticEndpoint 内算 BCE(from_logits)</text>
-<text class="card-sub-sm" x="972" y="1208.6">add_loss 的 tensor 必须依赖模型输入</text>
+<text class="card-title" x="1006" y="1046" font-weight="600">add_loss：层上 vs 模型上</text>
+<text class="card-subhead" x="972" y="1068" fill="var(--ink)" font-weight="600">层上：写在 Layer.call 里</text>
+<text class="card-sub-sm" x="972" y="1084.6">self.add_loss(...)，损失属于该层</text>
+<text class="card-sub-sm" x="972" y="1100.4">共享层每调用一次加一次</text>
+<text class="card-subhead" x="972" y="1116.2" fill="var(--ink)" font-weight="600">模型上：写在 Model 上</text>
+<text class="card-sub-sm" x="972" y="1132.8">model.add_loss(...)，属于顶层模型</text>
+<text class="card-sub-sm" x="972" y="1148.6">适合跨分支 / 多输出组合</text>
+<text class="card-subhead" x="972" y="1164.4" fill="var(--ink)" font-weight="600">共同点</text>
+<text class="card-sub-sm" x="972" y="1181">都进 model.losses；总损失相加</text>
+<text class="card-sub-sm" x="972" y="1196.8">compile 可不传 loss（仅模型自带监督）</text>
+<text class="mono card-code" x="972" y="1212.6" fill="#334155">self.add_metric(...) / model.add_metric(...)</text>
+<text class="card-sub-sm" x="972" y="1227.6">典型：LogisticEndpoint 内算 BCE；loss 会变大</text>
+<text class="card-sub-sm" x="972" y="1243.4">add_loss 的 tensor 要依赖模型输入</text>
 <text class="panel-note" x="64" y="1298">自定义 Metric 的 4 个方法缺一不可；state 用 add_weight 创建，才能随模型保存与恢复。</text>
 <rect class="panel panel-purple" x="32" y="1332" width="1376" height="488" rx="18"/>
 <rect class="icon-badge badge-purple" x="50" y="1344" width="26" height="18" rx="5"/>
