@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1290" width="1440" height="1290" role="img" aria-label="训练与评估">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 4318" width="1440" height="4318" role="img" aria-label="训练与评估">
 <title>训练与评估示意图</title>
 <defs>
 <style>
@@ -83,6 +83,21 @@
 .table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
 .table-text { font-size: 8.7px; fill: var(--muted); }
 .table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+
+.panel-num { font-size: 8.4px; font-weight: 700; }
+.panel-ref { font-size: 8.4px; fill: var(--faint); }
+.card-subhead { font-size: 9.2px; }
+.card-code { font-size: 8.3px; }
+.diagram .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl-body { fill: #ffffff; stroke: none; }
+.tbl-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.row-line { stroke: var(--line); stroke-width: 0.7; }
+.tbl-head { font-size: 8.7px; fill: var(--slate); font-weight: 600; }
+.tbl-text { font-size: 8.55px; fill: var(--muted); }
+.tbl-mono { font-size: 8.35px; fill: var(--ink); font-weight: 600; }
+.hook-title { font-size: 8.3px; }
+.hook-arrow { font-size: 14px; }
+.node-ret { font-size: 8px; fill: var(--faint); }
 </style>
 
 <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
@@ -113,191 +128,579 @@
 <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
 <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
 <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
-</defs>
-<rect class="canvas" x="0" y="0" width="1440" height="1290" rx="20"/>
-<rect x="0" y="0" width="1440" height="1290" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="36" y="38">KERAS GUIDE · 03 / 06</text>
-<text class="title" x="36" y="78">训练与评估</text>
-<text class="subtitle" x="36" y="102">内置 compile / fit / evaluate / predict 的完整链路</text>
-<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 通俗笔记</text>
-<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 机制 → 结果</text>
-<rect class="panel panel-blue" x="32" y="130" width="1376" height="260" rx="18"/>
-<text class="panel-label label-blue" x="52" y="158">compile → fit → evaluate → predict</text>
-<rect class="node-bg node-blue" x="56" y="190" width="280" height="90" rx="10"/>
-<text class="node-title" x="196.0" y="234.0" text-anchor="middle">compile</text>
-<text class="node-sub" x="196.0" y="249.0" text-anchor="middle">optimizer / loss / metrics</text>
-<text class="panel-note" x="64" y="310">配置训练目标</text>
-<path class="connector" d="M336 235 H386" marker-end="url(#arrowBlue)"/>
-<rect class="node-bg node-blue" x="390" y="190" width="280" height="90" rx="10"/>
-<text class="node-title" x="530.0" y="234.0" text-anchor="middle">fit</text>
-<text class="node-sub" x="530.0" y="249.0" text-anchor="middle">epochs / batch / validation</text>
-<text class="panel-note" x="398" y="310">训练并返回 History</text>
-<path class="connector" d="M670 235 H720" marker-end="url(#arrowBlue)"/>
-<rect class="node-bg node-blue" x="724" y="190" width="280" height="90" rx="10"/>
-<text class="node-title" x="864.0" y="234.0" text-anchor="middle">evaluate</text>
-<text class="node-sub" x="864.0" y="249.0" text-anchor="middle">test data / batch_size</text>
-<text class="panel-note" x="732" y="310">返回 [loss, ...metrics]</text>
-<path class="connector" d="M1004 235 H1054" marker-end="url(#arrowBlue)"/>
-<rect class="node-bg node-blue" x="1058" y="190" width="280" height="90" rx="10"/>
-<text class="node-title" x="1198.0" y="234.0" text-anchor="middle">predict</text>
-<text class="node-sub" x="1198.0" y="249.0" text-anchor="middle">输入数据</text>
-<text class="panel-note" x="1066" y="310">返回预测数组</text>
-<rect class="panel panel-orange" x="32" y="410" width="680" height="240" rx="18"/>
-<text class="panel-label label-orange" x="52" y="438">输入与验证</text>
-<circle cx="59" cy="457" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="460"><tspan font-weight="600" fill="var(--ink)">输入格式</tspan> · NumPy / EagerTensor / Dataset / Sequence / 生成器</text>
-<circle cx="59" cy="483" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="486"><tspan font-weight="600" fill="var(--ink)">validation_data</tspan> · 每个 epoch 末算 val_loss / val_metrics</text>
-<circle cx="59" cy="509" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="512"><tspan font-weight="600" fill="var(--ink)">validation_split</tspan> · 仅 NumPy；打乱前取最后 x%</text>
-<circle cx="59" cy="535" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="538"><tspan font-weight="600" fill="var(--ink)">steps_per_epoch</tspan> · Dataset 不每 epoch 重置</text>
-<circle cx="59" cy="561" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="564"><tspan font-weight="600" fill="var(--ink)">sample / class weight</tspan> · NumPy 直接传；Dataset 返回三元组</text>
-<circle cx="59" cy="587" r="2.2" fill="var(--orange)"/>
-<text class="detail" x="69" y="590"><tspan font-weight="600" fill="var(--ink)">多输入输出</tspan> · list 或 dict；Dataset 返回字典元组</text>
-<rect class="panel panel-green" x="720" y="410" width="688" height="240" rx="18"/>
-<text class="panel-label label-green" x="740" y="438">回调、指标、损失</text>
-<g class="card">
-<rect class="card-bg" x="748" y="460" width="300" height="100" rx="12"/>
-<rect class="icon-badge badge-green" x="760" y="472" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-chart" x="764" y="476" width="18" height="18"/>
-<text class="card-title-sm" x="794" y="492">常用回调</text>
-<text class="card-sub-sm" x="760" y="513">EarlyStopping</text>
-<text class="card-sub-sm" x="760" y="527">ModelCheckpoint</text>
-<text class="card-sub-sm" x="760" y="541">TensorBoard / CSVLogger</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="1060" y="460" width="320" height="100" rx="12"/>
-<rect class="icon-badge badge-green" x="1072" y="472" width="26" height="26" rx="8"/>
-<use class="icon icon-green" href="#i-sliders" x="1076" y="476" width="18" height="18"/>
-<text class="card-title-sm" x="1106" y="492">指标与损失</text>
-<text class="card-sub-sm" x="1072" y="513">内置 metric</text>
-<text class="card-sub-sm" x="1072" y="527">自定义 Metric 四件套</text>
-<text class="card-sub-sm" x="1072" y="541">add_loss / add_metric</text>
-</g>
-<circle cx="751" cy="577" r="2.2" fill="var(--green)"/>
-<text class="detail" x="761" y="580"><tspan font-weight="600" fill="var(--ink)">metrics_names</tspan> · evaluate 返回值按此对应</text>
-<circle cx="751" cy="601" r="2.2" fill="var(--green)"/>
-<text class="detail" x="761" y="604"><tspan font-weight="600" fill="var(--ink)">多输出</tspan> · loss/metrics 用 dict 指定</text>
-<circle cx="751" cy="625" r="2.2" fill="var(--green)"/>
-<text class="detail" x="761" y="628"><tspan font-weight="600" fill="var(--ink)">自定义</tspan> · Loss/Metric 继承并实现 call/update_state</text>
-<rect class="panel panel-purple" x="32" y="670" width="1376" height="280" rx="18"/>
-<text class="panel-label label-purple" x="52" y="698">细节与坑</text>
-<g class="card">
-<rect class="card-bg" x="56" y="720" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="68" y="732" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-db" x="72" y="736" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="752">Dataset</text>
-<text class="card-sub-sm" x="68" y="773">已 batch 时不要再传 batch_size</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="392" y="720" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="404" y="732" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-shield" x="408" y="736" width="18" height="18"/>
-<text class="card-title-sm" x="438" y="752">validation_split</text>
-<text class="card-sub-sm" x="404" y="773">不支持 Dataset</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="728" y="720" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="740" y="732" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-target" x="744" y="736" width="18" height="18"/>
-<text class="card-title-sm" x="774" y="752">多输出损失</text>
-<text class="card-sub-sm" x="740" y="773">只传单个 loss 会应用到所有输出</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="1064" y="720" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="1076" y="732" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-layers" x="1080" y="736" width="18" height="18"/>
-<text class="card-title-sm" x="1110" y="752">add_loss</text>
-<text class="card-sub-sm" x="1076" y="773">有 add_loss 时 compile 可省略 loss</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="56" y="825" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="68" y="837" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-check" x="72" y="841" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="857">输出匹配</text>
-<text class="card-sub-sm" x="68" y="878">logits 配 from_logits=True</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="392" y="825" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="404" y="837" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-gauge" x="408" y="841" width="18" height="18"/>
-<text class="card-title-sm" x="438" y="857">性能</text>
-<text class="card-sub-sm" x="404" y="878">Dataset + steps + prefetch</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="728" y="825" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="740" y="837" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-save" x="744" y="841" width="18" height="18"/>
-<text class="card-title-sm" x="774" y="857">检查点</text>
-<text class="card-sub-sm" x="740" y="878">ModelCheckpoint 可断点续训</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="1064" y="825" width="300" height="90" rx="12"/>
-<rect class="icon-badge badge-purple" x="1076" y="837" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-chart" x="1080" y="841" width="18" height="18"/>
-<text class="card-title-sm" x="1110" y="857">TensorBoard</text>
-<text class="card-sub-sm" x="1076" y="878">monitor loss / 指标</text>
-</g>
-<text class="panel-note" x="56" y="938">fit 内部是 Python 循环 + tf.function(train_step)；自定义循环要自己补 losses/metrics</text>
-<rect class="panel panel-purple" x="32" y="970" width="1376" height="270" rx="18"/>
-<text class="panel-label label-purple" x="52" y="998">Keras 核心基类 · 组件家族</text>
-<g class="card">
-<rect class="card-bg" x="56" y="1015" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="68" y="1027" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-layers" x="72" y="1031" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="1047">keras.layers.Layer</text>
-<text class="card-sub-sm" x="68" y="1068">所有网络层的基类</text>
-<text class="card-sub-sm" x="68" y="1082">Dense / Conv / LSTM / BN / Dropout</text>
-<text class="card-sub-sm" x="68" y="1096">自定义层也继承它</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="496" y="1015" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="508" y="1027" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-net" x="512" y="1031" width="18" height="18"/>
-<text class="card-title-sm" x="542" y="1047">keras.Model / Sequential</text>
-<text class="card-sub-sm" x="508" y="1068">Sequential 是 Model 子类</text>
-<text class="card-sub-sm" x="508" y="1082">Functional 也构造 Model</text>
-<text class="card-sub-sm" x="508" y="1096">compile / fit / save</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="936" y="1015" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="948" y="1027" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-target" x="952" y="1031" width="18" height="18"/>
-<text class="card-title-sm" x="982" y="1047">keras.losses.Loss</text>
-<text class="card-sub-sm" x="948" y="1068">MSE / CategoricalCrossentropy</text>
-<text class="card-sub-sm" x="948" y="1082">也支持普通函数 (y_true, y_pred)</text>
-<text class="card-sub-sm" x="948" y="1096">compile(loss=...)</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="56" y="1125" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="68" y="1137" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-chart" x="72" y="1141" width="18" height="18"/>
-<text class="card-title-sm" x="102" y="1157">keras.metrics.Metric</text>
-<text class="card-sub-sm" x="68" y="1178">Accuracy / SparseCategoricalAccuracy</text>
-<text class="card-sub-sm" x="68" y="1192">update_state / result / reset_state</text>
-<text class="card-sub-sm" x="68" y="1206">compile(metrics=...)</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="496" y="1125" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="508" y="1137" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-sliders" x="512" y="1141" width="18" height="18"/>
-<text class="card-title-sm" x="542" y="1157">keras.optimizers.Optimizer</text>
-<text class="card-sub-sm" x="508" y="1178">Adam / SGD / RMSProp</text>
-<text class="card-sub-sm" x="508" y="1192">learning_rate / clipnorm</text>
-<text class="card-sub-sm" x="508" y="1206">apply_gradients</text>
-</g>
-<g class="card">
-<rect class="card-bg" x="936" y="1125" width="420" height="95" rx="12"/>
-<rect class="icon-badge badge-purple" x="948" y="1137" width="26" height="26" rx="8"/>
-<use class="icon icon-purple" href="#i-save" x="952" y="1141" width="18" height="18"/>
-<text class="card-title-sm" x="982" y="1157">keras.callbacks.Callback</text>
-<text class="card-sub-sm" x="948" y="1178">EarlyStopping / ModelCheckpoint</text>
-<text class="card-sub-sm" x="948" y="1192">TensorBoard / CSVLogger</text>
-<text class="card-sub-sm" x="948" y="1206">fit(callbacks=...)</text>
-</g>
-<text class="panel-note" x="56" y="1232">基类提供统一接口；训练/评估时 compile/fit 组合的就是这些组件</text>
-<text class="footer" x="36" y="1266">keras · 训练与评估 · 详细内容见 Keras 官方指南 · 训练与评估</text>
-<text class="footer" x="1404" y="1266" text-anchor="end">官方指南通俗笔记 · SVG</text>
+</defs><rect class="canvas" x="0" y="0" width="1440" height="4318" rx="20"/>
+<rect x="0" y="0" width="1440" height="4318" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38" font-weight="600">KERAS GUIDE · 03 / 06</text>
+<text class="title" x="36" y="78" font-weight="700">训练与评估</text>
+<text class="subtitle" x="36" y="102">compile / fit / evaluate / predict：从配置、训练、验证到评估与推断的完整参考</text>
+<text class="meta" x="1404" y="38" text-anchor="end">官方指南 · 全 13 节</text>
+<text class="meta" x="1404" y="56" text-anchor="end">结构随主题：概念 → 参数 → 机制 → 边界</text>
+<rect class="panel panel-blue" x="32" y="126" width="1376" height="330" rx="18"/>
+<rect class="icon-badge badge-blue" x="50" y="138" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="151.5" text-anchor="middle" fill="var(--blue)" font-weight="700">01</text>
+<text class="panel-label label-blue" x="86" y="153" font-weight="600">API 总览 · 第一个端到端示例</text>
+<text class="panel-ref" x="1388" y="153" text-anchor="end">官方 §3 · API 概述</text>
+<rect class="node-bg node-blue" x="56" y="186" width="280" height="88" rx="10"/>
+<text class="node-title" x="196" y="223" text-anchor="middle" font-weight="600">compile()</text>
+<text class="node-sub" x="196" y="240" text-anchor="middle">配置优化器 / 损失 / 指标</text>
+<text class="node-ret" x="196" y="256" text-anchor="middle">只配置，不改权重</text>
+<rect class="node-bg node-blue" x="390" y="186" width="280" height="88" rx="10"/>
+<text class="node-title" x="530" y="223" text-anchor="middle" font-weight="600">fit()</text>
+<text class="node-sub" x="530" y="240" text-anchor="middle">训练 + 验证</text>
+<text class="node-ret" x="530" y="256" text-anchor="middle">→ History</text>
+<rect class="node-bg node-blue" x="724" y="186" width="280" height="88" rx="10"/>
+<text class="node-title" x="864" y="223" text-anchor="middle" font-weight="600">evaluate()</text>
+<text class="node-sub" x="864" y="240" text-anchor="middle">测试集评估</text>
+<text class="node-ret" x="864" y="256" text-anchor="middle">→ [loss, ...metrics]</text>
+<rect class="node-bg node-blue" x="1058" y="186" width="280" height="88" rx="10"/>
+<text class="node-title" x="1198" y="223" text-anchor="middle" font-weight="600">predict()</text>
+<text class="node-sub" x="1198" y="240" text-anchor="middle">在新数据上推断</text>
+<text class="node-ret" x="1198" y="256" text-anchor="middle">→ ndarray</text>
+<path class="connector" d="M336 230 H386" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M670 230 H720" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M1004 230 H1054" marker-end="url(#arrowBlue)"/>
+<text class="panel-note" x="64" y="300">optimizer · loss · metrics · loss_weights</text>
+<text class="panel-note" x="398" y="300">epochs · batch_size · validation_data · callbacks</text>
+<text class="panel-note" x="732" y="300">batch_size · metrics_names</text>
+<text class="panel-note" x="1066" y="300">batch_size · verbose</text>
+<rect class="inner-box" x="56" y="314" width="1328" height="62" rx="10"/>
+<text class="detail" x="70" y="337" fill="var(--ink)" font-weight="600">示例模型  MNIST · Input(784) → Dense(64, relu) → Dense(64, relu) → Dense(10, softmax)</text>
+<text class="detail" x="70" y="359">数据：train 50,000 · val 10,000 · test 10,000；像素 ÷255，标签 float32。History 记录 loss / sparse_categorical_accuracy / val_loss / val_sparse_categorical_accuracy</text>
+<text class="panel-note" x="64" y="404">官方示例：RMSprop + SparseCategoricalCrossentropy + batch 64 × 2 epochs；三种模型写法共用同一套 API。</text>
+<rect class="panel panel-orange" x="32" y="476" width="1376" height="468" rx="18"/>
+<rect class="icon-badge badge-orange" x="50" y="488" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="501.5" text-anchor="middle" fill="var(--orange)" font-weight="700">02</text>
+<text class="panel-label label-orange" x="86" y="503" font-weight="600">compile() · 训练目标的全部参数</text>
+<text class="panel-ref" x="1388" y="503" text-anchor="end">官方 §4</text>
+<rect class="table-head" x="52" y="524" width="1336" height="26" rx="8"/>
+<rect class="tbl-body" x="52" y="544" width="1336" height="246" rx="8"/>
+<rect class="tbl-frame" x="52" y="524" width="1336" height="266" rx="8"/>
+<text class="tbl-head" x="64" y="541.5" font-weight="600">参数</text>
+<text class="tbl-head" x="264" y="541.5" font-weight="600">作用</text>
+<text class="tbl-head" x="784" y="541.5" font-weight="600">取值 / 说明</text>
+<text class="tbl-mono mono" x="64" y="568.2" font-weight="600">optimizer</text>
+<text class="tbl-text" x="264" y="568.2">更新权重的算法；可传实例或字符串</text>
+<text class="tbl-text" x="784" y="568.2">SGD / RMSprop / Adam / AdamW；可接学习率 schedule</text>
+<line class="row-line" x1="52" y1="580" x2="1388" y2="580"/>
+<text class="tbl-mono mono" x="64" y="598.2" font-weight="600">loss</text>
+<text class="tbl-text" x="264" y="598.2">训练目标；模型输出与标签的差异</text>
+<text class="tbl-text" x="784" y="598.2">字符串 / Loss 实例 / 函数 (y_true, y_pred)；多输出用 list / dict</text>
+<line class="row-line" x1="52" y1="610" x2="1388" y2="610"/>
+<text class="tbl-mono mono" x="64" y="628.2" font-weight="600">metrics</text>
+<text class="tbl-text" x="264" y="628.2">监控指标；不参与梯度更新</text>
+<text class="tbl-text" x="784" y="628.2">列表；evaluate 返回值按 model.metrics_names 对应</text>
+<line class="row-line" x1="52" y1="640" x2="1388" y2="640"/>
+<text class="tbl-mono mono" x="64" y="658.2" font-weight="600">loss_weights</text>
+<text class="tbl-text" x="264" y="658.2">多输出时各损失对总损失的权重</text>
+<text class="tbl-text" x="784" y="658.2">list / dict，如 {"score": 2.0, "class": 1.0}</text>
+<line class="row-line" x1="52" y1="670" x2="1388" y2="670"/>
+<text class="tbl-mono mono" x="64" y="688.2" font-weight="600">weighted_metrics</text>
+<text class="tbl-text" x="264" y="688.2">用 sample_weight 加权的指标</text>
+<text class="tbl-text" x="784" y="688.2">与 metrics 分开配置；评估时乘样本权重</text>
+<line class="row-line" x1="52" y1="700" x2="1388" y2="700"/>
+<text class="tbl-mono mono" x="64" y="718.2" font-weight="600">run_eagerly</text>
+<text class="tbl-text" x="264" y="718.2">关闭 tf.function，逐步 eager 执行</text>
+<text class="tbl-text" x="784" y="718.2">调试用，速度慢；默认 False</text>
+<line class="row-line" x1="52" y1="730" x2="1388" y2="730"/>
+<text class="tbl-mono mono" x="64" y="748.2" font-weight="600">jit_compile</text>
+<text class="tbl-text" x="264" y="748.2">用 XLA 编译整个训练步骤</text>
+<text class="tbl-text" x="784" y="748.2">"auto" / True；部分算子不支持 XLA</text>
+<line class="row-line" x1="52" y1="760" x2="1388" y2="760"/>
+<text class="tbl-mono mono" x="64" y="778.2" font-weight="600">steps_per_execution</text>
+<text class="tbl-text" x="264" y="778.2">一次 tf.function 调用执行多个 batch</text>
+<text class="tbl-text" x="784" y="778.2">减少 Python 开销；默认 1</text>
+<rect class="card-bg" x="52" y="808" width="432" height="104" rx="12"/>
+<rect class="icon-badge badge-orange" x="66" y="821" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-sliders" x="70" y="825" width="18" height="18"/>
+<text class="card-title" x="102" y="840" font-weight="600">先查内置</text>
+<text class="card-sub-sm" x="68" y="862">optimizer：SGD(momentum) / RMSprop / Adam</text>
+<text class="card-sub-sm" x="68" y="877.8">loss：MSE / KLDivergence / CosineSimilarity</text>
+<text class="card-sub-sm" x="68" y="893.6">metrics：AUC / Precision / Recall / Accuracy</text>
+<rect class="card-bg" x="504" y="808" width="432" height="104" rx="12"/>
+<rect class="icon-badge badge-orange" x="518" y="821" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-terminal" x="522" y="825" width="18" height="18"/>
+<text class="card-title" x="554" y="840" font-weight="600">字符串简写</text>
+<text class="mono card-code" x="520" y="862" fill="#334155">compile(optimizer="rmsprop")</text>
+<text class="mono card-code" x="520" y="877" fill="#334155">loss="sparse_categorical_crossentropy"</text>
+<text class="card-sub-sm" x="520" y="892">与传实例完全等价；metrics 传列表</text>
+<rect class="card-bg" x="956" y="808" width="432" height="104" rx="12"/>
+<rect class="icon-badge badge-orange" x="970" y="821" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-shield" x="974" y="825" width="18" height="18"/>
+<text class="card-title" x="1006" y="840" font-weight="600">validation_split 自动留出</text>
+<text class="card-sub-sm" x="972" y="862">仅 NumPy；0 &lt; x &lt; 1</text>
+<text class="card-sub-sm" x="972" y="877.8">打乱前取最后 x%，不是随机抽样</text>
+<text class="card-sub-sm" x="972" y="893.6">Dataset 不支持 → 改用 validation_data</text>
+<text class="panel-note" x="64" y="932">compile 只登记配置；真正的前向、反向和参数更新发生在 fit 内部。</text>
+<rect class="panel panel-green" x="32" y="964" width="1376" height="348" rx="18"/>
+<rect class="icon-badge badge-green" x="50" y="976" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="989.5" text-anchor="middle" fill="var(--green)" font-weight="700">03</text>
+<text class="panel-label label-green" x="86" y="991" font-weight="600">自定义损失与指标 · 三种扩展点</text>
+<text class="panel-ref" x="1388" y="991" text-anchor="end">官方 §4.2–4.4</text>
+<rect class="card-bg" x="52" y="1014" width="432" height="266" rx="12"/>
+<rect class="icon-badge badge-green" x="66" y="1027" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-target" x="70" y="1031" width="18" height="18"/>
+<text class="card-title" x="102" y="1046" font-weight="600">自定义损失</text>
+<text class="card-subhead" x="68" y="1068" fill="var(--ink)" font-weight="600">两种写法</text>
+<text class="card-sub-sm" x="68" y="1084.6">① 普通函数 (y_true, y_pred) → 标量</text>
+<text class="mono card-code" x="68" y="1100.4" fill="#334155">   compile(loss=custom_mse)</text>
+<text class="card-sub-sm" x="68" y="1115.4">② 继承 keras.losses.Loss</text>
+<text class="mono card-code" x="68" y="1131.2" fill="#334155">__init__(...)：保存超参数</text>
+<text class="mono card-code" x="68" y="1146.2" fill="#334155">call(y_true, y_pred)：计算损失</text>
+<text class="mono card-code" x="68" y="1161.2" fill="#334155">compile(loss=CustomMSE(0.1))</text>
+<text class="card-subhead" x="68" y="1176.2" fill="var(--ink)" font-weight="600">示例 CustomMSE</text>
+<text class="card-sub-sm" x="68" y="1192.8">MSE + λ · mean((0.5 - y_pred)²)</text>
+<text class="card-sub-sm" x="68" y="1208.6">抑制过度自信，可能缓解过拟合</text>
+<text class="card-sub-sm" x="68" y="1224.4">注意：用 MSE 时标签要 one-hot</text>
+<text class="card-sub-sm" x="68" y="1240.2">子类化便于复用；reduction 控制 SUM / 平均</text>
+<rect class="card-bg" x="504" y="1014" width="432" height="266" rx="12"/>
+<rect class="icon-badge badge-green" x="518" y="1027" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-chart" x="522" y="1031" width="18" height="18"/>
+<text class="card-title" x="554" y="1046" font-weight="600">自定义指标</text>
+<text class="card-subhead" x="520" y="1068" fill="var(--ink)" font-weight="600">继承 keras.metrics.Metric</text>
+<text class="mono card-code" x="520" y="1084.6" fill="#334155">__init__：add_weight 建状态</text>
+<text class="mono card-code" x="520" y="1099.6" fill="#334155">update_state(y_true, y_pred, w)</text>
+<text class="mono card-code" x="520" y="1114.6" fill="#334155">result()：由状态算最终值</text>
+<text class="mono card-code" x="520" y="1129.6" fill="#334155">reset_state()：重置状态</text>
+<text class="card-subhead" x="520" y="1144.6" fill="var(--ink)" font-weight="600">为什么拆成状态 + 结果</text>
+<text class="card-sub-sm" x="520" y="1161.2">指标可能很贵，只在需要时计算</text>
+<text class="card-sub-sm" x="520" y="1177">每个 epoch 开始自动 reset_state</text>
+<text class="card-sub-sm" x="520" y="1192.8">状态用 add_weight 建，才会被追踪</text>
+<text class="card-sub-sm" x="520" y="1208.6">metrics=[CategoricalTruePositives()]</text>
+<text class="card-sub-sm" x="520" y="1224.4">指标不参与梯度；update_state 要处理 sample_weight</text>
+<rect class="card-bg" x="956" y="1014" width="432" height="266" rx="12"/>
+<rect class="icon-badge badge-green" x="970" y="1027" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-layers" x="974" y="1031" width="18" height="18"/>
+<text class="card-title" x="1006" y="1046" font-weight="600">不适合标准签名的损失</text>
+<text class="card-subhead" x="972" y="1068" fill="var(--ink)" font-weight="600">在层内计算，不经过 y_true</text>
+<text class="mono card-code" x="972" y="1084.6" fill="#334155">self.add_loss(tensor)</text>
+<text class="mono card-code" x="972" y="1099.6" fill="#334155">self.add_metric(value, name, aggregation)</text>
+<text class="card-subhead" x="972" y="1114.6" fill="var(--ink)" font-weight="600">Functional 模型</text>
+<text class="mono card-code" x="972" y="1131.2" fill="#334155">model.add_loss(loss_tensor)</text>
+<text class="mono card-code" x="972" y="1146.2" fill="#334155">model.add_metric(...)</text>
+<text class="card-sub-sm" x="972" y="1161.2">模型自带 loss 时，compile 可不传 loss</text>
+<text class="card-sub-sm" x="972" y="1177">add_loss 会加到主损失 → 显示 loss 变大</text>
+<text class="card-sub-sm" x="972" y="1192.8">典型：LogisticEndpoint 内算 BCE(from_logits)</text>
+<text class="card-sub-sm" x="972" y="1208.6">add_loss 的 tensor 必须依赖模型输入</text>
+<text class="panel-note" x="64" y="1298">自定义 Metric 的 4 个方法缺一不可；state 用 add_weight 创建，才能随模型保存与恢复。</text>
+<rect class="panel panel-purple" x="32" y="1332" width="1376" height="488" rx="18"/>
+<rect class="icon-badge badge-purple" x="50" y="1344" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1357.5" text-anchor="middle" fill="var(--purple)" font-weight="700">04</text>
+<text class="panel-label label-purple" x="86" y="1359" font-weight="600">fit() · 训练机制与参数</text>
+<text class="panel-ref" x="1388" y="1359" text-anchor="end">官方 §3 / §5</text>
+<rect class="card-bg" x="52" y="1382" width="600" height="200" rx="12"/>
+<text class="card-title-sm" x="68" y="1408" font-weight="600">fit() 内部：epoch × batch 双层循环</text>
+<rect class="lane-bg" x="76" y="1438" width="92" height="44" rx="8"/>
+<text class="node-title" x="122" y="1458" text-anchor="middle" font-weight="600">数据</text>
+<text class="node-sub" x="122" y="1473" text-anchor="middle">数组 / Dataset</text>
+<rect class="lane-bg" x="196" y="1438" width="104" height="44" rx="8"/>
+<text class="node-title" x="248" y="1458" text-anchor="middle" font-weight="600">取 batch</text>
+<text class="node-sub" x="248" y="1473" text-anchor="middle">shuffle · batch</text>
+<rect class="lane-bg" x="328" y="1438" width="124" height="44" rx="8"/>
+<text class="node-title" x="390" y="1458" text-anchor="middle" font-weight="600">train_step</text>
+<text class="node-sub" x="390" y="1473" text-anchor="middle">tf.function</text>
+<rect class="lane-bg" x="480" y="1438" width="148" height="44" rx="8"/>
+<text class="node-title" x="554" y="1458" text-anchor="middle" font-weight="600">梯度 + 更新</text>
+<text class="node-sub" x="554" y="1473" text-anchor="middle">optimizer.apply_gradients</text>
+<path class="connector" d="M168 1460 H192" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M300 1460 H324" marker-end="url(#arrowBlue)"/>
+<path class="connector" d="M452 1460 H476" marker-end="url(#arrowBlue)"/>
+<path class="feedback" d="M554 1482 V1510 H122 V1486" marker-end="url(#arrowRed)"/>
+<text class="edge-label-red" x="338" y="1499" text-anchor="middle">下一个 batch / epoch</text>
+<text class="card-sub-sm" x="68" y="1524">每个 epoch 末：验证集前向 → val_loss / val_metrics</text>
+<text class="card-sub-sm" x="68" y="1542">→ 写入 History；train_step 被 tf.function 包成一张图</text>
+<text class="card-sub-sm" x="68" y="1560">run_eagerly=True 可关闭图模式，逐步调试</text>
+<rect class="card-bg" x="52" y="1598" width="600" height="96" rx="12"/>
+<text class="card-title-sm" x="68" y="1620" font-weight="600">fit() 返回 History</text>
+<text class="mono card-code" x="68" y="1642" fill="#334155">history.history = {'loss': [...], 'sparse_categorical_accuracy': [...],</text>
+<text class="mono card-code" x="68" y="1660" fill="#334155">                   'val_loss': [...], 'val_sparse_categorical_accuracy': [...]}</text>
+<text class="card-sub-sm" x="68" y="1680">键名 = 损失名 / 指标名；验证集自动加 val_ 前缀</text>
+<text class="panel-note" x="64" y="1724">History 可直接画曲线；回调里的 logs 拿到的是同一份数值。</text>
+<rect class="table-head" x="668" y="1382" width="720" height="26" rx="8"/>
+<rect class="tbl-body" x="668" y="1402" width="720" height="330" rx="8"/>
+<rect class="tbl-frame" x="668" y="1382" width="720" height="350" rx="8"/>
+<text class="tbl-head" x="680" y="1399.5" font-weight="600">fit 参数</text>
+<text class="tbl-head" x="830" y="1399.5" font-weight="600">行为 / 边界</text>
+<text class="tbl-mono mono" x="680" y="1424.7" font-weight="600">x / y</text>
+<text class="tbl-text" x="830" y="1424.7">NumPy、EagerTensor、Dataset、DataFrame、生成器、Sequence</text>
+<line class="row-line" x1="668" y1="1435" x2="1388" y2="1435"/>
+<text class="tbl-mono mono" x="680" y="1451.7" font-weight="600">batch_size</text>
+<text class="tbl-text" x="830" y="1451.7">每步样本数；Dataset 已分批时不要再传</text>
+<line class="row-line" x1="668" y1="1462" x2="1388" y2="1462"/>
+<text class="tbl-mono mono" x="680" y="1478.7" font-weight="600">epochs</text>
+<text class="tbl-text" x="830" y="1478.7">完整遍历数据集的轮数</text>
+<line class="row-line" x1="668" y1="1489" x2="1388" y2="1489"/>
+<text class="tbl-mono mono" x="680" y="1505.7" font-weight="600">shuffle</text>
+<text class="tbl-text" x="830" y="1505.7">是否打乱；NumPy 默认 True，Dataset 要自己 .shuffle()</text>
+<line class="row-line" x1="668" y1="1516" x2="1388" y2="1516"/>
+<text class="tbl-mono mono" x="680" y="1532.7" font-weight="600">steps_per_epoch</text>
+<text class="tbl-text" x="830" y="1532.7">每轮 batch 数；设了之后 Dataset 不每轮重置</text>
+<line class="row-line" x1="668" y1="1543" x2="1388" y2="1543"/>
+<text class="tbl-mono mono" x="680" y="1559.7" font-weight="600">initial_epoch</text>
+<text class="tbl-text" x="830" y="1559.7">从第几轮继续训练（断点续训）</text>
+<line class="row-line" x1="668" y1="1570" x2="1388" y2="1570"/>
+<text class="tbl-mono mono" x="680" y="1586.7" font-weight="600">validation_data</text>
+<text class="tbl-text" x="830" y="1586.7">(x_val, y_val) 或 Dataset；每轮末评估</text>
+<line class="row-line" x1="668" y1="1597" x2="1388" y2="1597"/>
+<text class="tbl-mono mono" x="680" y="1613.7" font-weight="600">validation_split</text>
+<text class="tbl-text" x="830" y="1613.7">仅 NumPy；打乱前取最后 x%；Dataset 不支持</text>
+<line class="row-line" x1="668" y1="1624" x2="1388" y2="1624"/>
+<text class="tbl-mono mono" x="680" y="1640.7" font-weight="600">validation_steps</text>
+<text class="tbl-text" x="830" y="1640.7">验证时只用前 N 个 batch</text>
+<line class="row-line" x1="668" y1="1651" x2="1388" y2="1651"/>
+<text class="tbl-mono mono" x="680" y="1667.7" font-weight="600">verbose</text>
+<text class="tbl-text" x="830" y="1667.7">0 静默 / 1 进度条 / 2 每轮一行</text>
+<line class="row-line" x1="668" y1="1678" x2="1388" y2="1678"/>
+<text class="tbl-mono mono" x="680" y="1694.7" font-weight="600">callbacks</text>
+<text class="tbl-text" x="830" y="1694.7">回调列表；见 07 回调系统</text>
+<line class="row-line" x1="668" y1="1705" x2="1388" y2="1705"/>
+<text class="tbl-mono mono" x="680" y="1721.7" font-weight="600">class_weight</text>
+<text class="tbl-text" x="830" y="1721.7">类别权重字典；样本权重用 sample_weight（Dataset 传三元组）</text>
+<text class="panel-note" x="680" y="1754">所有参数最终都进同一个训练循环；validation_* 只在每轮末额外跑一次前向。</text>
+<rect class="panel panel-slate" x="32" y="1840" width="1376" height="380" rx="18"/>
+<rect class="icon-badge badge-slate" x="50" y="1852" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1865.5" text-anchor="middle" fill="var(--slate)" font-weight="700">05</text>
+<text class="panel-label label-slate" x="86" y="1867" font-weight="600">输入格式与数据管道</text>
+<text class="panel-ref" x="1388" y="1867" text-anchor="end">官方 §5–7</text>
+<rect class="card-bg" x="52" y="1890" width="432" height="300" rx="12"/>
+<rect class="icon-badge badge-slate" x="66" y="1903" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-db" x="70" y="1907" width="18" height="18"/>
+<text class="card-title" x="102" y="1922" font-weight="600">输入格式怎么选</text>
+<text class="card-subhead" x="68" y="1944" fill="var(--ink)" font-weight="600">NumPy</text>
+<text class="card-sub-sm" x="68" y="1960.6">小数据，全部能放进内存</text>
+<text class="card-subhead" x="68" y="1976.4" fill="var(--ink)" font-weight="600">tf.data.Dataset</text>
+<text class="card-sub-sm" x="68" y="1993">大数据、分布式、复杂管道</text>
+<text class="card-subhead" x="68" y="2008.8" fill="var(--ink)" font-weight="600">keras.utils.Sequence</text>
+<text class="card-sub-sm" x="68" y="2025.4">大数据 + 大量 Python 预处理</text>
+<text class="card-subhead" x="68" y="2041.2" fill="var(--ink)" font-weight="600">其他</text>
+<text class="card-sub-sm" x="68" y="2057.8">Pandas DataFrame / 生成器 (x, y)</text>
+<text class="card-sub-sm" x="68" y="2073.6">生成器可无限产出，配合 steps_per_epoch</text>
+<text class="card-sub-sm" x="68" y="2089.4">装得下 → NumPy；要并行 / 预取 → Dataset</text>
+<text class="card-sub-sm" x="68" y="2105.2">Sequence 可配 workers 多进程</text>
+<text class="card-sub-sm" x="68" y="2121">生成器适合流式数据；需 steps_per_epoch</text>
+<rect class="card-bg" x="504" y="1890" width="432" height="300" rx="12"/>
+<rect class="icon-badge badge-slate" x="518" y="1903" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-cube" x="522" y="1907" width="18" height="18"/>
+<text class="card-title" x="554" y="1922" font-weight="600">tf.data 关键语义</text>
+<text class="card-subhead" x="520" y="1944" fill="var(--ink)" font-weight="600">标准管道</text>
+<text class="mono card-code" x="520" y="1960.6" fill="#334155">ds.shuffle(1024).batch(64)</text>
+<text class="card-sub-sm" x="520" y="1975.6">已 batch → 不再传 batch_size</text>
+<text class="card-sub-sm" x="520" y="1991.4">默认每轮重置，可重复使用</text>
+<text class="card-subhead" x="520" y="2007.2" fill="var(--ink)" font-weight="600">steps_per_epoch=100</text>
+<text class="card-sub-sm" x="520" y="2023.8">每轮只取 100 批，且不重置</text>
+<text class="card-sub-sm" x="520" y="2039.6">继续取后续数据；取完要 .repeat()</text>
+<text class="card-subhead" x="520" y="2055.4" fill="var(--ink)" font-weight="600">验证集</text>
+<text class="card-sub-sm" x="520" y="2072">validation_steps 只取前 N 批</text>
+<text class="card-sub-sm" x="520" y="2087.8">验证 Dataset 每轮重置</text>
+<text class="card-sub-sm" x="520" y="2103.6">不支持 validation_split</text>
+<text class="card-sub-sm" x="520" y="2119.4">prefetch / cache / map 都在 Dataset 管道里做</text>
+<text class="card-sub-sm" x="520" y="2135.2">batch_size 与 Dataset.batch 二选一</text>
+<text class="card-sub-sm" x="520" y="2151">shuffle 的 buffer_size 要足够大</text>
+<rect class="card-bg" x="956" y="1890" width="432" height="300" rx="12"/>
+<rect class="icon-badge badge-slate" x="970" y="1903" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-layers" x="974" y="1907" width="18" height="18"/>
+<text class="card-title" x="1006" y="1922" font-weight="600">keras.utils.Sequence</text>
+<text class="card-subhead" x="972" y="1944" fill="var(--ink)" font-weight="600">必须实现</text>
+<text class="mono card-code" x="972" y="1960.6" fill="#334155">__len__() → 批次数</text>
+<text class="mono card-code" x="972" y="1975.6" fill="#334155">__getitem__(idx) → 一个 batch</text>
+<text class="card-subhead" x="972" y="1990.6" fill="var(--ink)" font-weight="600">可选</text>
+<text class="mono card-code" x="972" y="2007.2" fill="#334155">on_epoch_end() → 打乱 / 更新状态</text>
+<text class="card-subhead" x="972" y="2022.2" fill="var(--ink)" font-weight="600">特点</text>
+<text class="card-sub-sm" x="972" y="2038.8">支持多进程，fit(shuffle=True) 可打乱</text>
+<text class="card-sub-sm" x="972" y="2054.6">预处理可以完全用 Python / NumPy</text>
+<text class="card-sub-sm" x="972" y="2070.4">适合大数据 + 重 Python 预处理</text>
+<text class="card-sub-sm" x="972" y="2086.2">示例：CIFAR10Sequence 读文件并 resize</text>
+<text class="card-sub-sm" x="972" y="2102">fit(sequence, epochs=10)</text>
+<text class="card-sub-sm" x="972" y="2117.8">shuffle=True 由 fit 控制取批顺序</text>
+<text class="card-sub-sm" x="972" y="2133.6">on_epoch_end 里改 self.indexes</text>
+<text class="card-sub-sm" x="972" y="2149.4">workers / use_multiprocessing 控制并行</text>
+<text class="panel-note" x="64" y="2202">Dataset 不理解“样本索引”，所以 validation_split 不可用；需要验证集时显式切分或另建 Dataset。</text>
+<rect class="panel panel-orange" x="32" y="2240" width="1376" height="400" rx="18"/>
+<rect class="icon-badge badge-orange" x="50" y="2252" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="2265.5" text-anchor="middle" fill="var(--orange)" font-weight="700">06</text>
+<text class="panel-label label-orange" x="86" y="2267" font-weight="600">样本加权与多输入 / 多输出</text>
+<text class="panel-ref" x="1388" y="2267" text-anchor="end">官方 §8–9</text>
+<rect class="card-bg" x="52" y="2290" width="656" height="316" rx="12"/>
+<rect class="icon-badge badge-orange" x="66" y="2303" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-sliders" x="70" y="2307" width="18" height="18"/>
+<text class="card-title" x="102" y="2322" font-weight="600">类权重与样本权重</text>
+<text class="card-subhead" x="68" y="2344" fill="var(--ink)" font-weight="600">class_weight（按类别）</text>
+<text class="card-sub-sm" x="68" y="2360.6">dict：{类索引: 权重}；类别不平衡时用</text>
+<text class="card-sub-sm" x="68" y="2376.4">例：class 0 样本只有 class 1 的一半</text>
+<text class="mono card-code" x="68" y="2392.2" fill="#334155">class_weight={0: 1.0, 1: 0.5}</text>
+<text class="card-subhead" x="68" y="2407.2" fill="var(--ink)" font-weight="600">sample_weight（按样本）</text>
+<text class="card-sub-sm" x="68" y="2423.8">长度 = 样本数的一维数组</text>
+<text class="card-sub-sm" x="68" y="2439.6">权重 1 / 0 可当损失掩码，丢弃部分样本</text>
+<text class="card-sub-sm" x="68" y="2455.4">Dataset 必须返回 (x, y, sample_weight) 三元组</text>
+<text class="card-subhead" x="68" y="2471.2" fill="var(--ink)" font-weight="600">作用方式</text>
+<text class="card-sub-sm" x="68" y="2487.8">样本 loss × 权重，再在 batch 内求平均</text>
+<text class="card-sub-sm" x="68" y="2503.6">验证集传三元组时，指标同样加权</text>
+<text class="card-sub-sm" x="68" y="2519.4">权重乘进 loss，不复制样本</text>
+<text class="card-sub-sm" x="68" y="2535.2">class_weight 只对分类标签有意义</text>
+<text class="card-sub-sm" x="68" y="2551">sample_weight 形状要与 y 对齐</text>
+<text class="card-sub-sm" x="68" y="2566.8">class_weight 只作用于训练</text>
+<rect class="card-bg" x="724" y="2290" width="664" height="316" rx="12"/>
+<rect class="icon-badge badge-orange" x="738" y="2303" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-net" x="742" y="2307" width="18" height="18"/>
+<text class="card-title" x="774" y="2322" font-weight="600">多输入 / 多输出</text>
+<text class="card-subhead" x="740" y="2344" fill="var(--ink)" font-weight="600">示例结构</text>
+<text class="card-sub-sm" x="740" y="2360.6">图像 (32,32,3) → Conv2D → GlobalMaxPool</text>
+<text class="card-sub-sm" x="740" y="2376.4">序列 (None,10) → Conv1D → GlobalMaxPool</text>
+<text class="card-sub-sm" x="740" y="2392.2">两路拼接 → score_output(1) + class_output(5)</text>
+<text class="card-subhead" x="740" y="2408" fill="var(--ink)" font-weight="600">传数据</text>
+<text class="card-sub-sm" x="740" y="2424.6">list：[img_data, ts_data] / [score_targets, class_targets]</text>
+<text class="card-sub-sm" x="740" y="2440.4">dict：按输入 / 输出名传，输出多时推荐</text>
+<text class="card-subhead" x="740" y="2456.2" fill="var(--ink)" font-weight="600">配 loss / metrics</text>
+<text class="card-sub-sm" x="740" y="2472.8">loss 列表与输出一一对应，或 dict 按输出名</text>
+<text class="card-sub-sm" x="740" y="2488.6">只传一个 loss → 广播到所有输出（常不是本意）</text>
+<text class="card-sub-sm" x="740" y="2504.4">loss_weights 调整各输出贡献；只用预测的输出可设 None</text>
+<text class="card-sub-sm" x="740" y="2520.2">metrics 可用嵌套 list / dict</text>
+<text class="card-sub-sm" x="740" y="2536">Dataset 返回 ({输入}, {输出}) 二元组</text>
+<text class="card-sub-sm" x="740" y="2551.8">输出命名后，loss / metrics / weights 都能按名配</text>
+<text class="card-sub-sm" x="740" y="2567.6">evaluate 会返回每个输出的 loss</text>
+<text class="panel-note" x="64" y="2622">多输出时优先给每个输出命名并用 dict 配置；超过 2 个输出几乎必须这么做。</text>
+<rect class="panel panel-green" x="32" y="2660" width="1376" height="500" rx="18"/>
+<rect class="icon-badge badge-green" x="50" y="2672" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="2685.5" text-anchor="middle" fill="var(--green)" font-weight="700">07</text>
+<text class="panel-label label-green" x="86" y="2687" font-weight="600">回调系统 · 生命周期与内置回调</text>
+<text class="panel-ref" x="1388" y="2687" text-anchor="end">官方 §10–11</text>
+<rect class="node-bg node-green" x="52" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="140" y="2733" text-anchor="middle" font-weight="600">on_train_begin</text>
+<text class="node-sub" x="140" y="2754" text-anchor="middle">训练开始</text>
+<text class="node-sub" x="140" y="2772" text-anchor="middle" fill="var(--faint)">初始化资源</text>
+<text class="hook-arrow" x="235" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="240" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="328" y="2733" text-anchor="middle" font-weight="600">on_epoch_begin</text>
+<text class="node-sub" x="328" y="2754" text-anchor="middle">每轮开始</text>
+<text class="node-sub" x="328" y="2772" text-anchor="middle" fill="var(--faint)">可调 lr / 数据顺序</text>
+<text class="hook-arrow" x="423" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="428" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="516" y="2733" text-anchor="middle" font-weight="600">on_train_batch_begin</text>
+<text class="node-sub" x="516" y="2754" text-anchor="middle">每批开始</text>
+<text class="node-sub" x="516" y="2772" text-anchor="middle" fill="var(--faint)">按 batch 计数</text>
+<text class="hook-arrow" x="611" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="616" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="704" y="2733" text-anchor="middle" font-weight="600">on_train_batch_end</text>
+<text class="node-sub" x="704" y="2754" text-anchor="middle">每批结束</text>
+<text class="node-sub" x="704" y="2772" text-anchor="middle" fill="var(--faint)">logs["loss"]</text>
+<text class="hook-arrow" x="799" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="804" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="892" y="2733" text-anchor="middle" font-weight="600">on_validation_batch_end</text>
+<text class="node-sub" x="892" y="2754" text-anchor="middle">验证批结束</text>
+<text class="node-sub" x="892" y="2772" text-anchor="middle" fill="var(--faint)">val_loss / val_metrics</text>
+<text class="hook-arrow" x="987" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="992" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="1080" y="2733" text-anchor="middle" font-weight="600">on_epoch_end</text>
+<text class="node-sub" x="1080" y="2754" text-anchor="middle">每轮结束</text>
+<text class="node-sub" x="1080" y="2772" text-anchor="middle" fill="var(--faint)">可改 optimizer.lr</text>
+<text class="hook-arrow" x="1175" y="2757" text-anchor="middle" fill="var(--faint)">›</text>
+<rect class="node-bg node-green" x="1180" y="2710" width="176" height="84" rx="10"/>
+<text class="hook-title mono" x="1268" y="2733" text-anchor="middle" font-weight="600">on_train_end</text>
+<text class="node-sub" x="1268" y="2754" text-anchor="middle">训练结束</text>
+<text class="node-sub" x="1268" y="2772" text-anchor="middle" fill="var(--faint)">收尾 / 保存</text>
+<rect class="table-head" x="52" y="2814" width="900" height="26" rx="8"/>
+<rect class="tbl-body" x="52" y="2834" width="900" height="258" rx="8"/>
+<rect class="tbl-frame" x="52" y="2814" width="900" height="278" rx="8"/>
+<text class="tbl-head" x="64" y="2831.5" font-weight="600">内置回调</text>
+<text class="tbl-head" x="254" y="2831.5" font-weight="600">作用</text>
+<text class="tbl-head" x="634" y="2831.5" font-weight="600">关键参数</text>
+<text class="tbl-mono mono" x="64" y="2857.2" font-weight="600">EarlyStopping</text>
+<text class="tbl-text" x="254" y="2857.2">验证指标不再改善时停止训练</text>
+<text class="tbl-text" x="634" y="2857.2">monitor / min_delta / patience</text>
+<line class="row-line" x1="52" y1="2868" x2="952" y2="2868"/>
+<text class="tbl-mono mono" x="64" y="2885.2" font-weight="600">ModelCheckpoint</text>
+<text class="tbl-text" x="254" y="2885.2">定期保存，或只保存最优模型</text>
+<text class="tbl-text" x="634" y="2885.2">filepath / save_best_only / save_freq</text>
+<line class="row-line" x1="52" y1="2896" x2="952" y2="2896"/>
+<text class="tbl-mono mono" x="64" y="2913.2" font-weight="600">TensorBoard</text>
+<text class="tbl-text" x="254" y="2913.2">写日志，浏览器里看曲线</text>
+<text class="tbl-text" x="634" y="2913.2">log_dir / histogram_freq / update_freq</text>
+<line class="row-line" x1="52" y1="2924" x2="952" y2="2924"/>
+<text class="tbl-mono mono" x="64" y="2941.2" font-weight="600">CSVLogger</text>
+<text class="tbl-text" x="254" y="2941.2">把每轮指标写入 CSV</text>
+<text class="tbl-text" x="634" y="2941.2">filename / separator / append</text>
+<line class="row-line" x1="52" y1="2952" x2="952" y2="2952"/>
+<text class="tbl-mono mono" x="64" y="2969.2" font-weight="600">ReduceLROnPlateau</text>
+<text class="tbl-text" x="254" y="2969.2">指标停滞时降低学习率</text>
+<text class="tbl-text" x="634" y="2969.2">monitor / factor / patience</text>
+<line class="row-line" x1="52" y1="2980" x2="952" y2="2980"/>
+<text class="tbl-mono mono" x="64" y="2997.2" font-weight="600">LearningRateScheduler</text>
+<text class="tbl-text" x="254" y="2997.2">按 epoch 调学习率</text>
+<text class="tbl-text" x="634" y="2997.2">schedule(epoch, lr)</text>
+<line class="row-line" x1="52" y1="3008" x2="952" y2="3008"/>
+<text class="tbl-mono mono" x="64" y="3025.2" font-weight="600">LambdaCallback</text>
+<text class="tbl-text" x="254" y="3025.2">用函数快速写小回调</text>
+<text class="tbl-text" x="634" y="3025.2">on_epoch_end=...</text>
+<line class="row-line" x1="52" y1="3036" x2="952" y2="3036"/>
+<text class="tbl-mono mono" x="64" y="3053.2" font-weight="600">BackupAndRestore</text>
+<text class="tbl-text" x="254" y="3053.2">中断后自动恢复训练</text>
+<text class="tbl-text" x="634" y="3053.2">backup_dir</text>
+<line class="row-line" x1="52" y1="3064" x2="952" y2="3064"/>
+<text class="tbl-mono mono" x="64" y="3081.2" font-weight="600">TerminateOnNaN</text>
+<text class="tbl-text" x="254" y="3081.2">loss 变成 NaN 时立即停止</text>
+<text class="tbl-text" x="634" y="3081.2">—</text>
+<rect class="card-bg" x="972" y="2814" width="416" height="278" rx="12"/>
+<rect class="icon-badge badge-green" x="986" y="2827" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-terminal" x="990" y="2831" width="18" height="18"/>
+<text class="card-title" x="1022" y="2846" font-weight="600">自定义回调</text>
+<text class="card-subhead" x="988" y="2868" fill="var(--ink)" font-weight="600">继承 keras.callbacks.Callback</text>
+<text class="mono card-code" x="988" y="2884.6" fill="#334155">class LossHistory(Callback):</text>
+<text class="mono card-code" x="988" y="2899.6" fill="#334155">  on_train_begin(self, logs)</text>
+<text class="mono card-code" x="988" y="2914.6" fill="#334155">  on_batch_end(self, batch, logs)</text>
+<text class="card-sub-sm" x="988" y="2929.6">self.model 可访问关联模型</text>
+<text class="card-sub-sm" x="988" y="2945.4">logs 是 dict，batch 级只有部分键</text>
+<text class="card-sub-sm" x="988" y="2961.2">可在 on_epoch_end 修改 optimizer.lr</text>
+<text class="card-sub-sm" x="988" y="2977">evaluate / predict 也会触发 on_test_* /</text>
+<text class="card-sub-sm" x="988" y="2992.8">on_predict_* 系列钩子</text>
+<text class="card-sub-sm" x="988" y="3008.6">回调按列表顺序依次执行</text>
+<text class="card-sub-sm" x="988" y="3024.4">on_epoch_end 的 logs 含 val_loss</text>
+<text class="card-sub-sm" x="988" y="3040.2">可在回调里 early stop 训练</text>
+<text class="panel-note" x="64" y="3122">回调对象在 fit / evaluate / predict 的不同时点被调用；EarlyStopping 的 patience 按“连续没有改善的 epoch 数”计。</text>
+<rect class="panel panel-purple" x="32" y="3180" width="1376" height="420" rx="18"/>
+<rect class="icon-badge badge-purple" x="50" y="3192" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="3205.5" text-anchor="middle" fill="var(--purple)" font-weight="700">08</text>
+<text class="panel-label label-purple" x="86" y="3207" font-weight="600">学习率调度 · 检查点 · TensorBoard</text>
+<text class="panel-ref" x="1388" y="3207" text-anchor="end">官方 §12–13</text>
+<rect class="card-bg" x="52" y="3230" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="66" y="3243" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-bolt" x="70" y="3247" width="18" height="18"/>
+<text class="card-title" x="102" y="3262" font-weight="600">学习率调度</text>
+<text class="card-subhead" x="68" y="3284" fill="var(--ink)" font-weight="600">静态：schedule 传给优化器</text>
+<text class="mono card-code" x="68" y="3300.6" fill="#334155">ExponentialDecay(init_lr, decay_steps,</text>
+<text class="mono card-code" x="68" y="3315.6" fill="#334155">                 decay_rate, staircase=True)</text>
+<text class="mono card-code" x="68" y="3330.6" fill="#334155">RMSprop(learning_rate=schedule)</text>
+<text class="card-sub-sm" x="68" y="3345.6">还有 PiecewiseConstantDecay /</text>
+<text class="card-sub-sm" x="68" y="3361.4">PolynomialDecay / InverseTimeDecay</text>
+<text class="card-subhead" x="68" y="3377.2" fill="var(--ink)" font-weight="600">动态：看验证指标再调</text>
+<text class="mono card-code" x="68" y="3393.8" fill="#334155">ReduceLROnPlateau(monitor="val_loss",</text>
+<text class="mono card-code" x="68" y="3408.8" fill="#334155">                  factor=0.5, patience=3)</text>
+<text class="card-sub-sm" x="68" y="3423.8">优化器看不到 val_loss → 由回调改 lr</text>
+<text class="card-sub-sm" x="68" y="3439.6">staircase=True：阶梯式下降</text>
+<text class="card-sub-sm" x="68" y="3455.4">step 取自 optimizer.iterations</text>
+<text class="card-sub-sm" x="68" y="3471.2">初始 lr：Adam 1e-3 / SGD 1e-2 起调</text>
+<text class="card-sub-sm" x="68" y="3487">schedule 可随模型一起序列化</text>
+<text class="card-sub-sm" x="68" y="3502.8">太小 → 停滞；太大 → 震荡</text>
+<text class="card-sub-sm" x="68" y="3518.6">常与 EarlyStopping 一起用</text>
+<rect class="card-bg" x="504" y="3230" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="518" y="3243" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-save" x="522" y="3247" width="18" height="18"/>
+<text class="card-title" x="554" y="3262" font-weight="600">检查点与恢复</text>
+<text class="mono card-code" x="520" y="3284" fill="#334155">ModelCheckpoint(filepath,</text>
+<text class="mono card-code" x="520" y="3299" fill="#334155">  save_best_only=True, monitor="val_loss")</text>
+<text class="card-sub-sm" x="520" y="3314">filepath 可含 {epoch} / {loss:.2f}</text>
+<text class="card-sub-sm" x="520" y="3329.8">save_freq=100 → 每 100 个 batch 存一次</text>
+<text class="card-sub-sm" x="520" y="3345.6">默认按 epoch 存（save_freq="epoch"）</text>
+<text class="card-subhead" x="520" y="3361.4" fill="var(--ink)" font-weight="600">断点续训</text>
+<text class="card-sub-sm" x="520" y="3378">make_or_restore_model()：</text>
+<text class="card-sub-sm" x="520" y="3393.8">找最新 checkpoint → load_model</text>
+<text class="card-sub-sm" x="520" y="3409.6">没有则新建并 compile</text>
+<text class="card-sub-sm" x="520" y="3425.4">保存格式见「保存与序列化」指南</text>
+<text class="card-sub-sm" x="520" y="3441.2">save_best_only 只保留最优，节省磁盘</text>
+<text class="card-sub-sm" x="520" y="3457">检查点可继续训练，也可用于挑模型</text>
+<text class="card-sub-sm" x="520" y="3472.8">默认 SavedModel；后缀决定格式</text>
+<text class="card-sub-sm" x="520" y="3488.6">路径支持格式化占位符</text>
+<text class="card-sub-sm" x="520" y="3504.4">save_freq 与 save_best_only 可组合</text>
+<rect class="card-bg" x="956" y="3230" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="970" y="3243" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chart" x="974" y="3247" width="18" height="18"/>
+<text class="card-title" x="1006" y="3262" font-weight="600">TensorBoard 可视化</text>
+<text class="mono card-code" x="972" y="3284" fill="#334155">tensorboard --logdir=/path/to/logs</text>
+<text class="mono card-code" x="972" y="3299" fill="#334155">TensorBoard(log_dir, histogram_freq=0,</text>
+<text class="mono card-code" x="972" y="3314" fill="#334155">  embeddings_freq=0, update_freq="epoch")</text>
+<text class="card-sub-sm" x="972" y="3329">update_freq："batch" / "epoch" / 整数</text>
+<text class="card-subhead" x="972" y="3344.8" fill="var(--ink)" font-weight="600">能看什么</text>
+<text class="card-sub-sm" x="972" y="3361.4">loss / metrics 曲线（训练 + 验证）</text>
+<text class="card-sub-sm" x="972" y="3377.2">层激活直方图（histogram_freq&gt;0）</text>
+<text class="card-sub-sm" x="972" y="3393">Embedding 三维投影（embeddings_freq&gt;0）</text>
+<text class="card-sub-sm" x="972" y="3408.8">对比多次 run</text>
+<text class="card-sub-sm" x="972" y="3424.6">启动后打开 http://localhost:6006</text>
+<text class="card-sub-sm" x="972" y="3440.4">每次 run 用独立 log_dir 便于对比</text>
+<text class="card-sub-sm" x="972" y="3456.2">histogram_freq 越大越慢</text>
+<text class="card-sub-sm" x="972" y="3472">update_freq 整数 = 每 N 个 batch</text>
+<text class="card-sub-sm" x="972" y="3487.8">可与 ModelCheckpoint 同时用</text>
+<text class="card-sub-sm" x="972" y="3503.6">Embedding 可视化需要 metadata</text>
+<text class="panel-note" x="64" y="3578">静态 schedule 只依赖 step；需要看 val_loss 的调度必须用回调（ReduceLROnPlateau 或自定义）。</text>
+<rect class="panel panel-blue" x="32" y="3620" width="1376" height="316" rx="18"/>
+<rect class="icon-badge badge-blue" x="50" y="3632" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="3645.5" text-anchor="middle" fill="var(--blue)" font-weight="700">09</text>
+<text class="panel-label label-blue" x="86" y="3647" font-weight="600">Keras 核心基类 · 组件家族</text>
+<text class="panel-ref" x="1388" y="3647" text-anchor="end">API · keras.*</text>
+<rect class="card-bg" x="52" y="3670" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="66" y="3683" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-layers" x="70" y="3687" width="18" height="18"/>
+<text class="card-title mono" x="102" y="3702" font-weight="600">keras.layers.Layer</text>
+<text class="mono card-code" x="68" y="3724" fill="#334155">build() / call() / add_weight()</text>
+<text class="card-sub-sm" x="68" y="3739">Dense · Conv2D · LSTM · BatchNormalization</text>
+<text class="card-sub-sm" x="68" y="3754.8">自定义层继承 Layer，实现 call()</text>
+<rect class="card-bg" x="504" y="3670" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="518" y="3683" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-net" x="522" y="3687" width="18" height="18"/>
+<text class="card-title mono" x="554" y="3702" font-weight="600">keras.Model / Sequential</text>
+<text class="mono card-code" x="520" y="3724" fill="#334155">compile · fit · evaluate · predict · save</text>
+<text class="card-sub-sm" x="520" y="3739">Sequential 是 Model 子类</text>
+<text class="card-sub-sm" x="520" y="3754.8">Functional 返回 Model；子类化继承 Model</text>
+<rect class="card-bg" x="956" y="3670" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="970" y="3683" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-target" x="974" y="3687" width="18" height="18"/>
+<text class="card-title mono" x="1006" y="3702" font-weight="600">keras.losses.Loss</text>
+<text class="mono card-code" x="972" y="3724" fill="#334155">__init__ 存参数；call(y_true, y_pred)</text>
+<text class="card-sub-sm" x="972" y="3739">MSE · CategoricalCrossentropy · BCE</text>
+<text class="card-sub-sm" x="972" y="3754.8">compile(loss=...) 也接受普通函数</text>
+<rect class="card-bg" x="52" y="3794" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="66" y="3807" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-chart" x="70" y="3811" width="18" height="18"/>
+<text class="card-title mono" x="102" y="3826" font-weight="600">keras.metrics.Metric</text>
+<text class="mono card-code" x="68" y="3848" fill="#334155">update_state · result · reset_state</text>
+<text class="card-sub-sm" x="68" y="3863">Accuracy · SparseCategoricalAccuracy · AUC</text>
+<text class="card-sub-sm" x="68" y="3878.8">compile(metrics=[...])</text>
+<rect class="card-bg" x="504" y="3794" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="518" y="3807" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-sliders" x="522" y="3811" width="18" height="18"/>
+<text class="card-title mono" x="554" y="3826" font-weight="600">keras.optimizers.Optimizer</text>
+<text class="mono card-code" x="520" y="3848" fill="#334155">apply_gradients · learning_rate · clipnorm</text>
+<text class="card-sub-sm" x="520" y="3863">SGD · RMSprop · Adam；可接 schedule</text>
+<text class="card-sub-sm" x="520" y="3878.8">fit 内部调用 apply_gradients</text>
+<rect class="card-bg" x="956" y="3794" width="432" height="112" rx="12"/>
+<rect class="icon-badge badge-blue" x="970" y="3807" width="26" height="26" rx="8"/>
+<use class="icon icon-blue" href="#i-save" x="974" y="3811" width="18" height="18"/>
+<text class="card-title mono" x="1006" y="3826" font-weight="600">keras.callbacks.Callback</text>
+<text class="mono card-code" x="972" y="3848" fill="#334155">on_train_begin / on_epoch_end / ...</text>
+<text class="card-sub-sm" x="972" y="3863">EarlyStopping · ModelCheckpoint · TensorBoard</text>
+<text class="card-sub-sm" x="972" y="3878.8">fit(callbacks=[...])；self.model / logs</text>
+<text class="panel-note" x="64" y="3918">基类提供统一接口；compile / fit 组合的就是这些组件。</text>
+<rect class="panel panel-red" x="32" y="3956" width="1376" height="300" rx="18"/>
+<rect class="icon-badge badge-red" x="50" y="3968" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="3981.5" text-anchor="middle" fill="var(--red)" font-weight="700">10</text>
+<text class="panel-label label-red" x="86" y="3983" font-weight="600">细节与坑 · 官方文档里的边界</text>
+<text class="panel-ref" x="1388" y="3983" text-anchor="end">官方全文边界</text>
+<circle cx="68" cy="4009" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4012"><tspan font-weight="600" fill="var(--ink)">validation_split</tspan><tspan fill="var(--muted)"> 取「最后 x%」而非随机抽样，且只支持 NumPy</tspan></text>
+<circle cx="68" cy="4040" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4043"><tspan font-weight="600" fill="var(--ink)">Dataset</tspan><tspan fill="var(--muted)"> 已 batch 时再传 batch_size 会被忽略；用 .batch() 控制</tspan></text>
+<circle cx="68" cy="4071" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4074"><tspan font-weight="600" fill="var(--ink)">steps_per_epoch</tspan><tspan fill="var(--muted)"> 一旦设定，Dataset 不再每轮重置</tspan></text>
+<circle cx="68" cy="4102" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4105"><tspan font-weight="600" fill="var(--ink)">单个 loss</tspan><tspan fill="var(--muted)"> 会广播到所有输出；多输出用 list / dict</tspan></text>
+<circle cx="68" cy="4133" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4136"><tspan font-weight="600" fill="var(--ink)">logits</tspan><tspan fill="var(--muted)"> 配 from_logits=True，否则损失数值不对</tspan></text>
+<circle cx="68" cy="4164" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4167"><tspan font-weight="600" fill="var(--ink)">add_loss</tspan><tspan fill="var(--muted)"> 让 compile 可省 loss，但显示的 loss 会变大</tspan></text>
+<circle cx="68" cy="4195" r="2.2" fill="var(--red)"/>
+<text class="detail" x="78" y="4198"><tspan font-weight="600" fill="var(--ink)">metrics</tspan><tspan fill="var(--muted)"> 每轮开始重置；evaluate 按 metrics_names 对应</tspan></text>
+<circle cx="728" cy="4009" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4012"><tspan font-weight="600" fill="var(--ink)">sample_weight</tspan><tspan fill="var(--muted)"> 走 Dataset 时必须组成 (x, y, w) 三元组</tspan></text>
+<circle cx="728" cy="4040" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4043"><tspan font-weight="600" fill="var(--ink)">回调 logs</tspan><tspan fill="var(--muted)"> 在 batch / epoch 结束时才有，训练开始时为空</tspan></text>
+<circle cx="728" cy="4071" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4074"><tspan font-weight="600" fill="var(--ink)">ReduceLROnPlateau</tspan><tspan fill="var(--muted)"> 改的是现有 optimizer.lr，不是新建优化器</tspan></text>
+<circle cx="728" cy="4102" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4105"><tspan font-weight="600" fill="var(--ink)">ModelCheckpoint</tspan><tspan fill="var(--muted)"> 的 save_freq 整数按 batch 计，不是 epoch</tspan></text>
+<circle cx="728" cy="4133" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4136"><tspan font-weight="600" fill="var(--ink)">predict</tspan><tspan fill="var(--muted)"> 返回原始输出；分类概率要自己 argmax</tspan></text>
+<circle cx="728" cy="4164" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4167"><tspan font-weight="600" fill="var(--ink)">验证 Dataset</tspan><tspan fill="var(--muted)"> 每轮重置；validation_steps 只取前 N 批</tspan></text>
+<circle cx="728" cy="4195" r="2.2" fill="var(--red)"/>
+<text class="detail" x="738" y="4198"><tspan font-weight="600" fill="var(--ink)">自定义 Metric</tspan><tspan fill="var(--muted)"> 的状态必须用 add_weight 创建，否则不被追踪</tspan></text>
+<text class="panel-note" x="64" y="4238">这些边界全部来自官方指南；先按文档默认路径走，再针对具体场景调整。</text>
+<text class="footer" x="36" y="4290">keras · 训练与评估 · 覆盖官方指南全部 13 节 · compile / fit / evaluate / predict</text>
+<text class="footer" x="1404" y="4290" text-anchor="end">官方指南通俗笔记 · SVG</text>
 </svg>
