@@ -226,6 +226,17 @@ categorical_crossentropy        多分类，one-hot 标签
 sparse_categorical_crossentropy 多分类，整数标签
 ```
 
+### add_loss / model.losses
+
+模型内部也能产生损失：层在 `call` 里 `self.add_loss(...)`，或 Functional 模型上 `model.add_loss(...)`。这些项进入 `model.losses`，和 `compile(loss=...)` 的主损失相加。
+
+- 层上：损失属于该层；共享层每调用一次加一次。
+- 模型上：属于顶层模型；适合跨分支/多输出组合。
+- `add_metric` 只记录，不参与梯度。
+- 自定义循环要自己加 `sum(model.losses)`。
+
+详见 [训练循环](tensorflow-basics/basic_training_loops.md#附加损失与中间监督)。
+
 ### 梯度 / 反向传播
 
 算每个参数应该往哪个方向调、调多少。

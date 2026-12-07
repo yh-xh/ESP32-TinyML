@@ -108,6 +108,103 @@ tape 的 watch、`persistent`、`None` 梯度等边界见 [自动微分](autodif
 
 判断 loss 是否「对」的一个办法：用同一个 batch、同一组初始权重，手写循环和 `fit` 各跑一步，比较更新后的变量；数值不一致通常就是归约方式、正则项或 batch 划分不同。
 
+### 附加损失与中间监督
+
+主损失通常由 `compile(loss=...)` 指定，但模型内部也可以产生损失。常见来源有四类：
+
+- 层里的正则项：`kernel_regularizer`、`activity_regularizer`；
+- 自定义层在前向中算出的辅助损失，例如 `self.add_loss(...)`；
+- 辅助分类头 / 多任务 / deep supervision：中间层也要有监督信号；
+- 把损失直接写进层里：如 `LogisticEndpoint` 用 targets 输入在层内算 BCE。
+
+这些损失不经过 `compile`，但会进入 `model.losses`，`fit` 会自动把它们加到总损失里。
+
+#### add_loss：把损失挂到模型上
+
+```python
+class ActivityRegularization(tf.keras.layers.Layer):
+    def call(self, inputs):
+        self.add_loss(tf.reduce_sum(inputs) * 0.1)
+        return inputs
+```
+
+`add_loss` 不返回损失，也不改变前向结果；它把张量登记到 `_losses`，模型递归收集后暴露为 `model.losses`。总损失是：
+
+```text
+total_loss = compile 指定的 loss + sum(model.losses)
+```
+
+`model.losses` 里既有 `add_loss` 的项，也有权重正则、活动正则的项。
+
+#### 层上添加 vs 模型上添加
+
+| | 层上 `self.add_loss` | 模型上 `model.add_loss` |
+|---|---|---|
+| 写在哪 | `Layer.call` 里 | 模型对象上，Functional 建图后 |
+| 归属 | 该层 | 顶层模型 |
+| 触发 | 每次前向经过该层 | 手动调用时 |
+| 共享层 | 每调用一次加一次 | 只加一次 |
+| 作用域 | 只能看该层输入/输出 | 可看整张图的张量 |
+
+- 层上适合：活动正则、该层自己的辅助损失、可复用模块。
+- 模型上适合：跨分支/多输出组合、临时实验、没有合适自定义层可放。
+- 子类化 Model 的 `call` 里写 `self.add_loss`，语义上就是模型级。
+- `add_loss` 必须在有前向张量之后调用；不要放在 `__init__` 里。
+
+#### compile(loss=None) 的条件
+
+Keras 允许 `compile(optimizer=...)` 不传 `loss`，前提是模型里至少有一项损失（`add_loss` 或正则项）。此时总损失就是 `sum(model.losses)`。
+
+监督信号完全在模型里时，才可以省略 `compile` 的 `loss`。正则项只是约束，不能代替监督信号。普通「输出 + 标签」的模型，主损失仍要传给 `compile`；`add_loss` 通常只是正则/辅助项。两者都传时，Keras 会相加，不会冲突，但要注意是否重复计算。
+
+如果既没有 `compile` loss，模型里也没有任何损失，就没有可优化的目标，不要依赖这种写法。
+
+#### add_metric 不是损失
+
+`add_metric` 只记录指标，不参与梯度：
+
+```python
+self.add_metric(tf.reduce_mean(inputs), name="mean_activation", aggregation="mean")
+```
+
+`add_loss` 决定参数怎么更新；`add_metric` 只影响日志和 `model.metrics`。`fit` 会把 `add_metric` 纳入日志；自定义循环要自己 reset 和读取。
+
+#### 自定义循环里怎么加
+
+`model.losses` 在前向之后才有值，所以要放在 tape 内、前向之后：
+
+```python
+with tf.GradientTape() as tape:
+    logits = model(x, training=True)
+    loss = loss_fn(y, logits)
+    if model.losses:
+        loss += tf.add_n(model.losses)
+```
+
+`tf.add_n([])` 会报错，所以先判断空列表；如果所有损失都来自 `add_loss`，也可以直接令 `loss = tf.add_n(model.losses)`。
+
+更稳的写法是沿用 Keras 的 `compiled_loss`：
+
+```python
+loss = model.compiled_loss(y, logits, regularization_losses=model.losses)
+```
+
+在 `train_step` 里则写成：
+
+```python
+loss = self.compiled_loss(y, y_pred, regularization_losses=self.losses)
+```
+
+#### 坑
+
+- 在 `__init__` 里 `add_loss`：此时还没有前向张量，图也未必建好。
+- `add_loss` 的张量不依赖模型输入/权重：梯度为空，损失不会推动任何参数。
+- 共享层在 `call` 里 `add_loss`：两路调用会加两次，确认这是你要的。
+- 自定义循环忘记 `sum(model.losses)`：正则/辅助损失静默失效。
+- 在模型前向之前读 `model.losses`：拿到的是空列表或上一次的旧值。
+- `compile(loss=None)` 但模型没有自带监督：没有可优化的目标。
+- 手动 `model.add_loss` 的损失不一定会随模型配置保存；需要长期保存时，放在自定义层的 `call` 里更稳。
+
 ### tape 在训练循环里的三个边界
 
 - 指标更新放在 tape 外：`train_loss.update_state(loss)` 不需要梯度，放在 tape 内只会让 tape 多记一堆无关运算，增加内存。
@@ -292,6 +389,8 @@ for epoch in range(epochs):
 - 用测试集调参，导致最终评估虚高。
 - loss 用 `SUM` 归约却按 `MEAN` 调学习率；换 batch size 后等效步长变了。
 - 忘记把 `model.losses` 加进总 loss，正则化静默失效。
+- 在 `__init__` 里 `add_loss`，或在前向之前读 `model.losses`。
+- `compile(loss=None)` 但模型没有自带监督损失。
 - 在 tape 内更新指标，白白记录无关运算。
 - 训练和验证共用一组指标对象，验证值被训练值污染。
 - 以为 `fit` 默认 batch_size 和手写循环一样；默认是 32。
@@ -309,6 +408,7 @@ for epoch in range(epochs):
 7. loss 的归约方式（`SUM` / `MEAN` / `SUM_OVER_BATCH_SIZE`），以及正则项 `model.losses` 为什么手写循环要自己加。
 8. `GradientTape` 自动监视哪些变量、普通张量为什么要 `watch`、梯度为什么会是 `None`。
 9. `fit` 的默认 `batch_size=32`、`run_eagerly`、`History`，以及它和手写循环等价的条件。
+10. `add_loss` / `model.losses` 的组成，层上与模型上的区别，`compile(loss=None)` 的条件。
 
 ### 应该理解
 

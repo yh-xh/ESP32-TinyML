@@ -140,7 +140,7 @@ Keras 的 `build` 会在训练前把变量建好；在原生 `tf.Module` 的 `__
 `fit` 不只循环调用 `train_step`，还处理：
 
 - `training=True` 的传递（Dropout、BatchNorm）；
-- 层和正则化产生的 `model.losses`，加到总 loss；
+- 层和正则化产生的 `model.losses`（含 `add_loss` 的中间损失），加到总 loss；
 - 指标累计、重置、打印；
 - 验证集、EarlyStopping、ModelCheckpoint 等回调；
 - 分布式、混合精度等外围逻辑。
@@ -151,11 +151,13 @@ Keras 的 `build` 会在训练前把变量建好；在原生 `tf.Module` 的 `__
 with tf.GradientTape() as tape:
     logits = model(x, training=True)
     loss = loss_fn(y, logits)
-    loss += sum(model.losses)   # 别忘了正则化损失
+    loss += sum(model.losses)   # 正则化 / add_loss
 
 grads = tape.gradient(loss, model.trainable_variables)
 optimizer.apply_gradients(zip(grads, model.trainable_variables))
 ```
+
+层里 `add_loss` 的中间损失也会进 `model.losses`；层上与模型上的区别、`compile(loss=None)` 的条件，见 [训练循环的「附加损失与中间监督」](basic_training_loops.md#附加损失与中间监督)。
 
 常见缺口：忘记 `model.losses`（L2 静默失效）、忘记 `training=True`（Dropout/BN 行为错）、忘记 reset 指标、忘记保存优化器状态。详见 [训练循环](basic_training_loops.md) 和 [自动微分](autodiff.md)。
 

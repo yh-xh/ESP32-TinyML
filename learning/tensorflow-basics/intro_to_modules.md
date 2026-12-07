@@ -196,8 +196,8 @@ Matrix size-incompatible: In[0]: [1,4], In[1]: [3,3]
 
 ### Keras Layer 比 Module 多出的能力
 
-- 可选 loss；
-- 可选 metric；
+- 可选 loss：`add_loss` 把层内产生的损失登记到 `model.losses`，`fit` 会加到总损失；层上与模型上的区别见 [训练循环](basic_training_loops.md#附加损失与中间监督)；
+- 可选 metric：`add_metric` 只记录指标，不参与梯度；
 - 内置 `training` 参数，区分训练/推理；
 - `get_config` / `from_config`，支持序列化和克隆；
 - `add_weight` 统一处理跟踪、初始化、可训练性、保存。
