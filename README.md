@@ -12,6 +12,12 @@
 | **ESP32-P4** | esp-dl + esp-ppq（Espressif 自研运行时） | [esp-dl](https://github.com/yh-xh/ESP32-TinyML/tree/esp-dl) | esp-dl 量化与部署、自定义算子、esp-who 框架、P4 平台规格与 RISC-V/PIE |
 | **ESP32-C5 / ESP32-S3（XIAO Sense）** | TFLite Micro + esp-nn（通用生态路线） | [TFLite-micro](https://github.com/yh-xh/ESP32-TinyML/tree/TFLite-micro) | TFLM/esp-nn 运行时、手势识别、人形检测、从重训练到部署、实测验证与踩坑 |
 
+## 端到端流程
+
+![TinyML 端到端流程：9 个阶段](tinyml-pipeline.svg)
+
+从数据标注到板端集成推理的 9 个阶段：标注 → 划分 → 预处理 → 建模 → 训练 → 评估 → 量化 → 对齐 → 集成。每个阶段都标了关键动作、产出、验收标准和常见坑，可作为两条路线共用的检查清单。
+
 ## 公共基础
 
 两条路线共享的概念部分统一维护在主分支：

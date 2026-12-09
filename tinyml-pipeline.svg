@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 1970" width="1440" height="1970" role="img" aria-label="TinyML 端到端流程">
+<title>TinyML 端到端流程示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.arrowhead-purple { fill: var(--purple); }
+.arrowhead-slate { fill: var(--slate); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+
+.panel-num { font-size: 8.4px; font-weight: 700; }
+.panel-ref { font-size: 8.4px; fill: var(--faint); }
+.card-subhead { font-size: 9.2px; }
+.card-code { font-size: 8.3px; }
+.diagram .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl-body { fill: #ffffff; stroke: none; }
+.tbl-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.row-line { stroke: var(--line); stroke-width: 0.7; }
+.tbl-head { font-size: 8.7px; fill: var(--slate); font-weight: 600; }
+.tbl-text { font-size: 8.55px; fill: var(--muted); }
+.tbl-mono { font-size: 8.35px; fill: var(--ink); font-weight: 600; }
+.hook-title { font-size: 8.3px; }
+.hook-arrow { font-size: 14px; }
+.node-ret { font-size: 8px; fill: var(--faint); }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+<marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-purple"/></marker>
+<marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-slate"/></marker>
+</defs><rect class="canvas" x="0" y="0" width="1440" height="1970" rx="20"/>
+<rect x="0" y="0" width="1440" height="1970" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="36" y="38">TINYML PIPELINE · END TO END</text>
+<text class="title" x="36" y="78">从数据到板端：9 个阶段</text>
+<text class="subtitle" x="36" y="102">标注 → 划分 → 预处理 → 建模 → 训练 → 评估 → 量化 → 对齐 → 集成</text>
+<text class="meta" x="1404" y="38" text-anchor="end">ESP32 · TFLite Micro</text>
+<text class="meta" x="1404" y="56" text-anchor="end">每一阶段都有产出与验收</text>
+<rect class="panel panel-blue" x="32" y="126" width="1376" height="230" rx="18"/>
+<rect class="icon-badge badge-blue" x="50" y="138" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="151.5" text-anchor="middle" fill="var(--blue)" font-weight="700">00</text>
+<text class="panel-label label-blue" x="86" y="153" font-weight="600">总览 · 一条链路，三次交接</text>
+<text class="panel-ref" x="1388" y="153" text-anchor="end">从原始信号到板端输出</text>
+<rect class="node-bg node-blue" x="52" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="66" y="220" fill="var(--faint)">01</text>
+<text class="node-title" x="117" y="222" text-anchor="middle" font-weight="600">标注</text>
+<text class="node-sub" x="117" y="240" text-anchor="middle">定义</text>
+<path class="connector" d="M184 228 H197" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="201" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="215" y="220" fill="var(--faint)">02</text>
+<text class="node-title" x="266" y="222" text-anchor="middle" font-weight="600">划分</text>
+<text class="node-sub" x="266" y="240" text-anchor="middle">防泄漏</text>
+<path class="connector" d="M333 228 H346" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="350" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="364" y="220" fill="var(--faint)">03</text>
+<text class="node-title" x="415" y="222" text-anchor="middle" font-weight="600">预处理</text>
+<text class="node-sub" x="415" y="240" text-anchor="middle">同构</text>
+<path class="connector" d="M482 228 H495" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="499" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="513" y="220" fill="var(--faint)">04</text>
+<text class="node-title" x="564" y="222" text-anchor="middle" font-weight="600">建模</text>
+<text class="node-sub" x="564" y="240" text-anchor="middle">预算</text>
+<path class="connector" d="M631 228 H644" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="648" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="662" y="220" fill="var(--faint)">05</text>
+<text class="node-title" x="713" y="222" text-anchor="middle" font-weight="600">训练</text>
+<text class="node-sub" x="713" y="240" text-anchor="middle">选择</text>
+<path class="connector" d="M780 228 H793" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="797" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="811" y="220" fill="var(--faint)">06</text>
+<text class="node-title" x="862" y="222" text-anchor="middle" font-weight="600">评估</text>
+<text class="node-sub" x="862" y="240" text-anchor="middle">验收</text>
+<path class="connector" d="M929 228 H942" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="946" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="960" y="220" fill="var(--faint)">07</text>
+<text class="node-title" x="1011" y="222" text-anchor="middle" font-weight="600">量化</text>
+<text class="node-sub" x="1011" y="240" text-anchor="middle">体积</text>
+<path class="connector" d="M1078 228 H1091" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="1095" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="1109" y="220" fill="var(--faint)">08</text>
+<text class="node-title" x="1160" y="222" text-anchor="middle" font-weight="600">对齐</text>
+<text class="node-sub" x="1160" y="240" text-anchor="middle">一致</text>
+<path class="connector" d="M1227 228 H1240" marker-end="url(#arrowBlue)"/>
+<rect class="node-bg node-blue" x="1244" y="200" width="130" height="56" rx="9"/>
+<text class="mono card-meta" x="1258" y="220" fill="var(--faint)">09</text>
+<text class="node-title" x="1309" y="222" text-anchor="middle" font-weight="600">集成</text>
+<text class="node-sub" x="1309" y="240" text-anchor="middle">闭环</text>
+<path class="connector" d="M52 182 V188 H480 V182"/>
+<text class="edge-label" x="266" y="176" text-anchor="middle" font-weight="600">数据准备</text>
+<path class="connector" d="M499 182 V188 H927 V182"/>
+<text class="edge-label" x="713" y="176" text-anchor="middle" font-weight="600">模型开发</text>
+<path class="connector" d="M946 182 V188 H1374 V182"/>
+<text class="edge-label" x="1160" y="176" text-anchor="middle" font-weight="600">端侧落地</text>
+<text class="detail" x="64" y="286" fill="var(--muted)">三次交接：原始数据 → 可训练数据集 → 可部署模型 → 板端可执行产物。</text>
+<text class="detail" x="64" y="310" fill="var(--muted)">阶段之间有回退：评估或部署发现问题，回到数据 / 模型；每次回退记录原因和改动。</text>
+<rect class="panel panel-orange" x="32" y="376" width="1376" height="410" rx="18"/>
+<rect class="icon-badge badge-orange" x="50" y="388" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="401.5" text-anchor="middle" fill="var(--orange)" font-weight="700">A</text>
+<text class="panel-label label-orange" x="86" y="403" font-weight="600">数据准备 · 标注 → 划分 → 预处理</text>
+<text class="panel-ref" x="1388" y="403" text-anchor="end">01–03 · 决定上限</text>
+<rect class="card-bg" x="52" y="426" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-orange" x="66" y="439" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-book" x="70" y="443" width="18" height="18"/>
+<text class="card-title" x="102" y="458" font-weight="600">01 数据标注</text>
+<text class="card-sub-sm" x="68" y="480">把原始信号变成可学习的样本</text>
+<text class="card-subhead" x="68" y="495.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="68" y="512.4">写标注规范：类别、边界、未知类</text>
+<text class="card-sub-sm" x="68" y="528.2">覆盖部署条件：人、光照、距离、噪声</text>
+<text class="card-sub-sm" x="68" y="544">保留元数据：受试者、场次、设备</text>
+<text class="card-sub-sm" x="68" y="559.8">抽检 + 双人复核，记录歧义样本</text>
+<text class="card-sub-sm" x="68" y="575.6">负样本 / unknown 单独定义</text>
+<text class="card-sub-sm" x="68" y="591.4">先定任务：分类 / 检测 / 时序</text>
+<text class="card-sub-sm" x="68" y="607.2">标注工具与导出格式固定</text>
+<text class="card-sub-sm" x="68" y="623">隐私 / 脱敏 / 授权记录</text>
+<text class="card-subhead" x="68" y="638.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="68" y="655.4">标签数据 + 标注规范 + 元数据表</text>
+<text class="card-subhead" x="68" y="671.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="68" y="687.8">同类一致；歧义有记录；可复查</text>
+<text class="card-subhead" x="68" y="703.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="68" y="720.2">只采容易样本；忽略背景 / 负样本</text>
+<rect class="card-bg" x="504" y="426" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-orange" x="518" y="439" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-db" x="522" y="443" width="18" height="18"/>
+<text class="card-title" x="554" y="458" font-weight="600">02 数据集划分</text>
+<text class="card-sub-sm" x="520" y="480">用留出数据估计泛化，防止泄漏</text>
+<text class="card-subhead" x="520" y="495.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="520" y="512.4">train / val / test 三份；test 只留一次</text>
+<text class="card-sub-sm" x="520" y="528.2">按人 / 场次 / 设备 / 时间划分</text>
+<text class="card-sub-sm" x="520" y="544">分层抽样，稀有类三份都覆盖</text>
+<text class="card-sub-sm" x="520" y="559.8">固定 split manifest + seed</text>
+<text class="card-sub-sm" x="520" y="575.6">校准集只从 train 取，不从 test 取</text>
+<text class="card-sub-sm" x="520" y="591.4">小数据用交叉验证；test 仍单独留</text>
+<text class="card-sub-sm" x="520" y="607.2">记录划分理由与版本</text>
+<text class="card-sub-sm" x="520" y="623">极不平衡时报告 per-class 指标</text>
+<text class="card-subhead" x="520" y="638.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="520" y="655.4">split 清单 + 类别 / 场景分布</text>
+<text class="card-subhead" x="520" y="671.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="520" y="687.8">无受试者 / 录像重叠；test 不调参</text>
+<text class="card-subhead" x="520" y="703.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="520" y="720.2">随机切相邻窗口；用 test 反复看</text>
+<rect class="card-bg" x="956" y="426" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-orange" x="970" y="439" width="26" height="26" rx="8"/>
+<use class="icon icon-orange" href="#i-sliders" x="974" y="443" width="18" height="18"/>
+<text class="card-title" x="1006" y="458" font-weight="600">03 预处理 + 增强</text>
+<text class="card-sub-sm" x="972" y="480">让训练输入贴近端侧，并提升鲁棒性</text>
+<text class="card-subhead" x="972" y="495.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="972" y="512.4">解码 / 缩放 / 灰度；IMU 分窗；音频 MFCC</text>
+<text class="card-sub-sm" x="972" y="528.2">归一化统计只在 train 上 fit，并保存</text>
+<text class="card-sub-sm" x="972" y="544">增强：翻转、亮度、噪声、时间平移</text>
+<text class="card-sub-sm" x="972" y="559.8">验证 / 测试只做确定性变换</text>
+<text class="card-sub-sm" x="972" y="575.6">预处理实现与端侧保持可对齐</text>
+<text class="card-sub-sm" x="972" y="591.4">增强强度做消融，不要拍脑袋</text>
+<text class="card-sub-sm" x="972" y="607.2">预处理写成可复用函数 / 层</text>
+<text class="card-sub-sm" x="972" y="623">记录输入范围与 dtype</text>
+<text class="card-subhead" x="972" y="638.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="972" y="655.4">预处理规范 + 统计量 + 增强配置</text>
+<text class="card-subhead" x="972" y="671.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="972" y="687.8">同一原始样本，训练 / 端侧结果一致</text>
+<text class="card-subhead" x="972" y="703.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="972" y="720.2">全量数据算 mean/std；验证集也增强</text>
+<path class="connector" d="M484 591 H500" marker-end="url(#arrowOrange)"/>
+<path class="connector" d="M936 591 H952" marker-end="url(#arrowOrange)"/>
+<text class="panel-note" x="64" y="776">数据阶段的目标不是“越多越好”，而是覆盖部署分布、标签一致、划分无泄漏。</text>
+<rect class="panel panel-purple" x="32" y="806" width="1376" height="410" rx="18"/>
+<rect class="icon-badge badge-purple" x="50" y="818" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="831.5" text-anchor="middle" fill="var(--purple)" font-weight="700">B</text>
+<text class="panel-label label-purple" x="86" y="833" font-weight="600">模型开发 · 选择 → 训练 → 评估</text>
+<text class="panel-ref" x="1388" y="833" text-anchor="end">04–06 · 选择与验证</text>
+<rect class="card-bg" x="52" y="856" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="66" y="869" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-cube" x="70" y="873" width="18" height="18"/>
+<text class="card-title" x="102" y="888" font-weight="600">04 模型选择与搭建</text>
+<text class="card-sub-sm" x="68" y="910">在精度和 MCU 预算之间选结构</text>
+<text class="card-subhead" x="68" y="925.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="68" y="942.4">先定输入 / 输出 shape 与类别数</text>
+<text class="card-sub-sm" x="68" y="958.2">先跑小 baseline：MLP / 小 CNN / DS-CNN</text>
+<text class="card-sub-sm" x="68" y="974">约束：Flash、RAM、arena、算子支持</text>
+<text class="card-sub-sm" x="68" y="989.8">优先 depthwise + GAP，避免动态 shape</text>
+<text class="card-sub-sm" x="68" y="1005.6">参数量 ×1 字节（int8）粗估体积</text>
+<text class="card-sub-sm" x="68" y="1021.4">粗估峰值激活与 arena</text>
+<text class="card-sub-sm" x="68" y="1037.2">确认 TFLM 算子列表</text>
+<text class="card-sub-sm" x="68" y="1053">模型卡记录输入 / 输出 / 版本</text>
+<text class="card-subhead" x="68" y="1068.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="68" y="1085.4">模型定义 + 参数量 / FLOPs + 模型卡 v0</text>
+<text class="card-subhead" x="68" y="1101.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="68" y="1117.8">能转 TFLite，且预估在预算内</text>
+<text class="card-subhead" x="68" y="1133.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="68" y="1150.2">模型过大；用 TFLM 不支持的算子</text>
+<rect class="card-bg" x="504" y="856" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="518" y="869" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-train" x="522" y="873" width="18" height="18"/>
+<text class="card-title" x="554" y="888" font-weight="600">05 训练与验证</text>
+<text class="card-sub-sm" x="520" y="910">学参数，并用验证集做选择</text>
+<text class="card-subhead" x="520" y="925.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="520" y="942.4">定 loss / optimizer / lr / batch / epochs</text>
+<text class="card-sub-sm" x="520" y="958.2">盯 train/val 曲线；早停 + best checkpoint</text>
+<text class="card-sub-sm" x="520" y="974">先查数据 / 标签，再调模型；一次改一个变量</text>
+<text class="card-sub-sm" x="520" y="989.8">记录 seed、配置、环境、实验表</text>
+<text class="card-sub-sm" x="520" y="1005.6">val 只做选择；test 不参与</text>
+<text class="card-sub-sm" x="520" y="1021.4">学习率 / 正则 / 增强分别做对照</text>
+<text class="card-sub-sm" x="520" y="1037.2">保存最优与最后一轮，便于比较</text>
+<text class="card-sub-sm" x="520" y="1053">训练异常先查数据管道</text>
+<text class="card-subhead" x="520" y="1068.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="520" y="1085.4">最优 checkpoint + 日志 + 实验表</text>
+<text class="card-subhead" x="520" y="1101.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="520" y="1117.8">val 稳定超过 baseline；失败样本有分析</text>
+<text class="card-subhead" x="520" y="1133.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="520" y="1150.2">拿 val 当 test；指标与业务目标不一致</text>
+<rect class="card-bg" x="956" y="856" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-purple" x="970" y="869" width="26" height="26" rx="8"/>
+<use class="icon icon-purple" href="#i-chart" x="974" y="873" width="18" height="18"/>
+<text class="card-title" x="1006" y="888" font-weight="600">06 测试评估与预测分析</text>
+<text class="card-sub-sm" x="972" y="910">最终无偏评估，决定是否上线</text>
+<text class="card-subhead" x="972" y="925.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="972" y="942.4">test 只跑一次；报 accuracy / P / R / F1</text>
+<text class="card-sub-sm" x="972" y="958.2">混淆矩阵 + 分类别 / 分场景切片</text>
+<text class="card-sub-sm" x="972" y="974">看置信度分布、误报 / 漏报样本</text>
+<text class="card-sub-sm" x="972" y="989.8">阈值在 val 上定，不在 test 上定</text>
+<text class="card-sub-sm" x="972" y="1005.6">写模型卡：数据、指标、限制</text>
+<text class="card-sub-sm" x="972" y="1021.4">分场景报告：光照 / 距离 / 人</text>
+<text class="card-sub-sm" x="972" y="1037.2">看混淆矩阵决定加数据还是加类</text>
+<text class="card-sub-sm" x="972" y="1053">和 baseline / 旧模型对比</text>
+<text class="card-subhead" x="972" y="1068.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="972" y="1085.4">测试报告 + 错误分类 + 模型卡</text>
+<text class="card-subhead" x="972" y="1101.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="972" y="1117.8">达到业务指标；失败模式写清楚</text>
+<text class="card-subhead" x="972" y="1133.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="972" y="1150.2">只看总 accuracy；用 test 调阈值</text>
+<path class="connector" d="M484 1021 H500" marker-end="url(#arrowPurple)"/>
+<path class="connector" d="M936 1021 H952" marker-end="url(#arrowPurple)"/>
+<text class="panel-note" x="64" y="1206">模型阶段的核心是“用 val 做选择，用 test 做验收”；两者混用，指标就不可信。</text>
+<rect class="panel panel-green" x="32" y="1236" width="1376" height="410" rx="18"/>
+<rect class="icon-badge badge-green" x="50" y="1248" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1261.5" text-anchor="middle" fill="var(--green)" font-weight="700">C</text>
+<text class="panel-label label-green" x="86" y="1263" font-weight="600">端侧落地 · 量化 → 对齐 → 集成</text>
+<text class="panel-ref" x="1388" y="1263" text-anchor="end">07–09 · 转换与部署</text>
+<rect class="card-bg" x="52" y="1286" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-green" x="66" y="1299" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-convert" x="70" y="1303" width="18" height="18"/>
+<text class="card-title" x="102" y="1318" font-weight="600">07 导出、转换、量化</text>
+<text class="card-sub-sm" x="68" y="1340">把训练模型变成端侧可执行产物</text>
+<text class="card-subhead" x="68" y="1355.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="68" y="1372.4">export SavedModel；TFLiteConverter</text>
+<text class="card-sub-sm" x="68" y="1388.2">float32 先跑通，再做 int8 全整数量化</text>
+<text class="card-sub-sm" x="68" y="1404">代表数据集来自 train，覆盖各类 / 场景</text>
+<text class="card-sub-sm" x="68" y="1419.8">PC 上对比 float / int8 输出与精度</text>
+<text class="card-sub-sm" x="68" y="1435.6">不支持的算子：替换 / 改写 / 放弃</text>
+<text class="card-sub-sm" x="68" y="1451.4">量化前后跑同一批 golden 样本</text>
+<text class="card-sub-sm" x="68" y="1467.2">记录 per-channel / per-tensor</text>
+<text class="card-sub-sm" x="68" y="1483">输出层 dtype 与后处理对齐</text>
+<text class="card-subhead" x="68" y="1498.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="68" y="1515.4">.tflite + 转换脚本 + 量化报告</text>
+<text class="card-subhead" x="68" y="1531.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="68" y="1547.8">体积 / 延迟达标；精度下降在阈值内</text>
+<text class="card-subhead" x="68" y="1563.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="68" y="1580.2">校准集不具代表性；输入 dtype 错</text>
+<rect class="card-bg" x="504" y="1286" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-green" x="518" y="1299" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-target" x="522" y="1303" width="18" height="18"/>
+<text class="card-title" x="554" y="1318" font-weight="600">08 推理端预处理对齐</text>
+<text class="card-sub-sm" x="520" y="1340">保证板端输入与训练时同分布</text>
+<text class="card-subhead" x="520" y="1355.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="520" y="1372.4">写死顺序：resize / crop / 颜色 / 归一化</text>
+<text class="card-sub-sm" x="520" y="1388.2">定点 / 整数实现，与 float 参考对齐</text>
+<text class="card-sub-sm" x="520" y="1404">golden set：同一原始输入跑 PC 与板端</text>
+<text class="card-sub-sm" x="520" y="1419.8">预处理耗时算进端到端延迟</text>
+<text class="card-sub-sm" x="520" y="1435.6">把规范写成文档，别只留在代码里</text>
+<text class="card-sub-sm" x="520" y="1451.4">预处理参数写进配置 / 头文件</text>
+<text class="card-sub-sm" x="520" y="1467.2">用同一张图对比中间张量</text>
+<text class="card-sub-sm" x="520" y="1483">端侧避免浮点误差累积</text>
+<text class="card-subhead" x="520" y="1498.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="520" y="1515.4">预处理规范 + C 实现 + golden 向量</text>
+<text class="card-subhead" x="520" y="1531.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="520" y="1547.8">板端输出与 PC 在容差内一致</text>
+<text class="card-subhead" x="520" y="1563.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="520" y="1580.2">RGB/BGR、插值、常数、舍入不一致</text>
+<rect class="card-bg" x="956" y="1286" width="432" height="330" rx="12"/>
+<rect class="icon-badge badge-green" x="970" y="1299" width="26" height="26" rx="8"/>
+<use class="icon icon-green" href="#i-chip" x="974" y="1303" width="18" height="18"/>
+<text class="card-title" x="1006" y="1318" font-weight="600">09 板端集成推理 + 后处理</text>
+<text class="card-sub-sm" x="972" y="1340">在固件里稳定跑完整个闭环</text>
+<text class="card-subhead" x="972" y="1355.8" fill="var(--ink)" font-weight="600">关键动作</text>
+<text class="card-sub-sm" x="972" y="1372.4">TFLM：model、arena、resolver、错误码</text>
+<text class="card-sub-sm" x="972" y="1388.2">填 input → invoke → 读 output</text>
+<text class="card-sub-sm" x="972" y="1404">后处理：argmax / 阈值 / NMS / 平滑</text>
+<text class="card-sub-sm" x="972" y="1419.8">测延迟 p50/p95、RAM、Flash、功耗</text>
+<text class="card-sub-sm" x="972" y="1435.6">长跑 + 异常输入 + 失败兜底</text>
+<text class="card-sub-sm" x="972" y="1451.4">任务拆分：采集 / 推理 / 后处理</text>
+<text class="card-sub-sm" x="972" y="1467.2">看门狗与内存碎片</text>
+<text class="card-sub-sm" x="972" y="1483">阈值 / 平滑参数外置可调</text>
+<text class="card-subhead" x="972" y="1498.8" fill="var(--ink)" font-weight="600">产出</text>
+<text class="card-sub-sm" x="972" y="1515.4">固件 + 基准数据 + demo + 模型卡</text>
+<text class="card-subhead" x="972" y="1531.2" fill="var(--ink)" font-weight="600">验收</text>
+<text class="card-sub-sm" x="972" y="1547.8">长跑稳定；满足延迟 / 功耗；有兜底</text>
+<text class="card-subhead" x="972" y="1563.6" fill="var(--ink)" font-weight="600">坑</text>
+<text class="card-sub-sm" x="972" y="1580.2">arena 太小；输出反量化错；阻塞主循环</text>
+<path class="connector" d="M484 1451 H500" marker-end="url(#arrowGreen)"/>
+<path class="connector" d="M936 1451 H952" marker-end="url(#arrowGreen)"/>
+<text class="panel-note" x="64" y="1636">端侧阶段解决的是“同分布 + 可执行 + 可测量”：精度、延迟、内存三本账一起算。</text>
+<path class="connector" d="M720 356 V374" marker-end="url(#arrow)"/>
+<path class="connector" d="M720 786 V804" marker-end="url(#arrow)"/>
+<path class="connector" d="M720 1216 V1234" marker-end="url(#arrow)"/>
+<path class="connector" d="M720 1646 V1664" marker-end="url(#arrow)"/>
+<rect class="panel panel-slate" x="32" y="1666" width="1376" height="240" rx="18"/>
+<rect class="icon-badge badge-slate" x="50" y="1678" width="26" height="18" rx="5"/>
+<text class="panel-num" x="63" y="1691.5" text-anchor="middle" fill="var(--slate)" font-weight="700">★</text>
+<text class="panel-label label-slate" x="86" y="1693" font-weight="600">贯穿全程 · 六个约束</text>
+<text class="panel-ref" x="1388" y="1693" text-anchor="end">任何阶段违反，后面的指标都不可信</text>
+<rect class="card-bg" x="52" y="1716" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="66" y="1729" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-save" x="70" y="1733" width="18" height="18"/>
+<text class="card-title" x="102" y="1748" font-weight="600">可复现</text>
+<text class="card-sub-sm" x="68" y="1770">seed / config / 环境版本 / split manifest</text>
+<rect class="card-bg" x="504" y="1716" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="518" y="1729" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-shield" x="522" y="1733" width="18" height="18"/>
+<text class="card-title" x="554" y="1748" font-weight="600">防泄漏</text>
+<text class="card-sub-sm" x="520" y="1770">按人 / 场次 / 设备 / 时间划分</text>
+<rect class="card-bg" x="956" y="1716" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="970" y="1729" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-book" x="974" y="1733" width="18" height="18"/>
+<text class="card-title" x="1006" y="1748" font-weight="600">模型卡</text>
+<text class="card-sub-sm" x="972" y="1770">数据、指标、量化、限制、失败模式</text>
+<rect class="card-bg" x="52" y="1804" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="66" y="1817" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-chart" x="70" y="1821" width="18" height="18"/>
+<text class="card-title" x="102" y="1836" font-weight="600">三段指标</text>
+<text class="card-sub-sm" x="68" y="1858">PC 精度 / 转换一致性 / 板端延迟与内存</text>
+<rect class="card-bg" x="504" y="1804" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="518" y="1817" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-target" x="522" y="1821" width="18" height="18"/>
+<text class="card-title" x="554" y="1836" font-weight="600">Golden set</text>
+<text class="card-sub-sm" x="520" y="1858">float vs int8 vs 板端，同输入对比</text>
+<rect class="card-bg" x="956" y="1804" width="432" height="80" rx="12"/>
+<rect class="icon-badge badge-slate" x="970" y="1817" width="26" height="26" rx="8"/>
+<use class="icon icon-slate" href="#i-cube" x="974" y="1821" width="18" height="18"/>
+<text class="card-title" x="1006" y="1836" font-weight="600">版本绑定</text>
+<text class="card-sub-sm" x="972" y="1858">数据、模型、.tflite、固件同版本</text>
+<text class="panel-note" x="64" y="1898">把这些约束写进模板和检查清单；它们不产出模型，但决定模型能不能被信任。</text>
+<text class="footer" x="36" y="1928">TinyML 端到端流程 · 9 个阶段 · 详细说明见 README</text>
+<text class="footer" x="1404" y="1928" text-anchor="end">ESP32-TinyML · SVG</text>
+</svg>
