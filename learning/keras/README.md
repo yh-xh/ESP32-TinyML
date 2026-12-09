@@ -11,7 +11,7 @@
 | 3 | 训练与评估 | [train_and_evaluate.svg](train_and_evaluate.svg) | 覆盖官方全 13 节：compile/fit 参数、验证、加权、回调、调度、检查点 + 核心基类 |
 | 4 | 通过子类化构建层和模型 | [custom_layers_and_models.svg](custom_layers_and_models.svg) | Layer 生命周期、add_weight、training/mask、Model 子类化、train_step、序列化 |
 | 5 | 保存与加载模型 | [serialization_and_saving.svg](serialization_and_saving.svg) | 四种产物、.keras/SavedModel 结构、权重、检查点、自定义对象、格式对比 |
-| 6 | 预处理层 | [preprocessing_layers.svg](preprocessing_layers.svg) | 数值/类别/文本/图像、adapt 状态、模型内 vs tf.data、TFLite 部署 |
+| 6 | 预处理层 | [preprocessing_layers.svg](preprocessing_layers.svg) | 数值/类别/文本/图像、adapt 状态、概念边界、模型内 vs tf.data、ESP32 上板限制 |
 
 ## 对应官方页面
 
