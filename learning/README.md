@@ -2,7 +2,7 @@
 
 > 目标：把模型训练出来，转成 int8 `.tflite`，部署到 XIAO ESP32S3 的 TFLite Micro + esp-nn 上。
 > 环境：`conda env tf-esp`，Python 3.11 / TensorFlow 2.15.1 / Keras 2.15。
-> 配套：`concepts.md` 是概念速查；[`tensorflow-basics/`](tensorflow-basics/README.md) 是官方基础章节的系统讲解；`python-notes.md` 是 Python 错题本；`practice/` 是动手练习；部署参考见本分支 [部署笔记](../deployment/README.md) 和 [docs/tensorflow.md](../docs/tensorflow.md)。
+> 配套：`concepts.md` 是概念速查；[`tensorflow-basics/`](tensorflow-basics/README.md) 是官方基础章节的系统讲解；[`tfdata/`](tfdata/README.md) 是 tf.data 输入流水线笔记；`python-notes.md` 是 Python 错题本；`practice/` 是动手练习；部署参考见本分支 [部署笔记](../deployment/README.md) 和 [docs/tensorflow.md](../docs/tensorflow.md)。
 
 ---
 
@@ -212,6 +212,8 @@ sine 只是练手。接下来选一个方向：
 
 不用一上来做 MobileNet/YOLO。先用几层 Conv + Pool 跑通，知道 `model.summary()` 里每一层 shape 怎么变，比抄一个大模型有用。
 
+数据量变大、需要 shuffle / batch / prefetch 或滑窗时，用 [`tfdata/README.md`](tfdata/README.md) 里的流水线写法。
+
 **跑通标志**：能把自己的数据整理成模型要求的 shape，训练不报错，能解释卷积和池化在做什么。
 
 ---
@@ -382,6 +384,7 @@ Keras 模型 → 追踪成图 → 导出/转换
 - NumPy 快速入门：<https://numpy.org/doc/stable/user/quickstart.html>
 - Keras 指南：<https://keras.io/guides/>
 - TensorFlow 教程：<https://www.tensorflow.org/tutorials>
+- tf.data 指南：<https://www.tensorflow.org/guide/data?hl=zh-cn>
 - 本仓库 [docs/tensorflow.md](https://github.com/yh-xh/ESP32-TinyML/blob/TFLite-micro/docs/tensorflow.md)
 - TFLite 转换：<https://ai.google.dev/edge/litert/models/convert>
 - 训练后量化：<https://ai.google.dev/edge/litert/models/post_training_quantization>
