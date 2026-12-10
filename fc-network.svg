@@ -1,359 +1,344 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="2-2-1 全连接网络动态示意">
-<title>2→2→1 全连接网络：前向、反向与一次参数更新</title>
+<title>2→2→1 全连接网络：前向、反向、更新与复算</title>
 <defs>
 <style>
 :root {
-  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
-  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
-  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
-  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
-  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
-  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
-  --shadow: rgba(15,23,42,0.08);
-  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg0: #050914; --bg1: #101c33; --panel: #0b1526; --panel2: #0e1b30;
+  --line: #22334f; --text: #e8eefc; --muted: #93a4c3; --faint: #5f7191;
+  --cyan: #38bdf8; --blue: #3b82f6; --green: #34d399; --orange: #fbbf24;
+  --red: #fb7185; --purple: #a78bfa;
 }
-.diagram text { font-family: var(--font-sans); }
-.canvas { fill: var(--canvas); }
-.grid-dot { fill: var(--grid); }
-.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
-.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
-.subtitle { font-size: 13px; fill: var(--muted); }
-.meta { font-size: 9.5px; fill: var(--faint); }
-.footer { font-size: 9px; fill: var(--faint); }
-.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
-.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
-.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
-.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
-.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
-.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
-.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
-.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
-.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
-.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
-.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
-.panel-note { font-size: 9.2px; fill: var(--faint); }
-.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
-.icon-badge { fill-opacity: 0.9; }
-.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
-.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
-.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
-.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
-.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
-.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
-.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
-.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
-.card-sub { font-size: 9.8px; fill: var(--muted); }
-.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
-.card-meta { font-size: 8.5px; fill: var(--faint); }
-.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
-.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
-.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
-.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
-.arrowhead-orange { fill: var(--orange); }
-.arrowhead-purple { fill: var(--purple); }
-.arrowhead-slate { fill: var(--slate); }
-.edge-label { font-size: 8.7px; fill: var(--muted); }
-.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
-.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
-.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
-.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
-.node-red { stroke: var(--red); }
-.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
-.node-sub { font-size: 8.3px; fill: var(--muted); }
-.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
-.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
-.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
-.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
-.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
-.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
-.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
-.cell-text { font-size: 7.5px; fill: var(--muted); }
-.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
-.axis-label { font-size: 8.5px; fill: var(--faint); }
-.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
-.callout-text { font-size: 9px; fill: var(--red); }
-.compare-title { font-size: 12.5px; font-weight: 600; }
-.compare-item { font-size: 9.3px; fill: var(--muted); }
-.line-blue { fill: var(--blue); }
-.line-green { fill: var(--green); }
-.detail { font-size: 9.2px; fill: var(--muted); }
-.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
-.lane-label { font-size: 11px; font-weight: 600; }
-.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
-.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
-.table-text { font-size: 8.7px; fill: var(--muted); }
-.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
-
-.panel-num { font-size: 8.4px; font-weight: 700; }
-.panel-ref { font-size: 8.4px; fill: var(--faint); }
-.card-subhead { font-size: 9.2px; }
-.card-code { font-size: 8.3px; }
-.diagram .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.tbl-body { fill: #ffffff; stroke: none; }
-.tbl-frame { fill: none; stroke: var(--line); stroke-width: 1; }
-.row-line { stroke: var(--line); stroke-width: 0.7; }
-.tbl-head { font-size: 8.7px; fill: var(--slate); font-weight: 600; }
-.tbl-text { font-size: 8.55px; fill: var(--muted); }
-.tbl-mono { font-size: 8.35px; fill: var(--ink); font-weight: 600; }
-.hook-title { font-size: 8.3px; }
-.hook-arrow { font-size: 14px; }
-.node-ret { font-size: 8px; fill: var(--faint); }
-
-.edge-pos { fill: none; stroke: var(--faint); stroke-width: 1.5; }
-.edge-neg { fill: none; stroke: var(--red); stroke-width: 1.7; }
-.pill { fill: #ffffff; stroke: var(--line); stroke-width: 0.8; }
+.diagram text { font-family: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.eyebrow { fill: var(--cyan); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; }
+.title { fill: var(--text); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+.subtitle { fill: var(--muted); font-size: 11.5px; }
+.meta { fill: var(--faint); font-size: 9px; }
+.phase-label { fill: var(--text); font-size: 10.6px; font-weight: 600; }
+.phase-sub { fill: var(--muted); font-size: 8.8px; }
+.node-title { fill: #ffffff; font-weight: 700; }
+.node-value { fill: #ffffff; font-weight: 600; }
+.node-z { fill: var(--muted); font-size: 10px; }
+.edge-label { fill: #cbd5e1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.6px; }
+.edge-new { fill: var(--green); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.6px; }
+.table-title { fill: var(--text); font-size: 12px; font-weight: 600; }
+.param { fill: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+.value { fill: var(--muted); font-size: 10px; }
+.newval { fill: var(--green); font-size: 10px; }
+.grad { fill: var(--faint); font-size: 9px; }
+.legend { fill: var(--muted); font-size: 9.4px; }
 .phase-glow { opacity: 0; }
-.glow1 { animation: phase1 12s linear infinite; }
-.glow2 { animation: phase2 12s linear infinite; }
-.glow3 { animation: phase3 12s linear infinite; }
-@keyframes phase1 {
-  0%, 29% { opacity: 1; }
-  30%, 100% { opacity: 0; }
+.glow1 { animation: p1 18s linear infinite; }
+.glow2 { animation: p2 18s linear infinite; }
+.glow3 { animation: p3 18s linear infinite; }
+.glow4 { animation: p4 18s linear infinite; }
+@keyframes p1 {
+  0%, 22% { opacity: .22; } 23%, 100% { opacity: 0; }
 }
-@keyframes phase2 {
-  0%, 29% { opacity: 0; }
-  30%, 62% { opacity: 1; }
-  63%, 100% { opacity: 0; }
+@keyframes p2 {
+  0%, 23% { opacity: 0; } 24%, 44% { opacity: .22; } 45%, 100% { opacity: 0; }
 }
-@keyframes phase3 {
-  0%, 62% { opacity: 0; }
-  63%, 98% { opacity: 1; }
-  99%, 100% { opacity: 0; }
+@keyframes p3 {
+  0%, 45% { opacity: 0; } 46%, 56% { opacity: .24; } 57%, 100% { opacity: 0; }
 }
-.upd-glow { opacity: 0; animation: phase3 12s linear infinite; }
+@keyframes p4 {
+  0%, 56% { opacity: 0; } 57%, 79% { opacity: .22; } 80%, 100% { opacity: 0; }
+}
+.scan-glow { opacity: 0; animation: p3 18s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .glow1, .glow2, .glow3, .upd-glow { animation: none; opacity: 0; }
+  .glow1, .glow2, .glow3, .glow4, .scan-glow { animation: none; opacity: 0; }
 }
-
-.neuron { stroke-width: 2.2; filter: drop-shadow(0 4px 9px var(--shadow)); }
-.neuron-blue { fill: #f2f7ff; stroke: var(--blue); }
-.neuron-green { fill: #effaf3; stroke: var(--green); }
-.neuron-orange { fill: #fff7ea; stroke: var(--orange); }
 </style>
-
-<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
-<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
-<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
-<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
-<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
-<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
-<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
-<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
-<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
-<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
-<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
-<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
-<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
-<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
-<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
-
-<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
-<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
-<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
-<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
-<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
-<marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-purple"/></marker>
-<marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-slate"/></marker>
-<filter id="pulseGlow" x="-200%" y="-200%" width="500%" height="500%">
-  <feGaussianBlur stdDeviation="3.2" result="b"/>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0b1528"/><stop offset="0.55" stop-color="#060b16"/><stop offset="1" stop-color="#03060d"/>
+</linearGradient>
+<radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+  <stop offset="0.35" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+</radialGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7dd3fc"/><stop offset="0.55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/>
+</linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#6ee7b7"/><stop offset="0.55" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/>
+</linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fcd34d"/><stop offset="0.55" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#38bdf8"/><stop offset="0.45" stop-color="#a78bfa"/><stop offset="1" stop-color="#fb7185"/>
+</linearGradient>
+<radialGradient id="scan" cx="0" cy="0.5" r="1">
+  <stop offset="0" stop-color="#a78bfa" stop-opacity="0.9"/><stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.2"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+</radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+  <path d="M36 0H0V36" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.55"/>
+</pattern>
+<filter id="glow" x="-250%" y="-250%" width="600%" height="600%">
+  <feGaussianBlur stdDeviation="4.2" result="b"/>
   <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
-</defs><rect class="canvas" x="0" y="0" width="1440" height="900" rx="20"/>
-<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
-<text class="eyebrow" x="48" y="40" font-size="10" font-weight="600">NEURAL NETWORK · FORWARD / BACKWARD / UPDATE</text>
-<text class="title" x="48" y="78" font-size="28" font-weight="700">2→2→1 全连接网络</text>
-<text class="subtitle" x="48" y="104" font-size="11.5">一个样本走完前向、反向和一次参数更新；脉冲方向就是数据/梯度流动方向</text>
-<text class="meta" x="1392" y="40" font-size="9.5" text-anchor="end">动态示意 · 12 秒循环</text>
-<text class="meta" x="1392" y="58" font-size="9.5" text-anchor="end">x1=1 · x2=2 · y=3 · lr=0.01</text>
-<rect class="card-bg" x="52" y="126" width="432" height="48" rx="12"/>
-<rect class="phase-glow glow1" x="52" y="126" width="432" height="48" rx="12" fill="var(--blue-soft)"/>
-<rect x="53" y="136" width="4" height="28" rx="2" fill="var(--blue)"/>
-<text class="card-subhead" x="74" y="156" font-size="11.5" fill="var(--ink)" font-weight="600">① 前向：x → h → y_hat → loss</text>
-<rect class="card-bg" x="500" y="126" width="432" height="48" rx="12"/>
-<rect class="phase-glow glow2" x="500" y="126" width="432" height="48" rx="12" fill="var(--red-soft)"/>
-<rect x="501" y="136" width="4" height="28" rx="2" fill="var(--red)"/>
-<text class="card-subhead" x="522" y="156" font-size="11.5" fill="var(--ink)" font-weight="600">② 反向：loss → 梯度 → 每个参数</text>
-<rect class="card-bg" x="948" y="126" width="432" height="48" rx="12"/>
-<rect class="phase-glow glow3" x="948" y="126" width="432" height="48" rx="12" fill="var(--purple-soft)"/>
-<rect x="949" y="136" width="4" height="28" rx="2" fill="var(--purple)"/>
-<text class="card-subhead" x="970" y="156" font-size="11.5" fill="var(--ink)" font-weight="600">③ 更新：参数 −= lr × 梯度</text>
-<path class="edge-pos" d="M224 300 L580 250"/>
-<path class="edge-pos" d="M224 520 L580 290"/>
-<path class="edge-neg" d="M224 300 L580 480"/>
-<path class="edge-pos" d="M224 520 L580 520"/>
-<path class="edge-pos" d="M704 264 L1024 362"/>
-<path class="edge-neg" d="M704 504 L1024 398"/>
-<path class="edge-pos" d="M1080 438 L1080 498"/>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#2f80ed" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M224 300 L580 250"
-      keyPoints="0;0;1;1" keyTimes="0;0.0167;0.1;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.0167;0.0167;0.1;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#2f80ed" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M224 520 L580 290"
-      keyPoints="0;0;1;1" keyTimes="0;0.0333;0.1167;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.0333;0.0333;0.1167;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#2f80ed" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M224 300 L580 480"
-      keyPoints="0;0;1;1" keyTimes="0;0.05;0.1333;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.05;0.05;0.1333;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#2f80ed" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M224 520 L580 520"
-      keyPoints="0;0;1;1" keyTimes="0;0.0667;0.15;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.0667;0.0667;0.15;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#1f9d55" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M704 264 L1024 362"
-      keyPoints="0;0;1;1" keyTimes="0;0.15;0.2167;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.15;0.15;0.2167;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#1f9d55" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M704 504 L1024 398"
-      keyPoints="0;0;1;1" keyTimes="0;0.1667;0.2333;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.1667;0.1667;0.2333;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e58a2b" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M1080 438 L1080 498"
-      keyPoints="0;0;1;1" keyTimes="0;0.2417;0.275;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.2417;0.2417;0.275;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M1080 498 L1080 438"
-      keyPoints="0;0;1;1" keyTimes="0;0.3;0.3333;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.3;0.3;0.3333;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M1024 362 L704 264"
-      keyPoints="0;0;1;1" keyTimes="0;0.3333;0.4167;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.3333;0.3333;0.4167;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M1024 398 L704 504"
-      keyPoints="0;0;1;1" keyTimes="0;0.35;0.4333;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.35;0.35;0.4333;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M580 250 L224 300"
-      keyPoints="0;0;1;1" keyTimes="0;0.4333;0.5167;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.4333;0.4333;0.5167;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M580 290 L224 520"
-      keyPoints="0;0;1;1" keyTimes="0;0.45;0.5333;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.45;0.45;0.5333;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M580 480 L224 300"
-      keyPoints="0;0;1;1" keyTimes="0;0.4667;0.55;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.4667;0.4667;0.55;1"/>
-</circle>
-<circle class="pulse" r="5.5" cx="0" cy="0" opacity="0" fill="#e05252" filter="url(#pulseGlow)">
-  <animateMotion dur="12s" repeatCount="indefinite" path="M580 520 L224 520"
-      keyPoints="0;0;1;1" keyTimes="0;0.4833;0.5667;1" calcMode="linear"/>
-  <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
-      values="0;0;1;1;0" keyTimes="0;0.4833;0.4833;0.5667;1"/>
-</circle>
-<circle class="neuron neuron-blue" cx="180" cy="300" r="44"/>
-<text class="node-title" x="180" y="294" font-size="16" text-anchor="middle" font-weight="600">x1</text>
-<text class="node-sub" x="180" y="318" font-size="12" text-anchor="middle">1</text>
-<circle class="neuron neuron-blue" cx="180" cy="520" r="44"/>
-<text class="node-title" x="180" y="514" font-size="16" text-anchor="middle" font-weight="600">x2</text>
-<text class="node-sub" x="180" y="538" font-size="12" text-anchor="middle">2</text>
-<circle class="neuron neuron-green" cx="640" cy="270" r="64"/>
-<text class="node-title" x="640" y="264" font-size="18" text-anchor="middle" font-weight="600">h1</text>
-<text class="node-sub" x="640" y="290" font-size="13" text-anchor="middle">1.5</text>
-<circle class="neuron neuron-green" cx="640" cy="500" r="64"/>
-<text class="node-title" x="640" y="494" font-size="18" text-anchor="middle" font-weight="600">h2</text>
-<text class="node-sub" x="640" y="520" font-size="13" text-anchor="middle">0.5</text>
-<circle class="neuron neuron-orange" cx="1080" cy="380" r="58"/>
-<text class="node-title" x="1080" y="372" font-size="15" text-anchor="middle" font-weight="600">y_hat</text>
-<text class="node-sub" x="1080" y="396" font-size="12" text-anchor="middle">1.0</text>
-<text class="node-sub" x="640" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">z1 = 1.5  →  ReLU</text>
-<text class="node-sub" x="640" y="422" font-size="10.5" text-anchor="middle" fill="var(--muted)">z2 = 0.5  →  ReLU</text>
-<rect class="node-bg node-red" x="950" y="500" width="260" height="110" rx="12"/>
-<text class="node-title" x="1080" y="532" font-size="12" text-anchor="middle" font-weight="600">目标 y = 3</text>
-<text class="node-sub" x="1080" y="558" font-size="12" text-anchor="middle">loss = (1 − 3)² = 4</text>
-<text class="node-sub" x="1080" y="582" font-size="10.5" text-anchor="middle" fill="var(--muted)">把 3 猜成了 1</text>
-<text class="node-sub" x="640" y="352" font-size="10" text-anchor="middle" fill="var(--faint)">b1 = 0</text>
-<text class="node-sub" x="640" y="582" font-size="10" text-anchor="middle" fill="var(--faint)">b2 = 0</text>
-<text class="node-sub" x="1180" y="470" font-size="10" text-anchor="middle" fill="var(--faint)">c = 0</text>
-<text class="node-sub" x="1092" y="470" font-size="9.5" fill="var(--faint)">算 loss</text>
-<rect class="pill" x="334.0" y="267" width="92" height="20" rx="5"/>
-<text class="mono" x="380" y="280.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w11 = 0.5</text>
-<rect class="pill" x="334.0" y="379" width="92" height="20" rx="5"/>
-<text class="mono" x="380" y="392.6" font-size="9.4" text-anchor="middle" fill="var(--red)">w21 = -0.5</text>
-<rect class="pill" x="334.0" y="420" width="92" height="20" rx="5"/>
-<text class="mono" x="380" y="433.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w12 = 0.5</text>
-<rect class="pill" x="334.0" y="510" width="92" height="20" rx="5"/>
-<text class="mono" x="380" y="523.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w22 = 0.5</text>
-<rect class="pill" x="814.0" y="301" width="92" height="20" rx="5"/>
-<text class="mono" x="860" y="314.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">v1 = 1</text>
-<rect class="pill" x="814.0" y="441" width="92" height="20" rx="5"/>
-<text class="mono" x="860" y="454.6" font-size="9.4" text-anchor="middle" fill="var(--red)">v2 = -1</text>
-<text class="card-title" x="52" y="644" font-size="12" font-weight="600">参数更新（lr = 0.01）</text>
-<text class="node-sub" x="250" y="644" font-size="9.5" fill="var(--muted)">新值 = 旧值 − lr × 梯度</text>
-<text class="node-sub" x="1388" y="644" font-size="10.5" text-anchor="end" fill="var(--green)">一次更新后：y_hat 1.00 → 1.63 · loss 4.00 → 1.88</text>
-<rect class="upd-glow" x="40" y="654" width="1360" height="190" rx="14" fill="var(--purple-soft)"/>
-<rect class="card-bg" x="52" y="660" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="68" y="682" font-size="11" font-weight="600">w11</text>
-<text class="card-sub-sm" x="152" y="682" font-size="10.5">0.50 → 0.54</text>
-<text class="card-meta" x="68" y="701" font-size="9.2">grad -4</text>
-<rect class="card-bg" x="500" y="660" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="516" y="682" font-size="11" font-weight="600">w12</text>
-<text class="card-sub-sm" x="600" y="682" font-size="10.5">0.50 → 0.58</text>
-<text class="card-meta" x="516" y="701" font-size="9.2">grad -8</text>
-<rect class="card-bg" x="948" y="660" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="964" y="682" font-size="11" font-weight="600">b1</text>
-<text class="card-sub-sm" x="1048" y="682" font-size="10.5">0.00 → 0.04</text>
-<text class="card-meta" x="964" y="701" font-size="9.2">grad -4</text>
-<rect class="card-bg" x="52" y="720" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="68" y="742" font-size="11" font-weight="600">w21</text>
-<text class="card-sub-sm" x="152" y="742" font-size="10.5">-0.50 → -0.54</text>
-<text class="card-meta" x="68" y="761" font-size="9.2">grad +4</text>
-<rect class="card-bg" x="500" y="720" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="516" y="742" font-size="11" font-weight="600">w22</text>
-<text class="card-sub-sm" x="600" y="742" font-size="10.5">0.50 → 0.42</text>
-<text class="card-meta" x="516" y="761" font-size="9.2">grad +8</text>
-<rect class="card-bg" x="948" y="720" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="964" y="742" font-size="11" font-weight="600">b2</text>
-<text class="card-sub-sm" x="1048" y="742" font-size="10.5">0.00 → -0.04</text>
-<text class="card-meta" x="964" y="761" font-size="9.2">grad +4</text>
-<rect class="card-bg" x="52" y="780" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="68" y="802" font-size="11" font-weight="600">v1</text>
-<text class="card-sub-sm" x="152" y="802" font-size="10.5">1.00 → 1.06</text>
-<text class="card-meta" x="68" y="821" font-size="9.2">grad -6</text>
-<rect class="card-bg" x="500" y="780" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="516" y="802" font-size="11" font-weight="600">v2</text>
-<text class="card-sub-sm" x="600" y="802" font-size="10.5">-1.00 → -0.98</text>
-<text class="card-meta" x="516" y="821" font-size="9.2">grad -2</text>
-<rect class="card-bg" x="948" y="780" width="432" height="54" rx="10"/>
-<text class="mono card-title-sm" x="964" y="802" font-size="11" font-weight="600">c</text>
-<text class="card-sub-sm" x="1048" y="802" font-size="10.5">0.00 → 0.04</text>
-<text class="card-meta" x="964" y="821" font-size="9.2">grad -4</text>
-<text class="panel-note" x="52" y="868" font-size="10">脉冲：蓝色＝前向，绿色＝输出，橙色＝loss，红色＝反向；紫色高亮＝参数更新。</text>
-<text class="panel-note" x="52" y="886" font-size="9.5" fill="var(--faint)">静态时所有数值仍可读；动画不改变计算结果。</text>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+</filter>
+</defs>
+
+<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#bg)"/>
+<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#grid)" opacity="0.35"/>
+<rect x="0" y="0" width="1440" height="900" rx="20" fill="url(#vignette)"/>
+<circle cx="120" cy="180" r="2.0" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="5.5s" repeatCount="indefinite"/></circle>
+<circle cx="300" cy="120" r="1.6" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="7.0s" repeatCount="indefinite"/></circle>
+<circle cx="1180" cy="150" r="2.2" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="6.2s" repeatCount="indefinite"/></circle>
+<circle cx="1320" cy="420" r="1.8" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="8.0s" repeatCount="indefinite"/></circle>
+<circle cx="90" cy="640" r="1.5" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="6.8s" repeatCount="indefinite"/></circle>
+<circle cx="760" cy="120" r="1.8" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="5.9s" repeatCount="indefinite"/></circle>
+<circle cx="1010" cy="680" r="1.4" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="7.4s" repeatCount="indefinite"/></circle>
+<circle cx="520" cy="700" r="1.6" fill="#38bdf8" opacity="0.2"><animate attributeName="opacity" values="0.08;0.45;0.08" dur="8.6s" repeatCount="indefinite"/></circle>
+<text class="eyebrow" x="48" y="40" font-size="12">NEURAL NETWORK · FORWARD / BACKWARD / UPDATE</text>
+<text class="title" x="48" y="78" font-size="12">2→2→1 全连接网络</text>
+<text class="subtitle" x="48" y="104" font-size="12">一个样本走完前向、反向、一次参数更新，再用新权重复算一遍；脉冲方向就是数据与梯度的流向</text>
+<text class="meta" x="1392" y="40" font-size="12" text-anchor="end">动态示意 · 18 秒循环</text>
+<text class="meta" x="1392" y="58" font-size="12" text-anchor="end">x1=1 · x2=2 · y=3 · lr=0.01</text>
+<rect x="36" y="180" width="1368" height="2" rx="1" fill="#1e293b"/>
+<rect x="36" y="180" width="160" height="2" rx="1" fill="url(#bar)"><animate attributeName="x" values="36;1224" dur="18s" repeatCount="indefinite"/></rect>
+<rect x="36" y="126" width="330" height="48" rx="12" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<rect class="phase-glow glow1" x="36" y="126" width="330" height="48" rx="12" fill="var(--cyan)"/>
+<rect x="37" y="136" width="3" height="28" rx="1.5" fill="var(--cyan)"/>
+<text class="phase-label" x="54" y="147" font-size="12">① 前向</text>
+<text class="phase-sub" x="54" y="162" font-size="12">算预测和 loss</text>
+<rect x="382" y="126" width="330" height="48" rx="12" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<rect class="phase-glow glow2" x="382" y="126" width="330" height="48" rx="12" fill="var(--red)"/>
+<rect x="383" y="136" width="3" height="28" rx="1.5" fill="var(--red)"/>
+<text class="phase-label" x="400" y="147" font-size="12">② 反向</text>
+<text class="phase-sub" x="400" y="162" font-size="12">把责任传回去</text>
+<rect x="728" y="126" width="330" height="48" rx="12" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<rect class="phase-glow glow3" x="728" y="126" width="330" height="48" rx="12" fill="var(--purple)"/>
+<rect x="729" y="136" width="3" height="28" rx="1.5" fill="var(--purple)"/>
+<text class="phase-label" x="746" y="147" font-size="12">③ 更新</text>
+<text class="phase-sub" x="746" y="162" font-size="12">按梯度改参数</text>
+<rect x="1074" y="126" width="330" height="48" rx="12" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<rect class="phase-glow glow4" x="1074" y="126" width="330" height="48" rx="12" fill="var(--green)"/>
+<rect x="1075" y="136" width="3" height="28" rx="1.5" fill="var(--green)"/>
+<text class="phase-label" x="1092" y="147" font-size="12">④ 复算</text>
+<text class="phase-sub" x="1092" y="162" font-size="12">用新权重再前向</text>
+<path d="M224 300 L580 250" fill="none" stroke="#2a3b57" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M224 520 L580 290" fill="none" stroke="#2a3b57" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M224 300 L580 480" fill="none" stroke="#7f1d1d" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M224 520 L580 520" fill="none" stroke="#2a3b57" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M704 264 L1024 362" fill="none" stroke="#2a3b57" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M704 504 L1024 398" fill="none" stroke="#7f1d1d" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<path d="M1080 438 L1080 498" fill="none" stroke="#6b3a1f" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 250" keyPoints="0;0;1;1" keyTimes="0;0.0222;0.0944;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0222;0.0222;0.0944;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 250" keyPoints="0;0;1;1" keyTimes="0;0.0278;0.1;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.0278;0.0278;0.1;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 290" keyPoints="0;0;1;1" keyTimes="0;0.0333;0.1056;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0333;0.0333;0.1056;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 290" keyPoints="0;0;1;1" keyTimes="0;0.0389;0.1111;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.0389;0.0389;0.1111;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 480" keyPoints="0;0;1;1" keyTimes="0;0.0444;0.1167;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0444;0.0444;0.1167;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 480" keyPoints="0;0;1;1" keyTimes="0;0.05;0.1222;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.05;0.05;0.1222;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 520" keyPoints="0;0;1;1" keyTimes="0;0.0556;0.1278;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.0556;0.0556;0.1278;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#38bdf8" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 520" keyPoints="0;0;1;1" keyTimes="0;0.0611;0.1333;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.0611;0.0611;0.1333;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 264 L1024 362" keyPoints="0;0;1;1" keyTimes="0;0.1222;0.1667;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1222;0.1222;0.1667;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 264 L1024 362" keyPoints="0;0;1;1" keyTimes="0;0.1278;0.1722;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.1278;0.1278;0.1722;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 504 L1024 398" keyPoints="0;0;1;1" keyTimes="0;0.1333;0.1778;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1333;0.1333;0.1778;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 504 L1024 398" keyPoints="0;0;1;1" keyTimes="0;0.1389;0.1833;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.1389;0.1389;0.1833;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fbbf24" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 438 L1080 498" keyPoints="0;0;1;1" keyTimes="0;0.1833;0.2111;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.1833;0.1833;0.2111;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fbbf24" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 438 L1080 498" keyPoints="0;0;1;1" keyTimes="0;0.1889;0.2167;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.1889;0.1889;0.2167;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 498 L1080 438" keyPoints="0;0;1;1" keyTimes="0;0.2444;0.2667;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.2444;0.2444;0.2667;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 498 L1080 438" keyPoints="0;0;1;1" keyTimes="0;0.25;0.2722;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.25;0.25;0.2722;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1024 362 L704 264" keyPoints="0;0;1;1" keyTimes="0;0.2667;0.3222;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.2667;0.2667;0.3222;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1024 362 L704 264" keyPoints="0;0;1;1" keyTimes="0;0.2722;0.3278;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.2722;0.2722;0.3278;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1024 398 L704 504" keyPoints="0;0;1;1" keyTimes="0;0.2778;0.3333;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.2778;0.2778;0.3333;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1024 398 L704 504" keyPoints="0;0;1;1" keyTimes="0;0.2833;0.3389;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.2833;0.2833;0.3389;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 250 L224 300" keyPoints="0;0;1;1" keyTimes="0;0.3333;0.4;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3333;0.3333;0.4;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 250 L224 300" keyPoints="0;0;1;1" keyTimes="0;0.3389;0.4056;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.3389;0.3389;0.4056;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 290 L224 520" keyPoints="0;0;1;1" keyTimes="0;0.3444;0.4111;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3444;0.3444;0.4111;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 290 L224 520" keyPoints="0;0;1;1" keyTimes="0;0.35;0.4167;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.35;0.35;0.4167;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 480 L224 300" keyPoints="0;0;1;1" keyTimes="0;0.3556;0.4222;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3556;0.3556;0.4222;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 480 L224 300" keyPoints="0;0;1;1" keyTimes="0;0.3611;0.4278;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.3611;0.3611;0.4278;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 520 L224 520" keyPoints="0;0;1;1" keyTimes="0;0.3667;0.4333;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.3667;0.3667;0.4333;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fb7185" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M580 520 L224 520" keyPoints="0;0;1;1" keyTimes="0;0.3722;0.4389;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.3722;0.3722;0.4389;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 250" keyPoints="0;0;1;1" keyTimes="0;0.5778;0.6444;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.5778;0.5778;0.6444;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 250" keyPoints="0;0;1;1" keyTimes="0;0.5833;0.65;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.5833;0.5833;0.65;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 290" keyPoints="0;0;1;1" keyTimes="0;0.5889;0.6556;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.5889;0.5889;0.6556;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 290" keyPoints="0;0;1;1" keyTimes="0;0.5944;0.6611;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.5944;0.5944;0.6611;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 480" keyPoints="0;0;1;1" keyTimes="0;0.6;0.6667;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6;0.6;0.6667;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 300 L580 480" keyPoints="0;0;1;1" keyTimes="0;0.6056;0.6722;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.6056;0.6056;0.6722;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 520" keyPoints="0;0;1;1" keyTimes="0;0.6111;0.6778;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6111;0.6111;0.6778;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#22d3ee" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M224 520 L580 520" keyPoints="0;0;1;1" keyTimes="0;0.6167;0.6833;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.6167;0.6167;0.6833;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 264 L1024 362" keyPoints="0;0;1;1" keyTimes="0;0.6722;0.7167;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6722;0.6722;0.7167;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 264 L1024 362" keyPoints="0;0;1;1" keyTimes="0;0.6778;0.7222;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.6778;0.6778;0.7222;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 504 L1024 398" keyPoints="0;0;1;1" keyTimes="0;0.6833;0.7278;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6833;0.6833;0.7278;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#34d399" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M704 504 L1024 398" keyPoints="0;0;1;1" keyTimes="0;0.6889;0.7333;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.6889;0.6889;0.7333;1"/></circle>
+</g>
+<g filter="url(#glow)">
+<circle r="5.2" cx="0" cy="0" fill="#fbbf24" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 438 L1080 498" keyPoints="0;0;1;1" keyTimes="0;0.7333;0.7611;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7333;0.7333;0.7611;1"/></circle>
+<circle r="3.2" cx="0" cy="0" fill="#fbbf24" opacity="0"><animateMotion dur="18.0s" repeatCount="indefinite" path="M1080 438 L1080 498" keyPoints="0;0;1;1" keyTimes="0;0.7389;0.7667;1" calcMode="linear"/><animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;0.55;0.55;0" keyTimes="0;0.7389;0.7389;0.7667;1"/></circle>
+</g>
+<circle cx="180" cy="300" r="51" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.08"/>
+<circle cx="180" cy="300" r="44" fill="url(#gBlue)" filter="url(#soft)"/>
+<circle cx="180" cy="300" r="37" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<ellipse cx="170.32" cy="285.04" rx="14.96" ry="7.92" fill="#ffffff" opacity="0.10"/>
+<text class="node-title" x="180" y="296" font-size="15" text-anchor="middle">x1</text>
+<text class="node-value" x="180" y="318" font-size="11" text-anchor="middle">1</text>
+<circle cx="180" cy="520" r="51" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.08"/>
+<circle cx="180" cy="520" r="44" fill="url(#gBlue)" filter="url(#soft)"/>
+<circle cx="180" cy="520" r="37" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<ellipse cx="170.32" cy="505.04" rx="14.96" ry="7.92" fill="#ffffff" opacity="0.10"/>
+<text class="node-title" x="180" y="516" font-size="15" text-anchor="middle">x2</text>
+<text class="node-value" x="180" y="538" font-size="11" text-anchor="middle">2</text>
+<circle cx="640" cy="270" r="71" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.08"/>
+<circle cx="640" cy="270" r="64" fill="url(#gGreen)" filter="url(#soft)"/>
+<circle cx="640" cy="270" r="57" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<ellipse cx="625.92" cy="248.24" rx="21.76" ry="11.52" fill="#ffffff" opacity="0.10"/>
+<text class="node-title" x="640" y="264" font-size="17" text-anchor="middle">h1</text>
+<text class="" x="640" y="290" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="600">1.5<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6333;0.6556;1"/></text>
+<text class="" x="640" y="290" font-size="12" text-anchor="middle" fill="#bbf7d0" font-weight="600" opacity="0">1.74<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6333;0.6556;1"/></text>
+<circle cx="640" cy="500" r="71" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.08"/>
+<circle cx="640" cy="500" r="64" fill="url(#gGreen)" filter="url(#soft)"/>
+<circle cx="640" cy="500" r="57" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<ellipse cx="625.92" cy="478.24" rx="21.76" ry="11.52" fill="#ffffff" opacity="0.10"/>
+<text class="node-title" x="640" y="494" font-size="17" text-anchor="middle">h2</text>
+<text class="" x="640" y="520" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="600">0.5<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6444;0.6667;1"/></text>
+<text class="" x="640" y="520" font-size="12" text-anchor="middle" fill="#bbf7d0" font-weight="600" opacity="0">0.26<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6444;0.6667;1"/></text>
+<circle cx="1080" cy="380" r="65" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.08"/>
+<circle cx="1080" cy="380" r="58" fill="url(#gOrange)" filter="url(#soft)"/>
+<circle cx="1080" cy="380" r="51" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<ellipse cx="1067.24" cy="360.28" rx="19.720000000000002" ry="10.44" fill="#ffffff" opacity="0.10"/>
+<text class="node-title" x="1080" y="374" font-size="14" text-anchor="middle">y_hat</text>
+<text class="" x="1080" y="396" font-size="11.5" text-anchor="middle" fill="#ffffff" font-weight="600">1.00<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.7222;0.7444;1"/></text>
+<text class="" x="1080" y="396" font-size="11.5" text-anchor="middle" fill="#fef3c7" font-weight="600" opacity="0">1.63<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7222;0.7444;1"/></text>
+<text class="" x="640" y="196" font-size="10" text-anchor="middle" fill="#93a4c3">z1 = 1.5  →  ReLU<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6333;0.6556;1"/></text>
+<text class="" x="640" y="196" font-size="10" text-anchor="middle" fill="#86efac" opacity="0">z1 = 1.74  →  ReLU<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6333;0.6556;1"/></text>
+<text class="" x="640" y="426" font-size="10" text-anchor="middle" fill="#93a4c3">z2 = 0.5  →  ReLU<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.6444;0.6667;1"/></text>
+<text class="" x="640" y="426" font-size="10" text-anchor="middle" fill="#86efac" opacity="0">z2 = 0.26  →  ReLU<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.6444;0.6667;1"/></text>
+<rect x="950" y="500" width="260" height="110" rx="12" fill="#1b0d16" stroke="#7f1d1d" stroke-width="1" opacity="1"/>
+<text class="phase-sub" x="1080" y="524" font-size="8.5" text-anchor="middle">LOSS</text>
+<text class="" x="1080" y="556" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700">4.00<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.7611;0.7833;1"/></text>
+<text class="" x="1080" y="556" font-size="24" text-anchor="middle" fill="#86efac" font-weight="700" opacity="0">1.88<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7611;0.7833;1"/></text>
+<text class="phase-sub" x="1080" y="580" font-size="9" text-anchor="middle">目标 y = 3 · 更新后复算</text>
+<text class="node-z" x="640" y="352" font-size="9.5" text-anchor="middle" fill="#5f7191">b1 = 0</text>
+<text class="node-z" x="640" y="582" font-size="9.5" text-anchor="middle" fill="#5f7191">b2 = 0</text>
+<text class="node-z" x="1180" y="470" font-size="9.5" text-anchor="middle" fill="#5f7191">c = 0</text>
+<text class="node-z" x="1092" y="470" font-size="9" fill="#5f7191">算 loss</text>
+<rect x="326.0" y="265.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="326.0" y="265.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="380" y="280" font-size="8.4" text-anchor="middle" fill="#cbd5e1" font-weight="500">w11=0.50<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="380" y="280" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">w11=0.54<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<rect x="326.0" y="377.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="326.0" y="377.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="380" y="392" font-size="8.4" text-anchor="middle" fill="#fda4af" font-weight="500">w21=-0.50<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="380" y="392" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">w21=-0.54<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<rect x="326.0" y="418.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="326.0" y="418.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="380" y="433" font-size="8.4" text-anchor="middle" fill="#cbd5e1" font-weight="500">w12=0.50<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="380" y="433" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">w12=0.58<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<rect x="326.0" y="508.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="326.0" y="508.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="380" y="523" font-size="8.4" text-anchor="middle" fill="#cbd5e1" font-weight="500">w22=0.50<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="380" y="523" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">w22=0.42<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<rect x="806.0" y="299.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="806.0" y="299.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="860" y="314" font-size="8.4" text-anchor="middle" fill="#cbd5e1" font-weight="500">v1=1.00<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="860" y="314" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">v1=1.06<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<rect x="806.0" y="439.0" width="108" height="24" rx="6" fill="#0b1526" stroke="#2a3b57" stroke-width="1" opacity="1"/>
+<rect x="806.0" y="439.0" width="108" height="24" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.2" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes="0;0.45;0.47;0.52;1"/></rect>
+<text class="edge-label" x="860" y="454" font-size="8.4" text-anchor="middle" fill="#fda4af" font-weight="500">v2=-1.00<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="edge-label" x="860" y="454" font-size="8.4" text-anchor="middle" fill="#86efac" font-weight="500" opacity="0">v2=-0.98<animate attributeName="opacity" dur="18.0s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.4611;0.4833;1"/></text>
+<text class="table-title" x="52" y="644" font-size="12">参数更新（lr = 0.01）</text>
+<text class="phase-sub" x="250" y="644" font-size="12">新值 = 旧值 − lr × 梯度</text>
+<text class="" x="1388" y="644" font-size="10.5" text-anchor="end" fill="#86efac">一次更新后：y_hat 1.00 → 1.63 · loss 4.00 → 1.88</text>
+<rect class="scan-glow" x="40" y="654" width="1360" height="190" rx="14" fill="#a78bfa" opacity="0"/>
+<rect x="40" y="660" width="1360" height="2" fill="url(#scan)" opacity="0"><animate attributeName="y" dur="18s" repeatCount="indefinite" values="660;660;830;830" keyTimes="0;0.455;0.565;1"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" values="0;0;0.85;0.85;0;0" keyTimes="0;0.45;0.47;0.55;0.565;1"/></rect>
+<rect x="52" y="660" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="68" y="682" font-size="12">w11</text>
+<text class="value" x="144" y="682" font-size="12">0.50</text>
+<text class="grad" x="192" y="682" font-size="12">→</text>
+<text class="newval" x="210" y="682" font-size="12">0.54</text>
+<text class="grad" x="68" y="701" font-size="12">∇ -4</text>
+<rect x="500" y="660" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="516" y="682" font-size="12">w12</text>
+<text class="value" x="592" y="682" font-size="12">0.50</text>
+<text class="grad" x="640" y="682" font-size="12">→</text>
+<text class="newval" x="658" y="682" font-size="12">0.58</text>
+<text class="grad" x="516" y="701" font-size="12">∇ -8</text>
+<rect x="948" y="660" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="964" y="682" font-size="12">b1</text>
+<text class="value" x="1040" y="682" font-size="12">0.00</text>
+<text class="grad" x="1088" y="682" font-size="12">→</text>
+<text class="newval" x="1106" y="682" font-size="12">0.04</text>
+<text class="grad" x="964" y="701" font-size="12">∇ -4</text>
+<rect x="52" y="720" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="68" y="742" font-size="12">w21</text>
+<text class="value" x="144" y="742" font-size="12">-0.50</text>
+<text class="grad" x="192" y="742" font-size="12">→</text>
+<text class="newval" x="210" y="742" font-size="12">-0.54</text>
+<text class="grad" x="68" y="761" font-size="12">∇ +4</text>
+<rect x="500" y="720" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="516" y="742" font-size="12">w22</text>
+<text class="value" x="592" y="742" font-size="12">0.50</text>
+<text class="grad" x="640" y="742" font-size="12">→</text>
+<text class="newval" x="658" y="742" font-size="12">0.42</text>
+<text class="grad" x="516" y="761" font-size="12">∇ +8</text>
+<rect x="948" y="720" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="964" y="742" font-size="12">b2</text>
+<text class="value" x="1040" y="742" font-size="12">0.00</text>
+<text class="grad" x="1088" y="742" font-size="12">→</text>
+<text class="newval" x="1106" y="742" font-size="12">-0.04</text>
+<text class="grad" x="964" y="761" font-size="12">∇ +4</text>
+<rect x="52" y="780" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="68" y="802" font-size="12">v1</text>
+<text class="value" x="144" y="802" font-size="12">1.00</text>
+<text class="grad" x="192" y="802" font-size="12">→</text>
+<text class="newval" x="210" y="802" font-size="12">1.06</text>
+<text class="grad" x="68" y="821" font-size="12">∇ -6</text>
+<rect x="500" y="780" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="516" y="802" font-size="12">v2</text>
+<text class="value" x="592" y="802" font-size="12">-1.00</text>
+<text class="grad" x="640" y="802" font-size="12">→</text>
+<text class="newval" x="658" y="802" font-size="12">-0.98</text>
+<text class="grad" x="516" y="821" font-size="12">∇ -2</text>
+<rect x="948" y="780" width="432" height="54" rx="10" fill="#0b1526" stroke="#22334f" stroke-width="1" opacity="1"/>
+<text class="param" x="964" y="802" font-size="12">c</text>
+<text class="value" x="1040" y="802" font-size="12">0.00</text>
+<text class="grad" x="1088" y="802" font-size="12">→</text>
+<text class="newval" x="1106" y="802" font-size="12">0.04</text>
+<text class="grad" x="964" y="821" font-size="12">∇ -4</text>
+<text class="legend" x="52" y="868" font-size="12">脉冲：蓝/青＝前向 · 绿＝输出 · 橙＝loss · 红＝反向；紫色高亮＝参数更新。</text>
+<text class="legend" x="52" y="886" font-size="12" fill="#5f7191">静态时保留更新前数值；动画会切到更新后的参数、节点值和 loss。</text>
 </svg>
