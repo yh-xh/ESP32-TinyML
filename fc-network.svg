@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1440 700" width="1440" height="700" role="img" aria-label="2-2-1 全连接网络">
+<title>2→2→1 全连接网络示意图</title>
+<defs>
+<style>
+:root {
+  --bg: #eef2f7; --surface: #f8fafc; --canvas: #f8fafc; --card: #ffffff;
+  --ink: #0f172a; --muted: #5b6b82; --faint: #8a9bb3; --line: #dbe3ee;
+  --grid: #dbe4f0; --blue: #2f80ed; --blue-soft: #eaf2ff;
+  --orange: #e58a2b; --orange-soft: #fff3e5; --green: #1f9d55;
+  --green-soft: #e8f7ef; --purple: #7c5cff; --purple-soft: #f1edff;
+  --red: #e05252; --red-soft: #fff0f0; --slate: #64748b; --slate-soft: #eef2f7;
+  --shadow: rgba(15,23,42,0.08);
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.diagram text { font-family: var(--font-sans); }
+.canvas { fill: var(--canvas); }
+.grid-dot { fill: var(--grid); }
+.eyebrow { font-size: 10px; font-weight: 600; fill: var(--blue); letter-spacing: 0.14em; }
+.title { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -0.035em; }
+.subtitle { font-size: 13px; fill: var(--muted); }
+.meta { font-size: 9.5px; fill: var(--faint); }
+.footer { font-size: 9px; fill: var(--faint); }
+.panel { stroke-width: 1.2; stroke-dasharray: 7 6; }
+.panel-blue { fill: var(--blue-soft); fill-opacity: 0.45; stroke: var(--blue); }
+.panel-orange { fill: var(--orange-soft); fill-opacity: 0.45; stroke: var(--orange); }
+.panel-green { fill: var(--green-soft); fill-opacity: 0.45; stroke: var(--green); }
+.panel-purple { fill: var(--purple-soft); fill-opacity: 0.45; stroke: var(--purple); }
+.panel-red { fill: var(--red-soft); fill-opacity: 0.45; stroke: var(--red); }
+.panel-slate { fill: var(--slate-soft); fill-opacity: 0.5; stroke: var(--slate); }
+.panel-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.label-blue { fill: var(--blue); } .label-orange { fill: var(--orange); }
+.label-green { fill: var(--green); } .label-purple { fill: var(--purple); }
+.label-red { fill: var(--red); } .label-slate { fill: var(--slate); }
+.panel-note { font-size: 9.2px; fill: var(--faint); }
+.card-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; filter: drop-shadow(0 4px 9px var(--shadow)); }
+.icon-badge { fill-opacity: 0.9; }
+.badge-blue { fill: var(--blue-soft); } .badge-orange { fill: var(--orange-soft); }
+.badge-green { fill: var(--green-soft); } .badge-purple { fill: var(--purple-soft); }
+.badge-red { fill: var(--red-soft); } .badge-slate { fill: var(--slate-soft); }
+.icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-blue { stroke: var(--blue); } .icon-orange { stroke: var(--orange); }
+.icon-green { stroke: var(--green); } .icon-purple { stroke: var(--purple); }
+.icon-red { stroke: var(--red); } .icon-slate { stroke: var(--slate); }
+.card-title { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.card-title-sm { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.card-sub { font-size: 9.8px; fill: var(--muted); }
+.card-sub-sm { font-size: 9.1px; fill: var(--muted); }
+.card-meta { font-size: 8.5px; fill: var(--faint); }
+.connector { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.connector-strong { stroke: var(--muted); stroke-width: 1.7; }
+.feedback { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.arrowhead { fill: var(--faint); } .arrowhead-red { fill: var(--red); }
+.arrowhead-blue { fill: var(--blue); } .arrowhead-green { fill: var(--green); }
+.arrowhead-orange { fill: var(--orange); }
+.arrowhead-purple { fill: var(--purple); }
+.arrowhead-slate { fill: var(--slate); }
+.edge-label { font-size: 8.7px; fill: var(--muted); }
+.edge-label-red { font-size: 8.7px; fill: var(--red); font-weight: 600; }
+.node-bg { fill: var(--card); stroke-width: 1.1; filter: drop-shadow(0 3px 7px var(--shadow)); }
+.node-blue { stroke: var(--blue); } .node-orange { stroke: var(--orange); }
+.node-green { stroke: var(--green); } .node-purple { stroke: var(--purple); }
+.node-red { stroke: var(--red); }
+.node-title { font-size: 11px; font-weight: 600; fill: var(--ink); }
+.node-sub { font-size: 8.3px; fill: var(--muted); }
+.inner-box { fill: none; stroke: var(--faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.cell { fill: var(--card); stroke: var(--line); stroke-width: 0.8; }
+.cell-zero { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.cell-on-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 0.9; }
+.cell-on-orange { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 0.9; }
+.cell-on-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 0.9; }
+.cell-on-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 0.9; }
+.cell-text { font-size: 7.5px; fill: var(--muted); }
+.cell-text-strong { font-size: 7.5px; fill: var(--ink); font-weight: 600; }
+.axis-label { font-size: 8.5px; fill: var(--faint); }
+.callout { fill: var(--red-soft); stroke: var(--red); stroke-width: 1; }
+.callout-text { font-size: 9px; fill: var(--red); }
+.compare-title { font-size: 12.5px; font-weight: 600; }
+.compare-item { font-size: 9.3px; fill: var(--muted); }
+.line-blue { fill: var(--blue); }
+.line-green { fill: var(--green); }
+.detail { font-size: 9.2px; fill: var(--muted); }
+.lane-bg { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+.lane-label { font-size: 11px; font-weight: 600; }
+.table-head { fill: var(--slate-soft); stroke: var(--line); stroke-width: 0.8; }
+.table-row { fill: var(--card); stroke: var(--line); stroke-width: 0.7; }
+.table-text { font-size: 8.7px; fill: var(--muted); }
+.table-text-strong { font-size: 8.7px; fill: var(--ink); font-weight: 600; }
+
+.panel-num { font-size: 8.4px; font-weight: 700; }
+.panel-ref { font-size: 8.4px; fill: var(--faint); }
+.card-subhead { font-size: 9.2px; }
+.card-code { font-size: 8.3px; }
+.diagram .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tbl-body { fill: #ffffff; stroke: none; }
+.tbl-frame { fill: none; stroke: var(--line); stroke-width: 1; }
+.row-line { stroke: var(--line); stroke-width: 0.7; }
+.tbl-head { font-size: 8.7px; fill: var(--slate); font-weight: 600; }
+.tbl-text { font-size: 8.55px; fill: var(--muted); }
+.tbl-mono { font-size: 8.35px; fill: var(--ink); font-weight: 600; }
+.hook-title { font-size: 8.3px; }
+.hook-arrow { font-size: 14px; }
+.node-ret { font-size: 8px; fill: var(--faint); }
+
+.edge-neg { fill: none; stroke: var(--red); stroke-width: 1.8; }
+.edge-pos { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.pill { fill: #ffffff; stroke: var(--line); stroke-width: 0.8; }
+</style>
+
+<symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 7l1.4-2h5.2L16 7"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/><path d="M16 8h4v4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 15h8v6H8z"/></symbol>
+<symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h12l-3-3"/><path d="M20 16H8l3 3"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4"/><path d="M12 12v8"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/><path d="M2 8h2M2 16h2M20 8h2M20 16h2"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1116 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h12v18H6a2 2 0 00-2 2V5z"/><path d="M8 7h6M8 11h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/><path d="M8 12l3 3 5-6"/></symbol>
+
+<pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-red"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-blue"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-green"/></marker>
+<marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-orange"/></marker>
+<marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-purple"/></marker>
+<marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-slate"/></marker>
+</defs><rect class="canvas" x="0" y="0" width="1440" height="700" rx="20"/>
+<rect x="0" y="0" width="1440" height="700" rx="20" fill="url(#dotGrid)" opacity="0.5"/>
+<text class="eyebrow" x="48" y="40" font-size="10" font-weight="600">NEURAL NETWORK · 2 → 2 → 1</text>
+<text class="title" x="48" y="78" font-size="28" font-weight="700">2→2→1 全连接网络</text>
+<text class="subtitle" x="48" y="104" font-size="11.5">当前样本：x1 = 1，x2 = 2，目标 y = 3；节点里是这一轮前向的值</text>
+<text class="meta" x="1392" y="40" font-size="9.5" text-anchor="end">前向传播 · 当前样本</text>
+<text class="meta" x="1392" y="58" font-size="9.5" text-anchor="end">2 个输入 · 2 个隐藏 · 1 个输出</text>
+<line class="edge-pos" x1="250" y1="218" x2="468" y2="200"/>
+<line class="edge-pos" x1="250" y1="428" x2="468" y2="240"/>
+<line class="edge-neg" x1="250" y1="238" x2="468" y2="430"/>
+<line class="edge-pos" x1="250" y1="448" x2="468" y2="470"/>
+<line class="edge-pos" x1="730" y1="215" x2="938" y2="285"/>
+<line class="edge-neg" x1="730" y1="455" x2="938" y2="325"/>
+<rect class="node-bg node-blue" x="90" y="190" width="160" height="76" rx="12"/>
+<text class="node-title" x="170" y="222" font-size="17" text-anchor="middle" font-weight="600">x1</text>
+<text class="node-sub" x="170" y="248" font-size="12.5" text-anchor="middle">= 1</text>
+<rect class="node-bg node-blue" x="90" y="400" width="160" height="76" rx="12"/>
+<text class="node-title" x="170" y="432" font-size="17" text-anchor="middle" font-weight="600">x2</text>
+<text class="node-sub" x="170" y="458" font-size="12.5" text-anchor="middle">= 2</text>
+<rect class="node-bg node-green" x="470" y="160" width="260" height="120" rx="12"/>
+<text class="node-title" x="600" y="190" font-size="16" text-anchor="middle" font-weight="600">h1</text>
+<text class="node-sub" x="600" y="218" font-size="12" text-anchor="middle">z1 = 1.5</text>
+<text class="node-sub" x="600" y="244" font-size="11.5" text-anchor="middle" fill="var(--muted)">ReLU → 1.5</text>
+<rect class="node-bg node-green" x="470" y="390" width="260" height="120" rx="12"/>
+<text class="node-title" x="600" y="420" font-size="16" text-anchor="middle" font-weight="600">h2</text>
+<text class="node-sub" x="600" y="448" font-size="12" text-anchor="middle">z2 = 0.5</text>
+<text class="node-sub" x="600" y="474" font-size="11.5" text-anchor="middle" fill="var(--muted)">ReLU → 0.5</text>
+<rect class="node-bg node-orange" x="940" y="250" width="210" height="110" rx="12"/>
+<text class="node-title" x="1045" y="287" font-size="16" text-anchor="middle" font-weight="600">y_hat</text>
+<text class="node-sub" x="1045" y="315" font-size="13" text-anchor="middle">= 1.0</text>
+<rect class="node-bg node-red" x="940" y="420" width="250" height="130" rx="12"/>
+<text class="node-title" x="1065" y="448" font-size="12" text-anchor="middle" font-weight="600">目标 y = 3</text>
+<text class="node-sub" x="1065" y="476" font-size="12" text-anchor="middle">loss = (1 − 3)² = 4</text>
+<text class="node-sub" x="1065" y="502" font-size="10.5" text-anchor="middle" fill="var(--muted)">把 3 猜成了 1</text>
+<text class="node-sub" x="600" y="300" font-size="10" text-anchor="middle" fill="var(--faint)">b1 = 0</text>
+<text class="node-sub" x="600" y="530" font-size="10" text-anchor="middle" fill="var(--faint)">b2 = 0</text>
+<text class="node-sub" x="1150" y="392" font-size="10" text-anchor="middle" fill="var(--faint)">c = 0</text>
+<line class="edge-pos" x1="1045" y1="360" x2="1045" y2="418"/>
+<text class="node-sub" x="1055" y="396" font-size="9.5" fill="var(--faint)">算 loss</text>
+<rect class="pill" x="284.0" y="201" width="92" height="20" rx="5"/>
+<text class="mono" x="330" y="214.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w11 = 0.5</text>
+<rect class="pill" x="284.0" y="299" width="92" height="20" rx="5"/>
+<text class="mono" x="330" y="312.6" font-size="9.4" text-anchor="middle" fill="var(--red)">w21 = -0.5</text>
+<rect class="pill" x="284.0" y="349" width="92" height="20" rx="5"/>
+<text class="mono" x="330" y="362.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w12 = 0.5</text>
+<rect class="pill" x="284.0" y="446" width="92" height="20" rx="5"/>
+<text class="mono" x="330" y="459.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">w22 = 0.5</text>
+<rect class="pill" x="784.0" y="239" width="92" height="20" rx="5"/>
+<text class="mono" x="830" y="252.6" font-size="9.4" text-anchor="middle" fill="var(--muted)">v1 = 1</text>
+<rect class="pill" x="784.0" y="383" width="92" height="20" rx="5"/>
+<text class="mono" x="830" y="396.6" font-size="9.4" text-anchor="middle" fill="var(--red)">v2 = -1</text>
+<text class="panel-note" x="90" y="620" font-size="10.5">节点里是当前样本的值 · 边上是权重 · 红色边是负权重 · b1 / b2 / c 是偏置</text>
+<text class="panel-note" x="90" y="642" font-size="10" fill="var(--faint)">隐藏层先算 z，再过 ReLU；输出层得到 y_hat，再和 y 算 loss。</text>
+</svg>
