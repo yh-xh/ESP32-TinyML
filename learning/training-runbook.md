@@ -7,6 +7,8 @@
 
 这份文档按操作顺序写：每一步做什么、为什么、产出什么。最后给一份可以直接改的完整脚本，以及图像和 IMU 两种输入模板。
 
+> 本文的模型都用 **Keras Functional API** 构建（`keras.Input` → 层调用 → `keras.Model(inputs, outputs)`），训练使用 **Keras 高层 API**（`compile` / `fit` / `evaluate` / `predict`、回调、`save`）。不写自定义 `train_step`，也不手写 `GradientTape` 循环；需要自定义循环时看 [训练循环](tensorflow-basics/basic_training_loops.md)。
+
 ---
 
 ## 0. 先确认数据长什么样
@@ -196,6 +198,8 @@ test_ds  = test_ds.prefetch(AUTOTUNE)
 
 ## 4. 搭模型
 
+这里用的是 **Keras Functional API**：`keras.Input` 定义输入，层调用连边，最后用 `keras.Model(inputs, outputs)` 封装。不是 `Sequential`，也不是 `Model` 子类化；后两种写法的 `compile` / `fit` / 保存步骤不变，只是搭模型那一段不同。
+
 先跑一个简单的小 CNN，把 shape 核对清楚，再考虑加大：
 
 ```python
@@ -225,7 +229,7 @@ model.summary()
 - 参数量是否在 Flash / RAM 预算内；
 - 最后一层是 `softmax`，配 `SparseCategoricalCrossentropy`（标签是整数）。
 
-IMU 模板：
+IMU 模板（同样是 Functional API）：
 
 ```python
 def build_imu_model(input_shape=(200, 3), num_classes=3):
@@ -247,6 +251,8 @@ def build_imu_model(input_shape=(200, 3), num_classes=3):
 ---
 
 ## 5. compile：指定优化器、损失、指标
+
+`compile`、后面的 `fit` / `evaluate` / `predict` 都是 **Keras 高层 API**：前向、算 loss、反向求导、`apply_gradients` 都由 Keras 内部完成，不需要自己操作 `GradientTape`。
 
 ```python
 model.compile(
