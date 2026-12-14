@@ -321,11 +321,40 @@ history = model.fit(
 - 训练结束后 `model` 里是 `restore_best_weights` 恢复的最好权重；
 - `history.history` 里有 `loss`、`acc`、`val_loss`、`val_acc`。
 
+### History 是什么
+
+`model.fit()` 返回的是一个 `History` 对象（`keras.callbacks.History`），每轮的指标存在它的 `history` 属性里，也就是 `history.history` 字典：
+
+```python
+history = model.fit(...)
+print(type(history))           # <class 'keras.callbacks.History'>
+print(history.history.keys())  # dict_keys(['loss', 'acc', 'val_loss', 'val_acc'])
+```
+
+| 字段 | 内容 |
+|---|---|
+| `history.history["loss"]` | 每轮训练集 loss（各 step 的平均） |
+| `history.history["acc"]` | `compile` 里 metric 的每轮值；key 来自 metric 的 name |
+| `history.history["val_loss"]` | 每轮验证集 loss |
+| `history.history["val_acc"]` | 每轮验证集指标；`val_` 前缀是自动加的 |
+| `history.params` | 本次 `fit` 的参数（epochs、steps、batch 等） |
+| `history.epoch` | 实际跑过的轮次列表 |
+
+几个边界：
+
+- key 的名字来自 `compile`：`loss` 固定；metric 用传进去的 `name`（例如 `SparseCategoricalAccuracy(name="acc")` → `acc`），没起名时可能是 `sparse_categorical_accuracy` 之类的默认名。
+- 每轮的值是 **epoch 级平均**，不是每个 batch 的 loss，也不等于 `evaluate` 的结果；要看 per-batch loss，得自己写回调，在 `on_batch_end` 里用 `logs["loss"]` 记录。
+- `EarlyStopping(restore_best_weights=True)` 会恢复最优权重，但**不会截断 History**；History 里仍保留实际跑过的所有 epoch，最优轮次要自己用 `val_loss` 找。
+- 回调里的 `logs` 和 History 记录的是同一批 epoch 指标：`on_epoch_end` 的 `logs` 在收集，History 就是一个内置回调，把这些值存下来。
+- 自定义训练循环没有 History；要自己建 dict / list 记录每轮 loss 和指标。
+- `evaluate()` 返回的是 `[loss, ...metrics]` 列表，不是 History。
+
 保存训练历史：
 
 ```python
+history_dict = {k: [float(x) for x in v] for k, v in history.history.items()}
 with open("artifacts/history.json", "w", encoding="utf-8") as f:
-    json.dump(history.history, f, ensure_ascii=False, indent=2)
+    json.dump(history_dict, f, ensure_ascii=False, indent=2)
 ```
 
 看曲线：
@@ -533,8 +562,9 @@ callbacks = [
 history = model.fit(train_ds, validation_data=val_ds, epochs=EPOCHS,
                     callbacks=callbacks, verbose=2)
 
+history_dict = {k: [float(x) for x in v] for k, v in history.history.items()}
 with open("artifacts/history.json", "w", encoding="utf-8") as f:
-    json.dump(history.history, f, ensure_ascii=False, indent=2)
+    json.dump(history_dict, f, ensure_ascii=False, indent=2)
 
 test_loss, test_acc = model.evaluate(test_ds, verbose=0)
 print(f"test loss: {test_loss:.4f}, test acc: {test_acc:.4f}")

@@ -293,7 +293,9 @@ steps_per_epoch = ceil(样本数 / batch_size)
 
 ### history
 
-`fit` 返回的对象，里面存每轮的 loss / accuracy / val_loss / val_accuracy。
+`fit` 返回的 `History` 对象；每轮指标在 `history.history` 字典里（`loss`、指标名、`val_loss`、`val_*`）。`history.params` 是训练参数，`history.epoch` 是轮次列表。`EarlyStopping(restore_best_weights=True)` 只恢复权重，不会截断 History；自定义训练循环没有现成的 History。
+
+详见 [训练 runbook · History 是什么](training-runbook.md#history-是什么)。
 
 ### verbose
 

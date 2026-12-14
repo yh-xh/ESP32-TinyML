@@ -243,7 +243,7 @@ loss = self.compiled_loss(y, y_pred, regularization_losses=self.losses)
 - `fit(x, y, epochs=10, batch_size=1000)` 对 201 个样本是 1 step/epoch，和官方整批循环一致；如果省略 `batch_size`，默认 32，会变成 7 step/epoch，轨迹和最终值都不同。
 - `compile(..., run_eagerly=False)` 是默认值，step 会编译成图；调试时设 `run_eagerly=True` 或 `tf.config.run_functions_eagerly(True)`，会明显变慢，确认后关掉。
 - 官方页面说 Keras 在训练后打印 loss、第一行会显得较低；在 2.15 里更准确的口径是：`fit` 打印每轮训练 loss（各 step 前向 loss 的平均），和训练前单独算的初始 loss、`evaluate` 的评估 loss 都不同；单 batch 时第一行可能等于初始 loss，多 batch 时是整轮平均。对照手写循环看 `history.history['loss']`。
-- `fit` 返回 `History`，曲线在 `history.history['loss']` / `['val_loss']`；Keras 模型还能直接 `save_weights("my_checkpoint")`，但那只保存权重，不含优化器状态。
+- `fit` 返回 `History`，曲线在 `history.history['loss']` / `['val_loss']`；Keras 模型还能直接 `save_weights("my_checkpoint")`，但那只保存权重，不含优化器状态。History 的字段、epoch 级平均和与回调 `logs` 的区别见 [训练 runbook · History 是什么](../training-runbook.md#history-是什么)。
 - 官方对照里两边初始值、数据顺序、学习率都相同，才得到几乎相同的数值；只改 `fit` 的 batch size 或 loss 归约，就不能再逐行对比。
 
 ## 自定义循环的骨架
