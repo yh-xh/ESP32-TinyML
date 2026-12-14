@@ -211,14 +211,77 @@ Matrix size-incompatible: In[0]: [1,4], In[1]: [3,3]
 - 掩码：`supports_masking=True` + `compute_mask`；改变序列长度的层必须处理，否则下游 mask 会错。
 - 混合精度下不要在 `call` 里硬编码 `tf.float32`；用 `self.compute_dtype` 或让 Keras 的 autocast 处理。
 
-### 混用警告
+### 混用警告：Module、Layer、Model 的边界
 
 官方明确提醒：**Keras 有自己的一套变量收集机制，原始 `tf.Module` 嵌套在 Keras 层/模型里，可能不会被 Keras 收集用于训练或保存。**
 
-规则很简单：
+“不能乱着用”不是语法层面的——很多写法能跑通，但变量可能悄悄没被收集。先看继承关系：
 
-- 用 `tf.Module` 就全用 `tf.Module`；
-- 用 Keras 就全用 Keras 层/模型，不要在 Keras 里塞原始 Module。
+```text
+tf.Module
+  └── tf.keras.layers.Layer
+        └── tf.keras.Model
+              ├── Sequential
+              └── Functional
+```
+
+Keras 的 Layer / Model **本身就是 `tf.Module`**；反过来，普通 `tf.Module` 不是 Keras Layer。
+
+| 组合 | 能不能 | 说明 |
+|---|---|---|
+| `tf.Module` 里放 Keras Layer / Model | 可以 | Keras 层是 Trackable，`module.variables` 通常能递归收集；但训练入口仍是 Module，不能 `module.fit()` |
+| Keras Layer / Model 里放普通 `tf.Module` | 不推荐 | Keras 的 `weights` / `trainable_weights` / `save` 可能漏掉 Module 里的变量，`fit` 不会更新它们 |
+| Functional / Sequential 里直接用 `tf.Module` | 不行 | Functional 需要 Keras Layer；普通 Module 没有 Keras 的 `__call__`、build、符号张量支持 |
+| Keras Model 里嵌套 Keras Model / Layer | 可以 | 标准做法；`model.layers` 会包含子模型，`summary(expand_nested=True)` 可展开 |
+| Keras Model 放进 `tf.Module` 的自定义循环 | 可以 | 调 `model(x, training=True)`，用 `model.trainable_variables` 更新 |
+| 把 `tf.Module` 直接传给 `model.fit` | 不行 | 它没有 `compile` / `fit` / `train_step` |
+
+三条实用规则：
+
+1. **训练入口要统一**
+   - 用 `fit`：整条链路都应该是 Keras Model / Layer；
+   - 用自定义循环：可以用 `tf.Module`，也可以把 Keras Model 当普通可调用对象用，但优化器、`model.losses`、指标都要自己管。见 [训练循环](basic_training_loops.md)。
+2. **变量收集要统一**
+   - Keras 只认真收集 `add_weight()` 创建的变量和 Keras 子层；
+   - 普通 Module 的变量可能不在 `layer.weights` 里；
+   - 真要在 Keras 层里用 Module 的逻辑，把它包成一个 Keras Layer，并在 Layer 里用 `add_weight` 重新建变量。
+3. **保存方式要统一**
+   - Keras 的 `.keras` / SavedModel 保存的是 Keras 对象；
+   - `tf.Module` 用 `tf.train.Checkpoint` 或 `tf.saved_model.save`；
+   - 普通 Module 塞进 Keras 模型，不保证会出现在 `.keras` 的权重里。
+
+**Module 包 Keras 层（自定义循环）**
+
+```python
+class MyModule(tf.Module):
+    def __init__(self):
+        self.dense = tf.keras.layers.Dense(4)
+
+    def __call__(self, x):
+        return self.dense(x)
+
+module = MyModule()
+with tf.GradientTape() as tape:
+    loss = loss_fn(module(x), y)
+grads = tape.gradient(loss, module.trainable_variables)
+optimizer.apply_gradients(zip(grads, module.trainable_variables))
+```
+
+能跑，但 `module.fit()` 不存在；变量收集和保存都按 Module 的方式走。
+
+**Keras Model 嵌套 Keras Model**
+
+```python
+base = tf.keras.Sequential([...])
+inputs = tf.keras.Input((4,))
+outputs = tf.keras.layers.Dense(1)(base(inputs))
+model = tf.keras.Model(inputs, outputs)
+model.fit(...)
+```
+
+这是标准做法，变量、保存、`fit` 都能正常跟踪。
+
+一句话：**Keras 对象可以当 Module 用，普通 Module 不能当 Keras 层用；训练和保存走哪套 API，就要保证变量由那套 API 收集。**
 
 ## 三、Keras Model：完整的训练 API
 
@@ -582,6 +645,8 @@ with writer.as_default():
 - **在 `call` 里创建变量**：权重应只在 `build` 里建一次。
 - **直接调用 `layer.call(x)`**：绕过 Keras 的 `__call__`，build、training、mask 等都不生效。
 - **在 Keras 层里嵌套原始 `tf.Module`**：变量可能不被 Keras 收集，训练/保存漏变量。
+- **以为 `tf.Module` 能直接 `fit`**：它没有 `compile` / `fit` / `train_step`；要么写自定义循环，要么包成 Keras Model。
+- **以为 Module 包了 Keras 层就自动变成 Keras Model**：训练和保存仍要按 Module 的方式走。
 - **以为 `model.variables` 只包含可训练变量**：全部变量在 `variables`，可训练子集在 `trainable_variables`。
 - **以为 SavedModel 加载后还是原类**：不是，`isinstance` 为 False。
 - **以为 checkpoint 能直接部署**：checkpoint 没有图，只有变量值。
