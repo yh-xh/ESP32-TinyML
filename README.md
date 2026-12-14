@@ -12,6 +12,7 @@
 | 查 TensorFlow、Keras、TFLite、TFLM 的关系与边界 | [docs/tensorflow.md](docs/tensorflow.md) |
 | 看官方基础章节的通俗笔记和架构图 | [learning/tensorflow-basics/README.md](learning/tensorflow-basics/README.md) |
 | 学 tf.data 输入流水线 | [learning/tfdata/README.md](learning/tfdata/README.md) |
+| 按步骤训练并保存模型 | [learning/training-runbook.md](learning/training-runbook.md) |
 | 看 Keras 指南的 6 张主题图 | [learning/keras/README.md](learning/keras/README.md) |
 | 直接跑练习 | [learning/practice/README.md](learning/practice/README.md) |
 
