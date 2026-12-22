@@ -200,6 +200,27 @@ tf.boolean_mask(x, mask)   # shape (2, 2)，选第 0、2 行
 
 如果 `mask` 和 `x` 同形，等价于把满足条件的所有元素展平成一个一维张量，rank 会下降，这是另一个高频 shape 坑。
 
+### tf.where：条件选择与 True 坐标
+
+`tf.where` 有两种常用形式：
+
+- `tf.where(cond)`：只给条件，返回所有为 `True` 的元素的坐标，shape 为 `(True 的个数, rank)`。例如 `mask = x >= 6` 时返回二维坐标，可以再交给 `tf.gather_nd` 取值；
+- `tf.where(cond, x, y)`：逐元素选择，`cond` 为 `True` 的位置取 `x`，否则取 `y`；条件、`x`、`y` 满足广播规则。
+
+```python
+x = tf.constant([[0, 1, 2, 3],
+                 [4, 5, 6, 7],
+                 [8, 9, 10, 11]])
+mask = x >= 6
+tf.where(mask)                  # 6 个 [row, col] 坐标
+tf.where(mask, x, 0)            # 保留 >=6 的值，其余置 0
+tf.where(tf.constant([True, False, True]),
+         tf.constant([1, 2, 3]),
+         tf.constant([10, 20, 30]))   # [1, 20, 3]
+```
+
+`tf.where` 返回新张量，不是原地修改；更新 `tf.Variable` 时要用 `assign`。转换到 TFLite 时通常会变成 `WHERE` / `SELECT_V2` 等算子，部署前要确认目标解释器和 TFLM 是否支持。
+
 `tf.split(x, num_or_size_splits, axis)` 沿某一维拆成 list：传整数表示等分，必须整除；传 list 表示每份的长度。`tf.unstack(x, axis)` 沿某一维拆成单个切片并**去掉该维**，要求该维长度静态可知。
 
 `tf.concat` 沿已有轴拼接，要求 rank 相同、非拼接维长度一致；`tf.stack` 新建一个轴，要求所有输入 shape 完全相同。两者经常和 `split`/`unstack` 配对使用。
@@ -310,17 +331,6 @@ v[0:2].assign_add(...)   # 也有 assign_sub
 - `boolean_mask` 需要先算掩码再压缩，通常比静态切片贵；
 - `scatter_nd` 生成稠密张量，shape 很大时内存开销明显。
 
-## 和 ESP32 / TFLite 的关系
-
-- 简单切片、`SLICE` / `STRIDED_SLICE` / `GATHER` / `GATHER_ND` 在 TFLite 里有对应算子；`split`/`unstack`/`concat`/`stack` 通常 lower 成 `SPLIT`/`SPLIT_V`/`UNPACK`/`CONCATENATION`/`PACK`；
-- `tf.boolean_mask`、复杂高级索引、负步长往往需要 `Where` + `Gather` 组合，或者转换器直接不支持；部署前用转换器验证；
-- TFLM 的 kernel 覆盖比 TFLite 更窄，且取决于你注册的 `MicroMutableOpResolver`；先查目标版本的 `tensorflow/lite/micro/kernels`，没注册就会报 `Didn't find op`；
-- 输入 shape 要固定，避免在板端做依赖运行时 shape 的花式切片；
-- `GATHER` 的 `axis` 是算子属性，必须是常量；`indices` 用 `int32`，不要用浮点；
-- `scatter_nd`/`tensor_scatter_nd_*` 生成稠密结果，在 MCU 上既占 arena 又未必有 kernel，尽量放在 PC 侧；
-- 量化模型里 slice/gather 一般会保留量化参数，但具体算子组合仍要在目标解释器和板子上各跑一遍；
-- 预处理里的切片尽量放在 PC 上做，模型里只保留必要的切片。
-
 ## 常见坑
 
 - 整数索引降维，导致后续 Dense/Conv 的输入 rank 不对。
@@ -369,11 +379,19 @@ v[0:2].assign_add(...)   # 也有 assign_sub
 - `tf.scatter_nd` 与 `SparseTensor` 的对应关系；
 - 底层 slice/scatter kernel 的实现。
 
-## 和 ESP32 路线的关系
+## 和 ESP32 / TFLite 的关系
 
+- 简单切片、`SLICE` / `STRIDED_SLICE` / `GATHER` / `GATHER_ND` 在 TFLite 里有对应算子；`split` / `unstack` / `concat` / `stack` 通常 lower 成 `SPLIT` / `SPLIT_V` / `UNPACK` / `CONCATENATION` / `PACK`；
+- `tf.boolean_mask`、复杂高级索引、负步长往往需要 `Where` + `Gather` 组合，或者转换器直接不支持；部署前用转换器验证；
+- TFLM 的 kernel 覆盖比 TFLite 更窄，且取决于你注册的 `MicroMutableOpResolver`；先查目标版本的 `tensorflow/lite/micro/kernels`，没注册就会报 `Didn't find op`；
+- 输入 shape 要固定，避免在板端做依赖运行时 shape 的花式切片；
+- `GATHER` 的 `axis` 是算子属性，必须是常量；`indices` 用 `int32`，不要用浮点；
+- 动态索引如果必须保留，优先 `GATHER` 且 indices 用 `int32`，并在转换后用 TFLite 解释器核对输出；
 - 把切片当作数据搬运来理解：板端只有固定 shape 的 buffer，切片会改变布局或产生新 buffer；
 - 模型设计阶段尽量用静态切片，避免运行时才确定的索引；
-- 动态索引如果必须保留，优先 `GATHER` 且 indices 用 `int32`，并在转换后用 TFLite 解释器核对输出；
+- `tf.where` 之类条件选择通常 lower 成 `WHERE` / `SELECT_V2` 等算子，确认目标解释器是否注册；
+- `scatter_nd` / `tensor_scatter_nd_*` 生成稠密结果，在 MCU 上既占 arena 又未必有 kernel，尽量放在 PC 侧；
+- 量化模型里 slice / gather 一般会保留量化参数，但具体算子组合仍要在目标解释器和板子上各跑一遍；
 - 训练时的 scatter、布尔掩码、负步长不要直接带进部署模型；它们在 MCU 上要么没有 kernel，要么 arena 开销不可接受；
 - 输入、标签、预处理切片尽量在 PC 上完成，`.tflite` 里只保留推理必需的部分；
 - 量化模型不参与求导，梯度知识主要用于训练侧和调试。

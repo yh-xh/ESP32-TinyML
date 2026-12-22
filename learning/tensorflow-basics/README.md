@@ -71,7 +71,7 @@
 | 文件 | 至少能解释 |
 |---|---|
 | `eager.md` | eager 和 graph 的区别；EagerTensor 和符号张量；`.numpy()` 的代价；什么时候需要 `tf.function` |
-| `tensor.md` | shape/dtype/device；广播规则；reshape 和 transpose 的区别；为什么张量不可变 |
+| `tensor.md` | shape/dtype/device；广播规则；reshape 和 transpose 的区别；reduce/argmax/sort/top_k；pad/tile/meshgrid；为什么张量不可变 |
 | `variable.md` | 变量和张量的区别；为什么变量要在 `tf.function` 外创建；`assign` 和 `=` 的区别；`trainable_variables` |
 | `autodiff.md` | tape 记录什么；watch 规则；为什么梯度会是 `None`；一次和多次求导；训练步由哪几步组成 |
 | `intro_to_graphs.md` | tracing 是什么；签名和多态；Python 值 vs Tensor 值；为什么会重录；变量怎么被捕获 |
@@ -81,7 +81,7 @@
 | `ragged_tensor.md` | `row_splits` 表示法；padding vs ragged；为什么 TFLite 部署前要转稠密 |
 | `sparse_tensor.md` | COO 结构；什么时候稀疏才有收益；算子/梯度支持；部署限制 |
 | `tf_numpy.md` | 类型提升差异；不可变/无视图；`tf.experimental.numpy` 和 `tf.numpy_function` 的区别 |
-| `tensor_slicing.md` | 整数索引降维、切片保维；静态索引 vs 动态 gather；变量切片赋值 |
+| `tensor_slicing.md` | 整数索引降维、切片保维；静态索引 vs 动态 gather；`tf.where` 条件选择；变量切片赋值 |
 
 ## 一条主线
 

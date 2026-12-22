@@ -144,6 +144,48 @@ x[1, 2]     # ()        标量
 
 更复杂的 einsum、tensordot、conv，底层也是这些基本操作的组合。
 
+## 归约、比较、排序与 Top-K
+
+除了 `reduce_sum` / `reduce_mean`，还有几类经常一起用的操作：
+
+| 操作 | 作用 | 例子 / 注意点 |
+|---|---|---|
+| `tf.reduce_min` / `tf.reduce_max` | 全局或沿某个轴取最小 / 最大值 | `tf.reduce_max(x, axis=0)`；不传 `axis` 返回标量 |
+| `tf.norm` | 求范数，默认是 L2（平方和开根号） | 输入先转 `float32`；`axis` 指定沿哪维求 |
+| `tf.argmax` / `tf.argmin` | 返回最大值 / 最小值所在索引，不返回值 | 默认返回 `int64`，需要 `int32` 时传 `output_type=tf.int32` |
+| `tf.equal` | 逐元素比较，返回 `bool` 张量 | 算准确率时通常 `tf.cast(..., tf.float32)` 后求和 |
+| `tf.unique` | 一维去重，返回 `(唯一值, 原元素到唯一值的索引)` | 只能处理一维张量 |
+| `tf.sort` / `tf.argsort` | 排序 / 返回排序后的原索引 | 默认沿最后一维 `axis=-1`；`direction="DESCENDING"` 降序 |
+| `tf.math.top_k` | 取最后一维最大的 k 个值和索引 | 默认降序；`tf.nn.top_k` 是同一操作的别名 |
+
+```python
+x = tf.constant([[0, 1, 2, 3],
+                 [4, 5, 6, 7],
+                 [8, 9, 10, 11]])
+tf.reduce_min(x)                    # 0
+tf.reduce_max(x, axis=0)            # [8, 9, 10, 11]
+tf.cast(x, tf.float32)              # norm 通常要求浮点输入
+tf.norm(tf.cast(x, tf.float32), axis=1)
+tf.argmax(x, axis=1)                # [3, 3, 3]，与逐行最大值位置一致
+tf.argmin(x, axis=0)                # [0, 0, 0, 0]
+tf.equal(tf.constant([1, 2, 3]), tf.constant([1, 0, 3]))   # [True, False, True]
+tf.unique(tf.constant([10, 20, 10, 30, 20]))               # values [10,20,30]
+
+scores = tf.constant([[3, 1, 4, 2],
+                      [9, 7, 5, 8]])
+tf.sort(scores, axis=1)             # 每行升序
+tf.argsort(scores, axis=1)          # 排序后的原列索引
+values, indices = tf.math.top_k(scores, k=2)   # 每行前 2 大
+```
+
+几个容易错的点：
+
+- `argmax` / `argmin` / `argsort` / `top_k` 得到的是**索引**，不是值；索引默认 `int64`（`top_k` 的 `indices` 是 `int32`，视版本而定，用前确认）；
+- `tf.equal` 的结果是布尔张量，不能直接当数值累加，需要 `tf.cast`；
+- `tf.unique` 只接受一维输入；
+- `top_k` 沿最后一维取；分类任务中可以对模型输出的 logits 每行取前 k 个候选，计算 top-k 命中；
+- `tf.norm` 的整数输入可能报错，先 `tf.cast` 成浮点。
+
 ## dtype 比 NumPy 严格
 
 TF 不会默默把 `int32` 和 `float32` 混在一起算，通常会直接报错；需要显式：
@@ -205,8 +247,12 @@ tf.broadcast_to(tf.constant([1, 2, 3]), [3, 3])   # 真的分配一个 3x3
 | `tf.squeeze` | 去掉长度为 1 的维 | 否 |
 | `tf.concat` | 沿已有维拼接 | 是（组合数据） |
 | `tf.stack` | 新建一维堆叠 | 是（组合数据） |
+| `tf.split` / `tf.unstack` | 沿某一维拆成多份 / 拆成去掉该维的切片列表 | 是（拆成多个张量） |
+| `tf.pad` | 在边缘补值 | 是（生成新张量） |
+| `tf.tile` | 沿各维重复张量 | 是（复制数据） |
+| `tf.meshgrid` | 由一维坐标生成坐标网格 | 否（生成坐标张量） |
 
-reshape 和 transpose 不是一回事。做图像模型时，`(N, H, W, C)` 与 `(N, C, H, W)` 的混用是常见 bug。
+reshape 和 transpose 不是一回事。做图像模型时，`(N, H, W, C)` 与 `(N, C, H, W)` 的混用是常见 bug。`tf.split` / `tf.unstack`、`tf.gather` / `tf.gather_nd`、`tf.boolean_mask` / `tf.scatter_nd` 和 `tf.where` 的细节见 [Tensor 切片](tensor_slicing.md)。
 
 `tf.reshape` 不复制底层数据，只是用新形状重新解释同一块缓冲区，所以很快。硬性条件只有元素总数不变；实践中合理的用法是只合并/拆分相邻轴（或增删长度为 1 的维）。三个细节：
 
@@ -217,6 +263,36 @@ reshape 和 transpose 不是一回事。做图像模型时，`(N, H, W, C)` 与 
 `tf.transpose` 改变轴的排列，通常伴随数据搬运；`tf.concat` / `tf.stack` 也会产生新的缓冲区。模型里频繁 transpose 是性能信号，在高维特征图上尤其明显。
 
 对 `tf.Variable` 调用 `tf.reshape` 只会得到一个基于当前值的新张量，变量本身的 shape 不变（见 [变量](variable.md)）。
+
+### 填充、复制和网格
+
+**`tf.pad`**：在张量边缘填充，默认补 0。`paddings` 的形状是 `[rank, 2]`，每一行表示该维 `[前面补多少, 后面补多少]`。
+
+```python
+p = tf.constant([[1, 2], [3, 4]])
+tf.pad(p, [[1, 0], [0, 1]])                    # (2,2) -> (3,3)，其余补 0
+tf.pad(p, [[1, 1], [1, 1]], constant_values=9) # 四周补 1 圈 9
+```
+
+**`tf.tile`**：沿每一维重复指定次数，`multiples` 的长度要和 rank 一致。它不会改变 rank，但会产生重复的新数据。
+
+```python
+t = tf.constant([[1, 2], [3, 4]])
+tf.tile(t, [2, 3])       # 行重复 2 次、列重复 3 次：(2,2) -> (4,6)
+```
+
+**`tf.meshgrid`**：把两个一维坐标展开成网格，常用于生成像素坐标、检测框网格。
+
+```python
+xs = tf.range(3)         # [0, 1, 2]
+ys = tf.range(2)         # [0, 1]
+gx, gy = tf.meshgrid(xs, ys)                   # indexing="xy"：shape (2,3)
+gx_ij, gy_ij = tf.meshgrid(xs, ys, indexing="ij")  # shape (3,2)
+```
+
+- 默认 `indexing="xy"`：输出 shape 是 `(len(y), len(x))`，`gx` 每行重复 `xs`，`gy` 每列重复 `ys`；
+- `indexing="ij"`：输出 shape 是 `(len(x), len(y))`，按矩阵行列下标生成网格；
+- `meshgrid` 只是生成坐标张量，不会自动读取图像；网格较大时也会占内存。
 
 ## eager 张量和图张量
 
@@ -326,6 +402,8 @@ tf.sparse.to_dense(s)   # 3x4，其余位置为 0
 6. 整数索引与切片对维数的影响；为什么 `(N,)` 和 `(N,1)` 不是一回事。
 7. `tf.convert_to_tensor` 的自动转换规则，以及 NumPy dtype 为什么会被保留。
 8. 为什么在 `tf.function` 里 `.numpy()` 会失败。
+9. 常用聚合与排序：`reduce_min` / `reduce_max`、`tf.norm`、`argmax` / `argmin`、`equal`、`unique`、`sort` / `argsort`、`top_k` 分别返回什么、索引是什么 dtype。
+10. `tf.pad` 的 `paddings` 形状、`tf.tile` 的 `multiples` 长度、`tf.meshgrid` 两种 `indexing` 的输出 shape。
 
 ### 应该理解
 

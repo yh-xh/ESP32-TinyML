@@ -1,6 +1,6 @@
 # tf.data：输入流水线
 
-[← 返回目录](../README.md)
+[← 返回目录](README.md)
 
 > 官方页面：<https://www.tensorflow.org/guide/data?hl=zh-cn>
 > 目标：能独立写出训练 / 验证流水线，能判断瓶颈，知道哪些预处理必须端侧复现。
