@@ -153,7 +153,7 @@ constexpr int kTensorArenaSize = 100 * 1024 + scratchBufSize;
 - 60 KB 是 esp-nn 卷积/深度卷积的 scratch buffer；
 - 优先放内部 RAM，失败再回退到 PSRAM。
 
-换更大的模型时，先看 `AllocateTensors()` 是否成功，再看 `arena_used_bytes()`。
+换更大的模型时，先看 `AllocateTensors()` 是否成功，再看 `arena_used_bytes()`。arena 的原理、估算和排查见 [learning/arena.md](../../arena.md)。
 
 ### 输出
 

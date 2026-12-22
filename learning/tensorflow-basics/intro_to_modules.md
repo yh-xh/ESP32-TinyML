@@ -323,6 +323,84 @@ class MySequentialModel(tf.keras.Model):
 
 最 Python 化，适合需要自定义控制流的模型；输入 shape 在第一次调用时才确定。子类化模型不需要 `InputLayer`，即使写了也会被忽略。
 
+### 自定义 Layer 和自定义 Model：`__init__` / `build` / `call` 的执行区别
+
+`Model` 继承 `Layer`，所以两者共用同一套 `__call__` 包装流程：构造时执行 `__init__`，第一次前向时按需触发 `build`，然后调用 `call`。区别主要来自“层只负责一个变换，模型负责整张网络”。
+
+```text
+layer = MyLayer(...)        # ① __init__：保存超参数、创建子层
+out = layer(x)              # ② 第一次 __call__：build(input_shape) -> ③ call(x)
+out = layer(x)              # 再次调用：只执行 call(x)，不会重新 build
+
+model = MyModel(...)        # ① __init__：创建所有子层（此时子层通常还没 build）
+out = model(x)              # ② model.__call__ -> call(x)
+                            #    在 call 里第一次调用子层时，子层才各自 build -> call
+model.build([(None, 4), (None, 8)])  # 可选手动预建：用占位输入跑一次 call
+```
+
+| 阶段 | 自定义 Layer | 自定义 Model |
+|---|---|---|
+| `__init__` | 调用 `super().__init__(**kwargs)`；保存超参数、创建本层子层；通常不依赖输入 shape 建权重 | 调用 `super().__init__(**kwargs)`；创建整张网络的子层/子模型并挂到 `self`；在 `call` 里组织连接 |
+| `build(input_shape)` | 常用钩子：第一次收到输入 shape 时自动调用一次；在这里用 `add_weight` 按输入维度建权重 | 通常不重写；子层在 `call` 里首次被调用时各自 build；手动 `model.build(...)` 用于提前构建整模型 |
+| `call(inputs, training=None, mask=None)` | 写本层的前向变换；调用子层；不创建变量 | 写从模型输入到输出的完整前向；可以分支、多输入多输出；由 `fit` 或手动调用触发 |
+| `__call__` | Keras 的包装器：触发 build、处理 dtype/mask/training、收集 loss/metric；不要重写 | 继承同一套包装器；同样不要重写 `__call__` 或直接调 `.call()` |
+| 额外能力 | `add_loss` / `add_metric`、`get_config`、`compute_mask` | 再加 `compile` / `fit` / `evaluate` / `predict`、`train_step` / `test_step`、`save` |
+
+#### `__init__`：只负责“组装对象”
+
+两者都只做这些事：
+
+- 调用 `super().__init__()`（否则 Keras 的变量/子层追踪可能失效）；
+- 保存超参数，方便之后 `get_config` 重建；
+- 创建子层/子模块并赋给 `self.xxx`，不要放在局部变量里；
+- 不要读取具体输入数据，也不要做依赖输入 shape 的重计算。
+
+区别是规模：
+
+- **自定义 Layer**：创建“这一层内部”的子层或辅助状态；如果权重形状依赖输入维度，留给 `build` 用 `add_weight` 创建。
+- **自定义 Model**：创建整张网络需要的所有子层/子模型；网络的连接方式写在 `call` 里。模型也可以像层一样嵌套到别的模型里。
+
+#### `build(input_shape)`：Layer 的正式建权重阶段，Model 的预建入口
+
+**自定义 Layer**：
+
+- `layer(x)` 第一次调用时，Keras 的 `__call__` 会先调用 `build(input_shape)`，再调用 `call(x)`；之后不再重复 build；
+- `input_shape` 是这一层收到的输入 shape，包含 batch 维（首维通常是 `None` 或实际 batch）；多输入时可能是 list/tuple/dict 的嵌套结构；
+- 在 `build` 里用 `self.add_weight(...)` 创建权重，最后调用 `super().build(input_shape)`；
+- `build` 里只建状态，不读具体数值；具体计算放 `call`；
+- **不要在 `call` 里创建变量**，否则每次调用可能重新建权重，导致训练/保存出错。
+
+**自定义 Model**：
+
+- 通常不重写 `build`；在 `__init__` 里创建子层即可，每个子层在 `call` 里第一次被调用时，会走它自己的 `build`；
+- 手动调用 `model.build(input_shape)` 是为了在没喂数据时提前把所有子层建出来，常用于 `model.summary()`：
+  - 单输入：`model.build((None, 4))`
+  - 多输入：`model.build([(None, 4), (None, 8)])`，传形状列表/字典，不能写成两个位置参数；
+  - Keras 2.15 的默认 `Model.build` 会按 shape 生成占位输入并跑一遍 `call` 来建子层；
+- 如果确实重写了 `build`，它收到的是**整个模型输入**的 shape 结构，而不是单个层的 shape；这时要自己保证子层被构建，并知道模型级 build 与层级 build 的职责不同。一般自定义 Model 不需要走这条路。
+
+#### `call`：前向计算写在这里
+
+**自定义 Layer**：
+
+- `call(self, inputs, training=None, mask=None)` 只处理这一层的输入到输出；
+- 调用子层时用 `self.sublayer(...)`，让子层也走 Keras 的 `__call__`；
+- 若层内有 Dropout / BatchNorm 等依赖训练态的子层，把 `training` 传下去；
+- 不创建新变量、不修改 `self` 的状态；
+- 需要序列化时实现 `get_config()`，并把构造参数带齐。
+
+**自定义 Model**：
+
+- `call` 写完整前向：可以分支、合并、多输入多输出、调用多个子层；
+- 训练时 `fit` 会经 `train_step` 调用 `self(x, training=True)`，评估时会传 `training=False`；
+- 可重写 `train_step` / `test_step` / `predict_step` 做自定义训练逻辑；Layer 没有 `train_step`，那是 Model 的训练 API；
+- 在 `fit` / `tf.function` 追踪时，不要写依赖张量具体数值的 Python `if` / `for` 控制流，也没有 Python 副作用；需要运行时分支用 TF 控制流或 `training` 标志。
+
+#### 记住这两点
+
+1. **Layer 的 `build` 是自动钩子**：第一次 `layer(x)` 时由 `__call__` 调用，用来按输入 shape 建权重；**Model 的 `build` 是手动预建入口**：通常只在 `model.build(...)` 或调用 `summary()` 前使用，子层也可以在日常 `call` 中自动 build。
+2. **无论是层还是模型，都只写 `call`，不要重写 `__call__`，也不要直接调用 `.call()`**；否则会绕过 build、dtype/mask/training 处理和 loss/metric 收集。
+
 ### 三种写法对比
 
 | 维度 | Sequential | Functional | Subclassing |

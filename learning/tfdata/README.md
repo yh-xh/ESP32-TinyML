@@ -176,6 +176,57 @@ val_ds = (
 
 能向量化的运算（比如整批归一化）可以放到 `batch` 之后，一次处理整批，通常更快。
 
+### 洗牌时怎么保证 X 和 y 不错位
+
+核心原则：**洗牌的单位必须是 `(X[i], y[i])` 这一对样本，而不是分别洗 X 和 y。**
+
+**用 `tf.data`**：`from_tensor_slices((X, y))` 已经把每个样本和标签配成一个元素；`shuffle` 打乱元素整体，所以不会错位：
+
+```python
+ds = (
+    tf.data.Dataset.from_tensor_slices((X, y))
+    .shuffle(len(X), seed=42)   # 在 batch 之前；整条样本一起打乱
+    .batch(128)
+)
+```
+
+多输入多输出也一样，用嵌套结构，`shuffle` 会整体移动：
+
+```python
+ds = tf.data.Dataset.from_tensor_slices(
+    ((X1, X2), (y1, y2))
+).shuffle(len(X1)).batch(32)
+```
+
+**用 NumPy**：只生成一次排列，`X` 和 `y` 用同一个索引数组：
+
+```python
+rng = np.random.default_rng(42)
+perm = rng.permutation(len(X))
+
+X_shuffled = X[perm]
+y_shuffled = y[perm]
+```
+
+也可以用 `sklearn.utils.shuffle(X, y, random_state=42)` 或 `train_test_split(..., random_state=42, stratify=y)`，它们会同步处理 X 和 y。
+
+**常见错误**：
+
+- `rng.shuffle(X); rng.shuffle(y)`：两次独立打乱，顺序对不上；
+- 对 `X` 和 `y` 分别生成不同的排列；
+- 先 `batch` 再 `shuffle`：只打乱 batch 顺序，不会打乱 batch 内样本；
+- 样本 ID / 文件路径没和 `(X, y)` 放在同一个元素里。
+
+**自检**：把样本 id 一起放进 Dataset：
+
+```python
+ids = np.arange(len(X))
+ds = tf.data.Dataset.from_tensor_slices((X, y, ids)).shuffle(len(X))
+for xb, yb, ib in ds.batch(4).take(1):
+    # 应满足 yb[k] == y[ib[k]]
+    print(ib.numpy(), yb.numpy())
+```
+
 ## 训练工作流
 
 `fit` 直接接受 Dataset：
@@ -386,6 +437,7 @@ ckpt.read("ckpt/iterator-1").assert_consumed()
 ## 常见坑
 
 - `shuffle` 放在 `batch` 后：只打乱 batch 顺序，batch 内部仍是连续样本；
+- 分别对 `X`、`y` 各自 shuffle：样本和标签会错位；`tf.data` 用 `from_tensor_slices((X, y)).shuffle(...)`，NumPy 用同一个 `perm` 同时索引；
 - `shuffle(buffer_size)` 太小：只在小窗口内打乱，近似没打乱；
 - 逐样本增强放在 `batch` 后：变成整批一起翻转，语义变了；
 - `prefetch` 没放链尾：后面的变换仍然同步执行；

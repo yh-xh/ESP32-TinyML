@@ -501,6 +501,8 @@ Didn't find op for builtin opcode 'CONV_2D' version '3'
 
 ### 7.3 Tensor arena
 
+arena 的工作原理、影响因素、估算和排查清单见 [learning/arena.md](../learning/arena.md)。
+
 | 项目 | arena | 实测/说明 |
 |---|---:|---|
 | C5 手势 | 50 KB | 静态数组，放内部 RAM；未单独记录 `arena_used_bytes()` |

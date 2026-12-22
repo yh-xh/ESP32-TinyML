@@ -117,7 +117,7 @@ constexpr int kTensorArenaSize = 32 * 1024;
 uint8_t tensor_arena[kTensorArenaSize];
 ```
 
-`tensor_arena` 是 TFLM 给输入、输出、中间激活分配内存的地方。这个 CNN 很小，32 KB 足够；如果 `AllocateTensors()` 失败，先加大。
+`tensor_arena` 是 TFLM 给输入、输出、中间激活分配内存的地方。这个 CNN 很小，32 KB 足够；如果 `AllocateTensors()` 失败，先加大。arena 的原理、估算和排查见 [learning/arena.md](../../arena.md)。
 
 ### 3. 输入量化
 

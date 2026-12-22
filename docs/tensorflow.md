@@ -363,7 +363,7 @@ TFLite Micro（TFLM）是为微控制器设计的 **C++ 推理运行时**。它�
 | `tflite::GetModel` | 解析 `.tflite` FlatBuffer 指针 |
 | `MicroMutableOpResolver` | 注册模型用到的算子 |
 | `MicroInterpreter` | 调度算子、管理张量 |
-| `tensor_arena` | 固定 RAM，所有中间张量复用 |
+| `tensor_arena` | 固定 RAM，所有中间张量复用；详见 [learning/arena.md](../learning/arena.md) |
 | `Invoke()` | 执行一次推理 |
 
 ### 9.2 TFLite vs TFLite Micro
