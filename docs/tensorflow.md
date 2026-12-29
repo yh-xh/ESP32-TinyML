@@ -3,7 +3,8 @@
 > **适用环境**：TensorFlow 2.15.1 / Keras 2.15 / TFLite Micro 1.4.3 / esp-nn 1.5.0 / ESP-IDF 5.5.3
 > **记录时间**：2026-11
 > 本文不教 Keras API，而是把 **TensorFlow、Keras、TFLite、TFLite Micro、esp-tflite-micro、esp-nn** 放在一张图里，讲清它们各自是什么、边界在哪、什么时候该用哪个。
-> 配套实战见 [部署笔记](../deployment/README.md)；模型与部署基础见主分支 [model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)。
+> **定位**：本文是 TFLite-micro 路线的生态与格式参考；模型、量化、数据划分、TinyML 等公共概念以主分支 [model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md) 和 [neural-networks.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/neural-networks.md) 为准，本文只保留 TFLite / TFLM / esp-nn 路线相关细节。
+> 配套实战见 [部署笔记](../deployment/README.md)；通用学习路线见 [learning/README.md](../learning/README.md)。
 
 ---
 
@@ -261,6 +262,8 @@ TensorBoard 只在 PC 训练阶段用；端侧性能要用 `esp_timer`、串口�
 
 ## 6. Model Optimization：剪枝/量化/QAT
 
+> 更完整的量化、模型压缩和数据集划分概念见主分支 [model-deployment.md · 量化概念](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md#5-量化概念) 和 [模型压缩](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md#12-模型压缩蒸馏剪枝量化)。这里只保留与 TFLite 路线相关的摘要。
+
 TensorFlow Model Optimization Toolkit（TFMOT）提供训练期优化：
 
 | 技术 | 作用 | 对 MCU 的价值 |
@@ -292,6 +295,8 @@ TensorFlow Model Optimization Toolkit（TFMOT）提供训练期优化：
 | TensorFlow Hub / Kaggle Models | 预训练模型 | 注意输入尺寸、算子、量化、许可证 |
 | TensorFlow Model Garden | 官方模型实现 | 偏大，多数不适合 MCU |
 | Keras 示例 | 模型代码 | 适合学习结构 |
+
+如何用预训练模型做特征提取或微调，见 [迁移学习与微调](../learning/transfer-learning.md)。
 
 **预训练模型不等于能上 MCU**。上 ESP32 前要检查：
 

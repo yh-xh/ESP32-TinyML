@@ -501,6 +501,10 @@ ModelCheckpoint("best_model.keras", monitor="val_loss", save_best_only=True)
 
 一个简单的对照，比如“永远预测训练集平均值”。模型至少要明显好于它。
 
+### 迁移学习
+
+用预训练 backbone 的通用特征：先冻结 backbone、只训练新分类头（特征提取）；必要时再解冻顶层、用较小学习率微调。适合目标数据少、领域和预训练数据接近的情况。冻结层用 `layer.trainable = False`，修改 trainable 后要重新 `compile`。详见 [迁移学习与微调](transfer-learning.md)。
+
 ### 混淆矩阵
 
 行是真实类别，列是预测类别。对角线是判对的。

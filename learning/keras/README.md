@@ -13,6 +13,8 @@
 | 5 | 保存与加载模型 | [serialization_and_saving.svg](serialization_and_saving.svg) | 四种产物、.keras/SavedModel 结构、权重、检查点、自定义对象、格式对比 |
 | 6 | 预处理层 | [preprocessing_layers.svg](preprocessing_layers.svg) | 数值/类别/文本/图像、adapt 状态、概念边界、模型内 vs tf.data、ESP32 上板限制 |
 
+> Sequential 图中的特征提取/迁移学习流程，文字版和代码见 [迁移学习与微调](../transfer-learning.md)。
+
 ## 对应官方页面
 
 - [Sequential 模型](https://www.tensorflow.org/guide/keras/sequential_model?hl=zh-cn)

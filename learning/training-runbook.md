@@ -432,7 +432,7 @@ model.save("artifacts/model.keras")
 
 也就是说，加载后可以继续训练，也可以直接推理。
 
-再存一份只含权重的文件，方便后续迁移学习或体积对比：
+再存一份只含权重的文件，方便后续迁移学习（见 [迁移学习与微调](transfer-learning.md)）或体积对比：
 
 ```python
 model.save_weights("artifacts/model.weights.h5")
