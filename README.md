@@ -1,7 +1,7 @@
 # ESP32-TinyML
 
 > 面向 ESP32 的端侧 AI（TinyML）学习笔记。
-> 仓库按**分支**组织：`main` 只是索引页，完整内容在各自的分支上。
+> 仓库按**分支**组织：`main` 是索引页 + 两条路线共享的公共基础；完整实战内容在各自平台分支。
 
 ---
 
@@ -32,6 +32,14 @@
 > 推荐顺序：**neural-networks.md**（网络结构）→ **model-deployment.md**（量化与部署）→ 对应平台分支（实战）。
 
 两条路线的「第 2 章」都只保留平台特有内容，公共概念统一指回这里，避免同一份知识维护两遍。
+
+### 通用学习路线和练习
+
+TensorFlow / Keras 入门、官方基础笔记、`tf.data`、训练与保存 runbook、迁移学习、Keras 主题图和动手练习统一放在 `TFLite-micro` 分支的 `learning/`，两条路线共用：
+
+- [学习路线入口](https://github.com/yh-xh/ESP32-TinyML/blob/TFLite-micro/learning/README.md)
+- [迁移学习与微调](https://github.com/yh-xh/ESP32-TinyML/blob/TFLite-micro/learning/transfer-learning.md)
+- [从零开始学 TensorFlow / Keras](https://github.com/yh-xh/ESP32-TinyML/tree/TFLite-micro/learning)
 
 ## 快速开始
 
