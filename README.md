@@ -4,6 +4,7 @@
 > **记录时间**：2026-10 ~ 2026-11
 > 内容以实测为准，版本更新后部分 API 可能变化，以源码为准。
 > 配套的 TFLite Micro + esp-nn 笔记见 [TFLite-micro 分支](https://github.com/yh-xh/ESP32-TinyML/tree/TFLite-micro)。
+> 两条路线共享的公共基础见主分支 [neural-networks.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/neural-networks.md) / [model-deployment.md](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)；通用 TensorFlow / Keras 学习路线、练习和 [迁移学习](https://github.com/yh-xh/ESP32-TinyML/blob/TFLite-micro/learning/transfer-learning.md) 见 [TFLite-micro 分支 learning/](https://github.com/yh-xh/ESP32-TinyML/tree/TFLite-micro/learning)。
 
 ---
 
@@ -101,6 +102,9 @@ TinyML（领域）
 > 模型组成、推理 vs 训练、张量/布局、常见文件格式、量化概念、FlatBuffers、常识校正
 > 是两份笔记的公共基础，已抽离到主分支统一维护：
 > **[model-deployment.md · 模型与部署基础](https://github.com/yh-xh/ESP32-TinyML/blob/main/model-deployment.md)**
+> **[neural-networks.md · 神经网络基础](https://github.com/yh-xh/ESP32-TinyML/blob/main/neural-networks.md)**
+>
+> 通用 TensorFlow / Keras 学习路线和练习放在 [TFLite-micro 分支 learning/](https://github.com/yh-xh/ESP32-TinyML/tree/TFLite-micro/learning)，迁移学习见 [transfer-learning.md](https://github.com/yh-xh/ESP32-TinyML/blob/TFLite-micro/learning/transfer-learning.md)。
 >
 > 本章只保留 esp-dl 特有的内容。
 
